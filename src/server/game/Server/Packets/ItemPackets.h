@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_ITEM_PACKETS_H
-#define TRINITYCORE_ITEM_PACKETS_H
+#ifndef EURYBIACORE_ITEM_PACKETS_H
+#define EURYBIACORE_ITEM_PACKETS_H
 
 #include "ItemDefines.h"
 #include "ObjectGuid.h"
@@ -250,4 +250,4 @@ namespace WorldPackets
     }
 }
 
-#endif // TRINITYCORE_ITEM_PACKETS_H
+#endif // EURYBIACORE_ITEM_PACKETS_H

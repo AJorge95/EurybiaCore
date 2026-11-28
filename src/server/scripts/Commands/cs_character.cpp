@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -37,7 +37,7 @@ EndScriptData */
 #include "World.h"
 #include "WorldSession.h"
 
-using namespace Trinity::ChatCommands;
+using namespace Eurybia::ChatCommands;
 
 class character_commandscript : public CommandScript
 {
@@ -109,7 +109,7 @@ public:
         if (!searchString.empty())
         {
             // search by GUID
-            if (Optional<uint32> guidValue = Trinity::StringTo<uint64>(searchString))
+            if (Optional<uint32> guidValue = Eurybia::StringTo<uint64>(searchString))
             {
                 stmt = CharacterDatabase.GetPreparedStatement(CHAR_SEL_CHAR_DEL_INFO_BY_GUID);
                 stmt->setUInt32(0, *guidValue);
@@ -250,7 +250,7 @@ public:
         Player const* target = player->GetConnectedPlayer();
 
         LocaleConstant loc = handler->GetSessionDbcLocale();
-        char const* knownStr = handler->GetTrinityString(LANG_KNOWN);
+        char const* knownStr = handler->GetEurybiaString(LANG_KNOWN);
 
         // Search in CharTitles.dbc
         for (uint32 id = 0; id < sCharTitlesStore.GetNumRows(); id++)
@@ -267,7 +267,7 @@ public:
 
                 char const* activeStr = "";
                 if (target->GetUInt32Value(PLAYER_CHOSEN_TITLE) == titleInfo->MaskID)
-                    activeStr = handler->GetTrinityString(LANG_ACTIVE);
+                    activeStr = handler->GetEurybiaString(LANG_ACTIVE);
 
                 std::string titleName = ChatHandler::PGetParseString(name, player->GetName());
 
@@ -526,14 +526,14 @@ public:
 
         handler->PSendSysMessage(LANG_CHANGEACCOUNT_SUCCESS, player->GetName().c_str(), newAccount.GetName().c_str());
 
-        std::string logString = Trinity::StringFormat("changed ownership of player {} ({}) from account {} to account {}", player->GetName(), player->GetGUID().ToString(), oldAccountId, newAccount.GetID());
+        std::string logString = Eurybia::StringFormat("changed ownership of player {} ({}) from account {} to account {}", player->GetName(), player->GetGUID().ToString(), oldAccountId, newAccount.GetID());
         if (WorldSession* session = handler->GetSession())
         {
             if (Player* player = session->GetPlayer())
                 sLog->OutCommand(session->GetAccountId(), "GM {} (Account: {}) {}", player->GetName(), session->GetAccountId(), logString);
         }
         else
-            sLog->OutCommand(0, "{} {}", handler->GetTrinityString(LANG_CONSOLE), logString);
+            sLog->OutCommand(0, "{} {}", handler->GetEurybiaString(LANG_CONSOLE), logString);
         return true;
     }
 
@@ -567,17 +567,17 @@ public:
             ss << ' ' << rankName << " (" << target->GetReputationMgr().GetReputation(factionEntry) << ')';
 
             if (faction.Flags.HasFlag(ReputationFlags::Visible))
-                ss << handler->GetTrinityString(LANG_FACTION_VISIBLE);
+                ss << handler->GetEurybiaString(LANG_FACTION_VISIBLE);
             if (faction.Flags.HasFlag(ReputationFlags::AtWar))
-                ss << handler->GetTrinityString(LANG_FACTION_ATWAR);
+                ss << handler->GetEurybiaString(LANG_FACTION_ATWAR);
             if (faction.Flags.HasFlag(ReputationFlags::Peaceful))
-                ss << handler->GetTrinityString(LANG_FACTION_PEACE_FORCED);
+                ss << handler->GetEurybiaString(LANG_FACTION_PEACE_FORCED);
             if (faction.Flags.HasFlag(ReputationFlags::Hidden))
-                ss << handler->GetTrinityString(LANG_FACTION_HIDDEN);
+                ss << handler->GetEurybiaString(LANG_FACTION_HIDDEN);
             if (faction.Flags.HasFlag(ReputationFlags::Header))
-                ss << handler->GetTrinityString(LANG_FACTION_INVISIBLE_FORCED);
+                ss << handler->GetEurybiaString(LANG_FACTION_INVISIBLE_FORCED);
             if (faction.Flags.HasFlag(ReputationFlags::Inactive))
-                ss << handler->GetTrinityString(LANG_FACTION_INACTIVE);
+                ss << handler->GetEurybiaString(LANG_FACTION_INACTIVE);
 
             handler->SendSysMessage(ss.str().c_str());
         }

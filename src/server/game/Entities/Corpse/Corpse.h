@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_CORPSE_H
-#define TRINITYCORE_CORPSE_H
+#ifndef EURYBIACORE_CORPSE_H
+#define EURYBIACORE_CORPSE_H
 
 #include "Object.h"
 #include "GridObject.h"
@@ -48,7 +48,7 @@ enum CorpseFlags
 
 DEFINE_ENUM_FLAG(CorpseFlags);
 
-class TC_GAME_API Corpse : public WorldObject, public GridObject<Corpse>
+class EC_GAME_API Corpse : public WorldObject, public GridObject<Corpse>
 {
     public:
         explicit Corpse(CorpseType type = CORPSE_BONES);

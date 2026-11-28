@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -625,7 +625,7 @@ class spell_janalai_hatch_eggs : public SpellScript
                 return !caster->IsWithinDist(target, 50.0f);
             });
 
-            Trinity::Containers::RandomResize(targets, caster->GetAI()->GetData(DATA_EGGS_TO_HATCH));
+            Eurybia::Containers::RandomResize(targets, caster->GetAI()->GetData(DATA_EGGS_TO_HATCH));
         }
     }
 

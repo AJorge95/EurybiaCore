@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -193,7 +193,7 @@ template std::string PreparedStatementData::ToString<double>(double);
 
 std::string PreparedStatementData::ToString(std::string const& value)
 {
-    return Trinity::StringFormat("'{}'", value);
+    return Eurybia::StringFormat("'{}'", value);
 }
 
 std::string PreparedStatementData::ToString(std::vector<uint8> const& /*value*/)
@@ -203,7 +203,7 @@ std::string PreparedStatementData::ToString(std::vector<uint8> const& /*value*/)
 
 std::string PreparedStatementData::ToString(SystemTimePoint value)
 {
-    return Trinity::StringFormat("{:%F %T}", value);
+    return Eurybia::StringFormat("{:%F %T}", value);
 }
 
 std::string PreparedStatementData::ToString(std::nullptr_t)

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -576,7 +576,7 @@ struct SecureAddonInfo
 };
 
 /// Player session in the World
-class TC_GAME_API WorldSession
+class EC_GAME_API WorldSession
 {
     public:
         WorldSession(uint32 id, std::string&& name, std::shared_ptr<WorldSocket> sock, AccountTypes sec, uint8 expansion, time_t mute_time,
@@ -763,7 +763,7 @@ class TC_GAME_API WorldSession
 
         Minutes GetTimezoneOffset() const { return _timezoneOffset; }
 
-        char const* GetTrinityString(uint32 entry) const;
+        char const* GetEurybiaString(uint32 entry) const;
 
         uint32 GetLatency() const { return m_latency; }
         void SetLatency(uint32 latency) { m_latency = latency; }

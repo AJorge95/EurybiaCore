@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -141,7 +141,7 @@ Vec3D fixCoordSystem(Vec3D const& v)
 
 void Doodad::Extract(ADT::MDDF const& doodadDef, char const* ModelInstName, uint32 mapID, uint32 tileX, uint32 tileY, FILE* pDirfile)
 {
-    std::string tempname = Trinity::StringFormat("{}/{}", szWorkDirWmo, ModelInstName);
+    std::string tempname = Eurybia::StringFormat("{}/{}", szWorkDirWmo, ModelInstName);
     FILE* input = fopen(tempname.c_str(), "r+b");
 
     if (!input)
@@ -209,7 +209,7 @@ void Doodad::ExtractSet(WMODoodadData const& doodadData, ADT::MODF const& wmo, u
             nlen = ModelInstName.length();
         }
 
-        std::string tempname = Trinity::StringFormat("{}/{}", szWorkDirWmo, ModelInstName);
+        std::string tempname = Eurybia::StringFormat("{}/{}", szWorkDirWmo, ModelInstName);
         FILE* input = fopen(tempname.c_str(), "r+b");
         if (!input)
             continue;

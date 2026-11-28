@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -37,7 +37,7 @@ EndScriptData */
 #include "World.h"
 #include "WorldSession.h"
 
-using namespace Trinity::ChatCommands;
+using namespace Eurybia::ChatCommands;
 
 class message_commandscript : public CommandScript
 {
@@ -172,7 +172,7 @@ public:
         if (message.empty())
             return false;
 
-        std::string str = handler->GetTrinityString(LANG_GLOBAL_NOTIFY);
+        std::string str = handler->GetEurybiaString(LANG_GLOBAL_NOTIFY);
         str += message;
 
         sWorld->SendGlobalMessage(WorldPackets::Chat::PrintNotification(str).Write());
@@ -186,7 +186,7 @@ public:
         if (message.empty())
             return false;
 
-        std::string str = handler->GetTrinityString(LANG_GM_NOTIFY);
+        std::string str = handler->GetEurybiaString(LANG_GM_NOTIFY);
         str += message;
 
         sWorld->SendGlobalGMMessage(WorldPackets::Chat::PrintNotification(str).Write());
@@ -199,7 +199,7 @@ public:
     {
         if (!operationArg)
         {
-            handler->PSendSysMessage(LANG_COMMAND_WHISPERACCEPTING, handler->GetSession()->GetPlayer()->isAcceptWhispers() ?  handler->GetTrinityString(LANG_ON) : handler->GetTrinityString(LANG_OFF));
+            handler->PSendSysMessage(LANG_COMMAND_WHISPERACCEPTING, handler->GetSession()->GetPlayer()->isAcceptWhispers() ?  handler->GetEurybiaString(LANG_ON) : handler->GetEurybiaString(LANG_OFF));
             return true;
         }
 

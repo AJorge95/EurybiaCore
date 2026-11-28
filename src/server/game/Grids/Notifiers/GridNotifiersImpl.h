@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_GRIDNOTIFIERSIMPL_H
-#define TRINITY_GRIDNOTIFIERSIMPL_H
+#ifndef EURYBIA_GRIDNOTIFIERSIMPL_H
+#define EURYBIA_GRIDNOTIFIERSIMPL_H
 
 #include "GridNotifiers.h"
 #include "Corpse.h"
@@ -28,7 +28,7 @@
 #include "WorldSession.h"
 
 template<class T>
-inline void Trinity::VisibleNotifier::Visit(GridRefManager<T> &m)
+inline void Eurybia::VisibleNotifier::Visit(GridRefManager<T> &m)
 {
     for (typename GridRefManager<T>::iterator iter = m.begin(); iter != m.end(); ++iter)
     {
@@ -43,7 +43,7 @@ inline void Trinity::VisibleNotifier::Visit(GridRefManager<T> &m)
 
 template <class Check, class Result>
 template <class T>
-void Trinity::WorldObjectSearcherBase<Check, Result>::Visit(GridRefManager<T>& m)
+void Eurybia::WorldObjectSearcherBase<Check, Result>::Visit(GridRefManager<T>& m)
 {
     if (!(i_mapTypeMask & GridMapTypeMaskForType<T>::value))
         return;
@@ -66,7 +66,7 @@ void Trinity::WorldObjectSearcherBase<Check, Result>::Visit(GridRefManager<T>& m
 // Gameobject searchers
 
 template <class Check, class Result>
-void Trinity::GameObjectSearcherBase<Check, Result>::Visit(GameObjectMapType& m)
+void Eurybia::GameObjectSearcherBase<Check, Result>::Visit(GameObjectMapType& m)
 {
     if (this->ShouldContinue() == WorldObjectSearcherContinuation::Return)
         return;
@@ -90,7 +90,7 @@ void Trinity::GameObjectSearcherBase<Check, Result>::Visit(GameObjectMapType& m)
 
 template <class Check, class Result>
 template <class T>
-void Trinity::UnitSearcherBase<Check, Result>::VisitImpl(GridRefManager<T>& m)
+void Eurybia::UnitSearcherBase<Check, Result>::VisitImpl(GridRefManager<T>& m)
 {
     if (this->ShouldContinue() == WorldObjectSearcherContinuation::Return)
         return;
@@ -113,7 +113,7 @@ void Trinity::UnitSearcherBase<Check, Result>::VisitImpl(GridRefManager<T>& m)
 // Creature searchers
 
 template <class Check, class Result>
-void Trinity::CreatureSearcherBase<Check, Result>::Visit(CreatureMapType& m)
+void Eurybia::CreatureSearcherBase<Check, Result>::Visit(CreatureMapType& m)
 {
     if (this->ShouldContinue() == WorldObjectSearcherContinuation::Return)
         return;
@@ -136,7 +136,7 @@ void Trinity::CreatureSearcherBase<Check, Result>::Visit(CreatureMapType& m)
 // Player searchers
 
 template <class Check, class Result>
-void Trinity::PlayerSearcherBase<Check, Result>::Visit(PlayerMapType& m)
+void Eurybia::PlayerSearcherBase<Check, Result>::Visit(PlayerMapType& m)
 {
     if (this->ShouldContinue() == WorldObjectSearcherContinuation::Return)
         return;
@@ -157,7 +157,7 @@ void Trinity::PlayerSearcherBase<Check, Result>::Visit(PlayerMapType& m)
 }
 
 template<class Builder>
-void Trinity::LocalizedPacketDo<Builder>::operator()(Player* p)
+void Eurybia::LocalizedPacketDo<Builder>::operator()(Player* p)
 {
     LocaleConstant loc_idx = p->GetSession()->GetSessionDbLocaleIndex();
     uint32 cache_idx = loc_idx+1;
@@ -182,7 +182,7 @@ void Trinity::LocalizedPacketDo<Builder>::operator()(Player* p)
 }
 
 template<class Builder>
-void Trinity::LocalizedPacketListDo<Builder>::operator()(Player* p)
+void Eurybia::LocalizedPacketListDo<Builder>::operator()(Player* p)
 {
     LocaleConstant loc_idx = p->GetSession()->GetSessionDbLocaleIndex();
     uint32 cache_idx = loc_idx+1;
@@ -205,4 +205,4 @@ void Trinity::LocalizedPacketListDo<Builder>::operator()(Player* p)
         p->SendDirectMessage((*data_list)[i]);
 }
 
-#endif                                                      // TRINITY_GRIDNOTIFIERSIMPL_H
+#endif                                                      // EURYBIA_GRIDNOTIFIERSIMPL_H

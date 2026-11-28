@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -206,7 +206,7 @@ class spell_omor_the_unscarred_orbital_strike_target : public SpellScript
             return caster->GetExactDist2d(target) > 20.0f;
         });
 
-        Trinity::Containers::RandomResize(targets, 1);
+        Eurybia::Containers::RandomResize(targets, 1);
         _canContinue = true;
     }
 

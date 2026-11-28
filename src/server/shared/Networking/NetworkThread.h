@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_NETWORK_THREAD_H
-#define TRINITYCORE_NETWORK_THREAD_H
+#ifndef EURYBIACORE_NETWORK_THREAD_H
+#define EURYBIACORE_NETWORK_THREAD_H
 
 #include "Containers.h"
 #include "DeadlineTimer.h"
@@ -34,7 +34,7 @@
 #include <set>
 #include <thread>
 
-namespace Trinity::Net
+namespace Eurybia::Net
 {
 template<class SocketType>
 class NetworkThread
@@ -93,7 +93,7 @@ public:
         SocketAdded(_newSockets.emplace_back(std::move(sock)));
     }
 
-    Trinity::Net::IoContextTcpSocket* GetSocketForAccept() { return &_acceptSocket; }
+    Eurybia::Net::IoContextTcpSocket* GetSocketForAccept() { return &_acceptSocket; }
 
 protected:
     virtual void SocketAdded(std::shared_ptr<SocketType> const& /*sock*/) { }
@@ -122,13 +122,13 @@ protected:
 
     void Run()
     {
-        TC_LOG_DEBUG("misc", "Network Thread Starting");
+        EC_LOG_DEBUG("misc", "Network Thread Starting");
 
         _updateTimer.expires_after(1ms);
         _updateTimer.async_wait([this](boost::system::error_code const&) { Update(); });
         _ioContext.run();
 
-        TC_LOG_DEBUG("misc", "Network Thread exits");
+        EC_LOG_DEBUG("misc", "Network Thread exits");
         _newSockets.clear();
         _sockets.clear();
     }
@@ -143,7 +143,7 @@ protected:
 
         AddNewSockets();
 
-        Trinity::Containers::EraseIf(_sockets, [this](std::shared_ptr<SocketType> const& sock)
+        Eurybia::Containers::EraseIf(_sockets, [this](std::shared_ptr<SocketType> const& sock)
         {
             if (!sock->Update())
             {
@@ -173,10 +173,10 @@ private:
     std::mutex _newSocketsLock;
     SocketContainer _newSockets;
 
-    Trinity::Asio::IoContext _ioContext;
-    Trinity::Net::IoContextTcpSocket _acceptSocket;
-    Trinity::Asio::DeadlineTimer _updateTimer;
+    Eurybia::Asio::IoContext _ioContext;
+    Eurybia::Net::IoContextTcpSocket _acceptSocket;
+    Eurybia::Asio::DeadlineTimer _updateTimer;
 };
 }
 
-#endif // TRINITYCORE_NETWORK_THREAD_H
+#endif // EURYBIACORE_NETWORK_THREAD_H

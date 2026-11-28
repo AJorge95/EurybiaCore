@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -472,8 +472,8 @@ public:
         {
             // Returns true if no nearby player has aura "Test Ribbon Pole Channel".
             std::list<Player*> players;
-            Trinity::UnitAuraCheck check(true, SPELL_RIBBON_DANCE_COSMETIC);
-            Trinity::PlayerListSearcher<Trinity::UnitAuraCheck> searcher(me, players, check);
+            Eurybia::UnitAuraCheck check(true, SPELL_RIBBON_DANCE_COSMETIC);
+            Eurybia::PlayerListSearcher<Eurybia::UnitAuraCheck> searcher(me, players, check);
             Cell::VisitWorldObjects(me, searcher, 10.0f);
 
             return players.empty();
@@ -888,7 +888,7 @@ void npc_doctor::npc_doctorAI::UpdateAI(uint32 diff)
                     patientEntry = HordeSoldierId[rand32() % 3];
                     break;
                 default:
-                    TC_LOG_ERROR("scripts", "Invalid entry for Triage doctor. Please check your database");
+                    EC_LOG_ERROR("scripts", "Invalid entry for Triage doctor. Please check your database");
                     return;
             }
 
@@ -1335,7 +1335,7 @@ struct npc_brewfest_reveler_2 : ScriptedAI
                 {
                     // Turn to random brewfest reveler within set range
                     if (!_revelerGuids.empty())
-                        if (Creature* creature = ObjectAccessor::GetCreature(*me, Trinity::Containers::SelectRandomContainerElement(_revelerGuids)))
+                        if (Creature* creature = ObjectAccessor::GetCreature(*me, Eurybia::Containers::SelectRandomContainerElement(_revelerGuids)))
                             me->SetFacingToObject(creature);
 
                     _events.ScheduleEvent(EVENT_EMOTE, 2s, 6s);
@@ -1345,7 +1345,7 @@ struct npc_brewfest_reveler_2 : ScriptedAI
                     // Play random emote or dance
                     if (roll_chance_i(50))
                     {
-                        me->HandleEmoteCommand(Trinity::Containers::SelectRandomContainerElement(BrewfestRandomEmote));
+                        me->HandleEmoteCommand(Eurybia::Containers::SelectRandomContainerElement(BrewfestRandomEmote));
                         _events.ScheduleEvent(EVENT_NEXT, 4s, 6s);
                     }
                     else

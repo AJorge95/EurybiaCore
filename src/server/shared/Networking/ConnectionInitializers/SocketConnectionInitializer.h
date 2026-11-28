@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,13 +15,13 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_SOCKET_CONNECTION_INITIALIZER_H
-#define TRINITYCORE_SOCKET_CONNECTION_INITIALIZER_H
+#ifndef EURYBIACORE_SOCKET_CONNECTION_INITIALIZER_H
+#define EURYBIACORE_SOCKET_CONNECTION_INITIALIZER_H
 
 #include <memory>
 #include <span>
 
-namespace Trinity::Net
+namespace Eurybia::Net
 {
 struct SocketConnectionInitializer : public std::enable_shared_from_this<SocketConnectionInitializer>
 {
@@ -48,4 +48,4 @@ struct SocketConnectionInitializer : public std::enable_shared_from_this<SocketC
 };
 }
 
-#endif // TRINITYCORE_SOCKET_CONNECTION_INITIALIZER_H
+#endif // EURYBIACORE_SOCKET_CONNECTION_INITIALIZER_H

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -50,7 +50,7 @@ class spell_sunwell_plateau_cataclysm_breath : public SpellScript
         Unit* caster = GetCaster();
         std::array<uint32, 8> spellsToCast = PossibleSpells;
 
-        Trinity::Containers::RandomShuffle(spellsToCast);
+        Eurybia::Containers::RandomShuffle(spellsToCast);
 
         for (uint32 i = 0; i < 4; ++i)
             caster->CastSpell(caster, spellsToCast[i]);

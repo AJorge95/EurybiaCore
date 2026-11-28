@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -84,7 +84,7 @@ auto fmt::formatter<ObjectGuid>::format(ObjectGuid const& guid, FormatContext& c
     return ctx.out();
 }
 
-template TC_GAME_API fmt::appender fmt::formatter<ObjectGuid>::format<fmt::format_context>(ObjectGuid const&, format_context&) const;
+template EC_GAME_API fmt::appender fmt::formatter<ObjectGuid>::format<fmt::format_context>(ObjectGuid const&, format_context&) const;
 
 std::string_view ObjectGuid::GetTypeName(HighGuid high)
 {
@@ -109,12 +109,12 @@ std::string_view ObjectGuid::GetTypeName(HighGuid high)
 
 std::string ObjectGuid::ToString() const
 {
-    return Trinity::StringFormat("{}", *this);
+    return Eurybia::StringFormat("{}", *this);
 }
 
 std::string ObjectGuid::ToHexString() const
 {
-    return Trinity::StringFormat("0x{:016X}", _guid);
+    return Eurybia::StringFormat("0x{:016X}", _guid);
 }
 
 void PackedGuid::Set(ObjectGuid const& guid)
@@ -176,7 +176,7 @@ ObjectGuid::LowType ObjectGuidGenerator::Generate()
 
 void ObjectGuidGenerator::HandleCounterOverflow()
 {
-    TC_LOG_ERROR("misc", "{} guid overflow!! Can't continue, shutting down server. ", ObjectGuid::GetTypeName(_high));
+    EC_LOG_ERROR("misc", "{} guid overflow!! Can't continue, shutting down server. ", ObjectGuid::GetTypeName(_high));
     World::StopNow(ERROR_EXIT_CODE);
 }
 

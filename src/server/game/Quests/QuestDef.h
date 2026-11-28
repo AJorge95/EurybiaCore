@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_QUEST_H
-#define TRINITYCORE_QUEST_H
+#ifndef EURYBIACORE_QUEST_H
+#define EURYBIACORE_QUEST_H
 
 #include "Common.h"
 #include "DatabaseEnvFwd.h"
@@ -156,7 +156,7 @@ enum QuestFlags
 enum QuestSpecialFlags
 {
     QUEST_SPECIAL_FLAGS_NONE                 = 0x000,
-    // Trinity flags for set SpecialFlags in DB if required but used only at server
+    // Eurybia flags for set SpecialFlags in DB if required but used only at server
     QUEST_SPECIAL_FLAGS_REPEATABLE           = 0x001,   // Set by 1 in SpecialFlags from DB
     QUEST_SPECIAL_FLAGS_EXPLORATION_OR_EVENT = 0x002,   // Set by 2 in SpecialFlags from DB (if required area explore, spell SPELL_EFFECT_QUEST_COMPLETE casting, table `FECT_QUEST_COMPLETE casting, table `*_script` command SCRIPT_COMMAND_QUEST_EXPLORED use, set from script)
     QUEST_SPECIAL_FLAGS_AUTO_ACCEPT          = 0x004,   // Set by 4 in SpecialFlags in DB if the quest is to be auto-accepted.
@@ -198,7 +198,7 @@ struct QuestOfferRewardLocale
 // This Quest class provides a convenient way to access a few pretotaled (cached) quest details,
 // all base quest information, and any utility functions such as generating the amount of
 // xp to give
-class TC_GAME_API Quest
+class EC_GAME_API Quest
 {
     friend class ObjectMgr;
     public:
@@ -336,7 +336,7 @@ class TC_GAME_API Quest
         // Helpers
         static uint32 RoundXPValue(uint32 xp);
 
-        Trinity::unique_weak_ptr<Quest> GetWeakPtr() const { return _weakRef; }
+        Eurybia::unique_weak_ptr<Quest> GetWeakPtr() const { return _weakRef; }
 
         std::vector<uint32> DependentPreviousQuests;
         std::vector<uint32> DependentBreadcrumbQuests;
@@ -419,7 +419,7 @@ class TC_GAME_API Quest
         uint32 _rewardMailSenderEntry = 0;
         uint32 _specialFlags = 0; // custom flags, not sniffed/WDB
 
-        Trinity::unique_weak_ptr<Quest> _weakRef;
+        Eurybia::unique_weak_ptr<Quest> _weakRef;
 };
 
 struct QuestStatusData

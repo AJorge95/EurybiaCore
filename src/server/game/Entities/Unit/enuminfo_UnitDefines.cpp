@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -20,14 +20,14 @@
 #include "SmartEnum.h"
 #include <stdexcept>
 
-namespace Trinity::Impl::EnumUtilsImpl
+namespace Eurybia::Impl::EnumUtilsImpl
 {
 
 /***************************************************************\
 |* data for enum 'UnitFlags' in 'UnitDefines.h' auto-generated *|
 \***************************************************************/
 template <>
-TC_API_EXPORT EnumText EnumUtils<UnitFlags>::ToString(UnitFlags value)
+EC_API_EXPORT EnumText EnumUtils<UnitFlags>::ToString(UnitFlags value)
 {
     switch (value)
     {
@@ -68,10 +68,10 @@ TC_API_EXPORT EnumText EnumUtils<UnitFlags>::ToString(UnitFlags value)
 }
 
 template <>
-TC_API_EXPORT size_t EnumUtils<UnitFlags>::Count() { return 32; }
+EC_API_EXPORT size_t EnumUtils<UnitFlags>::Count() { return 32; }
 
 template <>
-TC_API_EXPORT UnitFlags EnumUtils<UnitFlags>::FromIndex(size_t index)
+EC_API_EXPORT UnitFlags EnumUtils<UnitFlags>::FromIndex(size_t index)
 {
     switch (index)
     {
@@ -112,7 +112,7 @@ TC_API_EXPORT UnitFlags EnumUtils<UnitFlags>::FromIndex(size_t index)
 }
 
 template <>
-TC_API_EXPORT size_t EnumUtils<UnitFlags>::ToIndex(UnitFlags value)
+EC_API_EXPORT size_t EnumUtils<UnitFlags>::ToIndex(UnitFlags value)
 {
     switch (value)
     {
@@ -156,7 +156,7 @@ TC_API_EXPORT size_t EnumUtils<UnitFlags>::ToIndex(UnitFlags value)
 |* data for enum 'NPCFlags' in 'UnitDefines.h' auto-generated *|
 \**************************************************************/
 template <>
-TC_API_EXPORT EnumText EnumUtils<NPCFlags>::ToString(NPCFlags value)
+EC_API_EXPORT EnumText EnumUtils<NPCFlags>::ToString(NPCFlags value)
 {
     switch (value)
     {
@@ -192,10 +192,10 @@ TC_API_EXPORT EnumText EnumUtils<NPCFlags>::ToString(NPCFlags value)
 }
 
 template <>
-TC_API_EXPORT size_t EnumUtils<NPCFlags>::Count() { return 27; }
+EC_API_EXPORT size_t EnumUtils<NPCFlags>::Count() { return 27; }
 
 template <>
-TC_API_EXPORT NPCFlags EnumUtils<NPCFlags>::FromIndex(size_t index)
+EC_API_EXPORT NPCFlags EnumUtils<NPCFlags>::FromIndex(size_t index)
 {
     switch (index)
     {
@@ -231,7 +231,7 @@ TC_API_EXPORT NPCFlags EnumUtils<NPCFlags>::FromIndex(size_t index)
 }
 
 template <>
-TC_API_EXPORT size_t EnumUtils<NPCFlags>::ToIndex(NPCFlags value)
+EC_API_EXPORT size_t EnumUtils<NPCFlags>::ToIndex(NPCFlags value)
 {
     switch (value)
     {

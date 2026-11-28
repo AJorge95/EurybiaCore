@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -30,7 +30,7 @@
 #include <unordered_map>
 #include <utility>
 
-namespace Trinity
+namespace Eurybia
 {
     namespace Asio
     {
@@ -66,14 +66,14 @@ struct MetricData
     std::atomic<MetricData*> QueueLink;
 };
 
-class TC_COMMON_API Metric
+class EC_COMMON_API Metric
 {
 private:
     std::iostream& GetDataStream() { return *_dataStream; }
     std::unique_ptr<std::iostream> _dataStream;
     MPSCQueue<MetricData, &MetricData::QueueLink> _queuedData;
-    std::unique_ptr<Trinity::Asio::DeadlineTimer> _batchTimer;
-    std::unique_ptr<Trinity::Asio::DeadlineTimer> _overallStatusTimer;
+    std::unique_ptr<Eurybia::Asio::DeadlineTimer> _batchTimer;
+    std::unique_ptr<Eurybia::Asio::DeadlineTimer> _overallStatusTimer;
     int32 _updateInterval = 0;
     int32 _overallStatusTimerInterval = 0;
     bool _enabled = false;
@@ -108,7 +108,7 @@ public:
     ~Metric();
     static Metric* instance();
 
-    void Initialize(std::string const& realmName, Trinity::Asio::IoContext& ioContext, std::function<void()> overallStatusLogger);
+    void Initialize(std::string const& realmName, Eurybia::Asio::IoContext& ioContext, std::function<void()> overallStatusLogger);
     void LoadFromConfigs();
     void Update();
     bool ShouldLog(std::string const& category, int64 value) const;
@@ -166,33 +166,33 @@ Optional<MetricStopWatch<LoggerType>> MakeMetricStopWatch(LoggerType&& loggerFun
     return Optional<MetricStopWatch<LoggerType>>(std::in_place, std::forward<LoggerType>(loggerFunc));
 }
 
-#define TC_METRIC_TAG(name, value) MetricTag(name, value)
+#define EC_METRIC_TAG(name, value) MetricTag(name, value)
 
-#define TC_METRIC_DO_CONCAT(a, b) a ## b
-#define TC_METRIC_CONCAT(a, b) TC_METRIC_DO_CONCAT(a, b)
-#define TC_METRIC_UNIQUE_NAME(name) TC_METRIC_CONCAT(name, __LINE__)
+#define EC_METRIC_DO_CONCAT(a, b) a ## b
+#define EC_METRIC_CONCAT(a, b) EC_METRIC_DO_CONCAT(a, b)
+#define EC_METRIC_UNIQUE_NAME(name) EC_METRIC_CONCAT(name, __LINE__)
 
 #if defined PERFORMANCE_PROFILING || defined WITHOUT_METRICS
-#define TC_METRIC_EVENT(category, title, description) ((void)0)
-#define TC_METRIC_VALUE(category, value, ...) ((void)0)
-#define TC_METRIC_TIMER(category, ...) ((void)0)
-#define TC_METRIC_DETAILED_EVENT(category, title, description) ((void)0)
-#define TC_METRIC_DETAILED_TIMER(category, ...) ((void)0)
-#define TC_METRIC_DETAILED_NO_THRESHOLD_TIMER(category, ...) ((void)0)
+#define EC_METRIC_EVENT(category, title, description) ((void)0)
+#define EC_METRIC_VALUE(category, value, ...) ((void)0)
+#define EC_METRIC_TIMER(category, ...) ((void)0)
+#define EC_METRIC_DETAILED_EVENT(category, title, description) ((void)0)
+#define EC_METRIC_DETAILED_TIMER(category, ...) ((void)0)
+#define EC_METRIC_DETAILED_NO_THRESHOLD_TIMER(category, ...) ((void)0)
 #else
-#  if TRINITY_PLATFORM != TRINITY_PLATFORM_WINDOWS
-#define TC_METRIC_EVENT(category, title, description)                  \
+#  if EURYBIA_PLATFORM != EURYBIA_PLATFORM_WINDOWS
+#define EC_METRIC_EVENT(category, title, description)                  \
         do {                                                           \
             if (sMetric->IsEnabled())                                  \
                 sMetric->LogEvent(category, title, description);       \
         } while (0)
-#define TC_METRIC_VALUE(category, value, ...)                          \
+#define EC_METRIC_VALUE(category, value, ...)                          \
         do {                                                           \
             if (sMetric->IsEnabled())                                  \
                 sMetric->LogValue(category, value, ##__VA_ARGS__);     \
         } while (0)
 #  else
-#define TC_METRIC_EVENT(category, title, description)                  \
+#define EC_METRIC_EVENT(category, title, description)                  \
         __pragma(warning(push))                                        \
         __pragma(warning(disable:4127))                                \
         do {                                                           \
@@ -200,7 +200,7 @@ Optional<MetricStopWatch<LoggerType>> MakeMetricStopWatch(LoggerType&& loggerFun
                 sMetric->LogEvent(category, title, description);       \
         } while (0)                                                    \
         __pragma(warning(pop))
-#define TC_METRIC_VALUE(category, value, ...)                          \
+#define EC_METRIC_VALUE(category, value, ...)                          \
         __pragma(warning(push))                                        \
         __pragma(warning(disable:4127))                                \
         do {                                                           \
@@ -209,26 +209,26 @@ Optional<MetricStopWatch<LoggerType>> MakeMetricStopWatch(LoggerType&& loggerFun
         } while (0)                                                    \
         __pragma(warning(pop))
 #  endif
-#define TC_METRIC_TIMER(category, ...)                                                                           \
-        auto TC_METRIC_UNIQUE_NAME(__tc_metric_stop_watch) = MakeMetricStopWatch([&](TimePoint start)            \
+#define EC_METRIC_TIMER(category, ...)                                                                           \
+        auto EC_METRIC_UNIQUE_NAME(__tc_metric_stop_watch) = MakeMetricStopWatch([&](TimePoint start)            \
         {                                                                                                        \
             sMetric->LogValue(category, std::chrono::steady_clock::now() - start, ##__VA_ARGS__);                \
         });
 #  if defined WITH_DETAILED_METRICS
-#define TC_METRIC_DETAILED_TIMER(category, ...)                                                                  \
-        auto TC_METRIC_UNIQUE_NAME(__tc_metric_stop_watch) = MakeMetricStopWatch([&](TimePoint start)            \
+#define EC_METRIC_DETAILED_TIMER(category, ...)                                                                  \
+        auto EC_METRIC_UNIQUE_NAME(__tc_metric_stop_watch) = MakeMetricStopWatch([&](TimePoint start)            \
         {                                                                                                        \
             int64 duration = int64(std::chrono::duration_cast<Milliseconds>(std::chrono::steady_clock::now() - start).count()); \
             std::string category2 = category;                                                                    \
             if (sMetric->ShouldLog(category2, duration))                                                         \
                 sMetric->LogValue(std::move(category2), duration, ##__VA_ARGS__);                                \
         });
-#define TC_METRIC_DETAILED_NO_THRESHOLD_TIMER(category, ...) TC_METRIC_TIMER(category, ##__VA_ARGS__)
-#define TC_METRIC_DETAILED_EVENT(category, title, description) TC_METRIC_EVENT(category, title, description)
+#define EC_METRIC_DETAILED_NO_THRESHOLD_TIMER(category, ...) EC_METRIC_TIMER(category, ##__VA_ARGS__)
+#define EC_METRIC_DETAILED_EVENT(category, title, description) EC_METRIC_EVENT(category, title, description)
 #  else
-#define TC_METRIC_DETAILED_EVENT(category, title, description) ((void)0)
-#define TC_METRIC_DETAILED_TIMER(category, ...) ((void)0)
-#define TC_METRIC_DETAILED_NO_THRESHOLD_TIMER(category, ...) ((void)0)
+#define EC_METRIC_DETAILED_EVENT(category, title, description) ((void)0)
+#define EC_METRIC_DETAILED_TIMER(category, ...) ((void)0)
+#define EC_METRIC_DETAILED_NO_THRESHOLD_TIMER(category, ...) ((void)0)
 #  endif
 
 #endif

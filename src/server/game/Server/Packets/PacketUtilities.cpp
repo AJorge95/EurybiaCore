@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -44,7 +44,7 @@ bool WorldPackets::Strings::Utf8::Validate(std::string const& value)
 
 bool WorldPackets::Strings::Hyperlinks::Validate(std::string const& value)
 {
-    if (!Trinity::Hyperlinks::CheckAllLinks(value))
+    if (!Eurybia::Hyperlinks::CheckAllLinks(value))
         throw InvalidHyperlinkException(value);
     return true;
 }
@@ -58,5 +58,5 @@ bool WorldPackets::Strings::NoHyperlinks::Validate(std::string const& value)
 
 WorldPackets::PacketArrayMaxCapacityException::PacketArrayMaxCapacityException(std::size_t requestedSize, std::size_t sizeLimit)
 {
-    message().assign("Attempted to read more array elements from packet " + Trinity::ToString(requestedSize) + " than allowed " + Trinity::ToString(sizeLimit));
+    message().assign("Attempted to read more array elements from packet " + Eurybia::ToString(requestedSize) + " than allowed " + Eurybia::ToString(sizeLimit));
 }

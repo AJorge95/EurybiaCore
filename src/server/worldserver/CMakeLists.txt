@@ -1,4 +1,4 @@
-# This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+# This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
 #
 # This file is free software; as a special exception the author gives
 # unlimited permission to copy and/or distribute it, with or without
@@ -32,14 +32,14 @@ add_executable(worldserver
 
 if(NOT WIN32)
   target_compile_definitions(worldserver PRIVATE
-    _TRINITY_CORE_CONFIG="${CONF_DIR}/worldserver.conf"
-    _TRINITY_CORE_CONFIG_DIR="${CONF_DIR}/worldserver.conf.d"
+    _EURYBIA_CORE_CONFIG="${CONF_DIR}/worldserver.conf"
+    _EURYBIA_CORE_CONFIG_DIR="${CONF_DIR}/worldserver.conf.d"
   )
 endif()
 
 target_link_libraries(worldserver
   PRIVATE
-    trinity-core-interface
+    eurybia-core-interface
   PUBLIC
     scripts
     game

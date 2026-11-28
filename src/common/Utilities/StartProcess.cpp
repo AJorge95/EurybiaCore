@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -39,7 +39,7 @@
 
 namespace bp = boost::process;
 
-namespace Trinity
+namespace Eurybia
 {
 class AsyncProcessResultImplementation
     : public AsyncProcessResult
@@ -74,7 +74,7 @@ public:
     {
         ASSERT(!my_child, "Process started already!");
 
-#if TRINITY_COMPILER == TRINITY_COMPILER_MICROSOFT
+#if EURYBIA_COMPILER == EURYBIA_COMPILER_MICROSOFT
 #pragma warning(push)
 #pragma warning(disable:4297)
 /*
@@ -88,18 +88,18 @@ public:
 #endif
         bp::ipstream outStream;
         bp::ipstream errStream;
-#if TRINITY_COMPILER == TRINITY_COMPILER_MICROSOFT
+#if EURYBIA_COMPILER == EURYBIA_COMPILER_MICROSOFT
 #pragma warning(pop)
 #endif
 
         if (is_secure)
         {
-            TC_LOG_TRACE(logger, R"(Starting process "{}".)",
+            EC_LOG_TRACE(logger, R"(Starting process "{}".)",
                 executable);
         }
         else
         {
-            TC_LOG_TRACE(logger, R"(Starting process "{}" with arguments: "{}".)",
+            EC_LOG_TRACE(logger, R"(Starting process "{}" with arguments: "{}".)",
                 executable, fmt::join(args, " "));
         }
 
@@ -136,7 +136,7 @@ public:
 
         if (ec)
         {
-            TC_LOG_ERROR(logger, R"(>> Failed to start process "{}": {})", executable, ec.message());
+            EC_LOG_ERROR(logger, R"(>> Failed to start process "{}": {})", executable, ec.message());
             return EXIT_FAILURE;
         }
 
@@ -147,7 +147,7 @@ public:
             {
                 std::erase(line, '\r');
                 if (!line.empty())
-                    TC_LOG_INFO(logger, "{}", line);
+                    EC_LOG_INFO(logger, "{}", line);
             }
         });
 
@@ -158,7 +158,7 @@ public:
             {
                 std::erase(line, '\r');
                 if (!line.empty())
-                    TC_LOG_ERROR(logger, "{}", line);
+                    EC_LOG_ERROR(logger, "{}", line);
             }
         });
 
@@ -169,7 +169,7 @@ public:
         stdOutReader.wait();
         stdErrReader.wait();
 
-        TC_LOG_TRACE(logger, R"(>> Process "{}" finished with return value {}.)",
+        EC_LOG_TRACE(logger, R"(>> Process "{}" finished with return value {}.)",
             executable, result);
 
         return result;
@@ -231,4 +231,4 @@ std::string SearchExecutableInPath(std::string const& filename)
     }
 }
 
-} // namespace Trinity
+} // namespace Eurybia

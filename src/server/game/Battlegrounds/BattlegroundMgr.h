@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -27,7 +27,7 @@
 
 struct BattlemasterListEntry;
 
-typedef std::map<uint32, Trinity::unique_trackable_ptr<Battleground>> BattlegroundContainer;
+typedef std::map<uint32, Eurybia::unique_trackable_ptr<Battleground>> BattlegroundContainer;
 typedef std::set<uint32> BattlegroundClientIdsContainer;
 
 typedef std::unordered_map<uint32, BattlegroundTypeId> BattleMastersMap;
@@ -77,7 +77,7 @@ namespace WorldPackets
     }
 }
 
-class TC_GAME_API BattlegroundMgr
+class EC_GAME_API BattlegroundMgr
 {
     private:
         BattlegroundMgr();

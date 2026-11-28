@@ -323,7 +323,7 @@ struct SymbolDetail
     bool HasChildren;
 };
 
-class TC_COMMON_API WheatyExceptionReport
+class EC_COMMON_API WheatyExceptionReport
 {
     public:
 

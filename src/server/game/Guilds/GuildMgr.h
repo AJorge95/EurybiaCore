@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -26,7 +26,7 @@
 
 class Guild;
 
-class TC_GAME_API GuildMgr
+class EC_GAME_API GuildMgr
 {
 private:
     GuildMgr();
@@ -51,7 +51,7 @@ public:
 
     void ResetTimes();
 protected:
-    typedef std::unordered_map<ObjectGuid::LowType, Trinity::unique_trackable_ptr<Guild>> GuildContainer;
+    typedef std::unordered_map<ObjectGuid::LowType, Eurybia::unique_trackable_ptr<Guild>> GuildContainer;
     ObjectGuid::LowType NextGuildId;
     GuildContainer GuildStore;
 };

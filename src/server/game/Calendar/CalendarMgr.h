@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_CALENDARMGR_H
-#define TRINITY_CALENDARMGR_H
+#ifndef EURYBIA_CALENDARMGR_H
+#define EURYBIA_CALENDARMGR_H
 
 #include "Common.h"
 #include "DatabaseEnvFwd.h"
@@ -139,7 +139,7 @@ enum CalendarLimits
 
 #define CALENDAR_DEFAULT_RESPONSE_TIME  946684800 // 01/01/2000 00:00:00
 
-struct TC_GAME_API CalendarInvite
+struct EC_GAME_API CalendarInvite
 {
     public:
         CalendarInvite(CalendarInvite const& calendarInvite, uint64 inviteId, uint64 eventId)
@@ -204,7 +204,7 @@ struct TC_GAME_API CalendarInvite
         std::string _note;
 };
 
-struct TC_GAME_API CalendarEvent
+struct EC_GAME_API CalendarEvent
 {
     public:
         CalendarEvent(CalendarEvent const& calendarEvent, uint64 eventId)
@@ -293,7 +293,7 @@ typedef std::vector<CalendarInvite*> CalendarInviteStore;
 typedef std::set<CalendarEvent*> CalendarEventStore;
 typedef std::map<uint64 /* eventId */, CalendarInviteStore > CalendarEventInviteStore;
 
-class TC_GAME_API CalendarMgr
+class EC_GAME_API CalendarMgr
 {
     private:
         CalendarMgr();

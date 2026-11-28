@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -65,7 +65,7 @@ typedef std::unordered_map<Player*, UpdateData> UpdateDataMapType;
 float const DEFAULT_COLLISION_HEIGHT = 2.03128f; // Most common value in dbc
 static constexpr Milliseconds const HEARTBEAT_INTERVAL = 5s + 200ms;
 
-class TC_GAME_API Object
+class EC_GAME_API Object
 {
     public:
         virtual ~Object();
@@ -217,7 +217,7 @@ class TC_GAME_API Object
 
         virtual std::string GetDebugInfo() const;
 
-        Trinity::unique_weak_ptr<Object> GetWeakPtr() const { return m_scriptRef; }
+        Eurybia::unique_weak_ptr<Object> GetWeakPtr() const { return m_scriptRef; }
 
     protected:
         Object();
@@ -262,7 +262,7 @@ class TC_GAME_API Object
         PackedGuid m_PackGUID;
 
         struct NoopObjectDeleter { void operator()(Object*) const { /*noop - not managed*/ } };
-        Trinity::unique_trackable_ptr<Object> m_scriptRef;
+        Eurybia::unique_trackable_ptr<Object> m_scriptRef;
 
         // for output helpfull error messages from asserts
         bool PrintIndexError(uint32 index, bool set) const;
@@ -335,7 +335,7 @@ struct FindGameObjectOptions
     Optional<GameobjectTypes> GameObjectType;
 };
 
-class TC_GAME_API WorldObject : public Object, public WorldLocation
+class EC_GAME_API WorldObject : public Object, public WorldLocation
 {
     protected:
         explicit WorldObject(bool isWorldObject); //note: here it means if it is in grid object list or world object list
@@ -651,7 +651,7 @@ class TC_GAME_API WorldObject : public Object, public WorldLocation
         bool CanDetectStealthOf(WorldObject const* obj, bool checkAlert = false) const;
 };
 
-namespace Trinity
+namespace Eurybia
 {
     // Binary predicate to sort WorldObjects based on the distance to a reference WorldObject
     class ObjectDistanceOrderPred

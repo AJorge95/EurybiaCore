@@ -1,4 +1,4 @@
-# This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+# This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
 #
 # This file is free software; as a special exception the author gives
 # unlimited permission to copy and/or distribute it, with or without
@@ -48,7 +48,7 @@ target_include_directories(game
 
 target_link_libraries(game
   PRIVATE
-    trinity-core-interface
+    eurybia-core-interface
   PUBLIC
     game-interface)
 
@@ -61,7 +61,7 @@ endif()
 set_target_properties(game
   PROPERTIES
     COMPILE_WARNING_AS_ERROR ${WITH_WARNINGS_AS_ERRORS}
-    DEFINE_SYMBOL TRINITY_API_EXPORT_GAME
+    DEFINE_SYMBOL EURYBIA_API_EXPORT_GAME
     FOLDER "server")
 
 if(BUILD_SHARED_LIBS)

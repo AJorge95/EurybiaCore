@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
- #ifndef TRINITY_THREATMANAGER_H
- #define TRINITY_THREATMANAGER_H
+ #ifndef EURYBIA_THREATMANAGER_H
+ #define EURYBIA_THREATMANAGER_H
 
 #include "Common.h"
 #include "IteratorPair.h"
@@ -87,7 +87,7 @@ enum class ThreatListClientUpdateFlags : uint8
 DEFINE_ENUM_FLAG(ThreatListClientUpdateFlags);
 
 // Please check Game/Combat/ThreatManager.h for documentation on how this class works!
-class TC_GAME_API ThreatManager
+class EC_GAME_API ThreatManager
 {
     public:
         class Heap;
@@ -128,11 +128,11 @@ class TC_GAME_API ThreatManager
         uint32 GetThreatListPlayerCount(bool includeOffline = false) const;
         // fastest of the three threat list getters - gets the threat list in "arbitrary" order
         // iterators will invalidate on adding/removing entries from the threat list; slightly less finicky than GetSorted.
-        Trinity::IteratorPair<ThreatListIterator, std::nullptr_t> GetUnsortedThreatList() const;
+        Eurybia::IteratorPair<ThreatListIterator, std::nullptr_t> GetUnsortedThreatList() const;
         // slightly slower than GetUnsorted, but, well...sorted - only use it if you need the sorted property, of course
         // this iterator pair will invalidate on any modification (even indirect) of the threat list; spell casts and similar can all induce this!
         // note: current tank is NOT guaranteed to be the first entry in this list - check GetLastVictim separately if you want that!
-        Trinity::IteratorPair<ThreatListIterator, std::nullptr_t> GetSortedThreatList() const;
+        Eurybia::IteratorPair<ThreatListIterator, std::nullptr_t> GetSortedThreatList() const;
         // slowest of the three threat list getters (by far), but lets you modify the threat references - this is also sorted
         std::vector<ThreatReference*> GetModifiableThreatList();
 
@@ -266,7 +266,7 @@ class TC_GAME_API ThreatManager
 };
 
 // Please check Game/Combat/ThreatManager.h for documentation on how this class works!
-class TC_GAME_API ThreatReference
+class EC_GAME_API ThreatReference
 {
     public:
         enum TauntState : uint32 { TAUNT_STATE_DETAUNT = 0, TAUNT_STATE_NONE = 1, TAUNT_STATE_TAUNT = 2 };

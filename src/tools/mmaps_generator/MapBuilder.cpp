@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -148,7 +148,7 @@ namespace MMAP
             mapID = (*itr).m_mapId;
 
             files.clear();
-            getDirContents(files, "vmaps", Trinity::StringFormat("{:03}*.vmtile", mapID));
+            getDirContents(files, "vmaps", Eurybia::StringFormat("{:03}*.vmtile", mapID));
             for (uint32 i = 0; i < files.size(); ++i)
             {
                 tileX = uint32(atoi(files[i].substr(7,2).c_str()));
@@ -160,7 +160,7 @@ namespace MMAP
             }
 
             files.clear();
-            getDirContents(files, "maps", Trinity::StringFormat("{:03}*", mapID));
+            getDirContents(files, "maps", Eurybia::StringFormat("{:03}*", mapID));
             for (uint32 i = 0; i < files.size(); ++i)
             {
                 tileY = uint32(atoi(files[i].substr(3,2).c_str()));
@@ -573,13 +573,13 @@ namespace MMAP
             return;
         }
 
-        std::string fileName = Trinity::StringFormat("mmaps/{:03}.mmap", mapID);
+        std::string fileName = Eurybia::StringFormat("mmaps/{:03}.mmap", mapID);
 
         FILE* file = fopen(fileName.c_str(), "wb");
         if (!file)
         {
             dtFreeNavMesh(navMesh);
-            perror(Trinity::StringFormat("[Map {:03}] Failed to open {} for writing!\n", mapID, fileName).c_str());
+            perror(Eurybia::StringFormat("[Map {:03}] Failed to open {} for writing!\n", mapID, fileName).c_str());
             return;
         }
 
@@ -594,7 +594,7 @@ namespace MMAP
         dtNavMesh* navMesh)
     {
         // console output
-        std::string tileString = Trinity::StringFormat("[Map {:03}] [{:02},{:02}]]: ", mapID, tileX, tileY);
+        std::string tileString = Eurybia::StringFormat("[Map {:03}] [{:02},{:02}]]: ", mapID, tileX, tileY);
         printf("%s Building movemap tiles...\n", tileString.c_str());
 
         IntermediateValues iv;
@@ -883,11 +883,11 @@ namespace MMAP
             }
 
             // file output
-            std::string fileName = Trinity::StringFormat("mmaps/{:03}{:02}{:02}.mmtile", mapID, tileY, tileX);
+            std::string fileName = Eurybia::StringFormat("mmaps/{:03}{:02}{:02}.mmtile", mapID, tileY, tileX);
             FILE* file = fopen(fileName.c_str(), "wb");
             if (!file)
             {
-                perror(Trinity::StringFormat("[Map {:03}] Failed to open {} for writing!\n", mapID, fileName).c_str());
+                perror(Eurybia::StringFormat("[Map {:03}] Failed to open {} for writing!\n", mapID, fileName).c_str());
                 navMesh->removeTile(tileRef, nullptr, nullptr);
                 break;
             }
@@ -1053,7 +1053,7 @@ namespace MMAP
     /**************************************************************************/
     bool TileBuilder::shouldSkipTile(uint32 mapID, uint32 tileX, uint32 tileY) const
     {
-        std::string fileName = Trinity::StringFormat("mmaps/{:03}{:02}{:02}.mmtile", mapID, tileY, tileX);
+        std::string fileName = Eurybia::StringFormat("mmaps/{:03}{:02}{:02}.mmtile", mapID, tileY, tileX);
         FILE* file = fopen(fileName.c_str(), "rb");
         if (!file)
             return false;

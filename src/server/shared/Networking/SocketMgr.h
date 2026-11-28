@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_SOCKET_MGR_H
-#define TRINITYCORE_SOCKET_MGR_H
+#ifndef EURYBIACORE_SOCKET_MGR_H
+#define EURYBIACORE_SOCKET_MGR_H
 
 #include "AsyncAcceptor.h"
 #include "Errors.h"
@@ -25,7 +25,7 @@
 #include <boost/asio/ip/tcp.hpp>
 #include <memory>
 
-namespace Trinity::Net
+namespace Eurybia::Net
 {
 template<class SocketType>
 class SocketMgr
@@ -52,13 +52,13 @@ public:
         }
         catch (boost::system::system_error const& err)
         {
-            TC_LOG_ERROR("network", "Exception caught in SocketMgr.StartNetwork ({}:{}): {}", bindIp, port, err.what());
+            EC_LOG_ERROR("network", "Exception caught in SocketMgr.StartNetwork ({}:{}): {}", bindIp, port, err.what());
             return false;
         }
 
         if (!acceptor->Bind())
         {
-            TC_LOG_ERROR("network", "StartNetwork failed to bind socket acceptor");
+            EC_LOG_ERROR("network", "StartNetwork failed to bind socket acceptor");
             return false;
         }
 
@@ -107,7 +107,7 @@ public:
         }
         catch (boost::system::system_error const& err)
         {
-            TC_LOG_WARN("network", "Failed to retrieve client's remote address {}", err.what());
+            EC_LOG_WARN("network", "Failed to retrieve client's remote address {}", err.what());
         }
     }
 
@@ -143,4 +143,4 @@ protected:
 };
 }
 
-#endif // TRINITYCORE_SOCKET_MGR_H
+#endif // EURYBIACORE_SOCKET_MGR_H

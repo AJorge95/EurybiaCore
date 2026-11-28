@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -245,7 +245,7 @@ This class is used to:
 3. some certain cases, same for all battlegrounds
 4. It has properties same for all battlegrounds
 */
-class TC_GAME_API Battleground
+class EC_GAME_API Battleground
 {
     public:
         Battleground();
@@ -510,8 +510,8 @@ class TC_GAME_API Battleground
             return &itr->second;
         }
 
-        Trinity::unique_weak_ptr<Battleground> GetWeakPtr() const { return m_weakRef; }
-        void SetWeakPtr(Trinity::unique_weak_ptr<Battleground> weakRef) { m_weakRef = std::move(weakRef); }
+        Eurybia::unique_weak_ptr<Battleground> GetWeakPtr() const { return m_weakRef; }
+        void SetWeakPtr(Eurybia::unique_weak_ptr<Battleground> weakRef) { m_weakRef = std::move(weakRef); }
 
     protected:
         // this method is called, when BG cannot spawn its own spirit guide, or something is wrong, It correctly ends Battleground
@@ -644,6 +644,6 @@ class TC_GAME_API Battleground
         float m_StartMaxDist;
         uint32 ScriptId;
 
-        Trinity::unique_weak_ptr<Battleground> m_weakRef;
+        Eurybia::unique_weak_ptr<Battleground> m_weakRef;
 };
 #endif

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -25,11 +25,11 @@
 
 int main(int argc, char* argv[])
 {
-    Trinity::VerifyOsVersion();
+    Eurybia::VerifyOsVersion();
 
-    Trinity::Locale::Init();
+    Eurybia::Locale::Init();
 
-    Trinity::Banner::Show("VMAP assembler", [](char const* text) { std::cout << text << std::endl; }, nullptr);
+    Eurybia::Banner::Show("VMAP assembler", [](char const* text) { std::cout << text << std::endl; }, nullptr);
 
     std::string src = "Buildings";
     std::string dest = "vmaps";
@@ -63,7 +63,7 @@ int main(int argc, char* argv[])
     return 0;
 }
 
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
 #include "WheatyExceptionReport.h"
 // must be at end of file because of init_seg pragma
 INIT_CRASH_HANDLER();

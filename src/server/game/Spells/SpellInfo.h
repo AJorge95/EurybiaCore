@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -170,7 +170,7 @@ enum SpellCustomAttributes
 
 uint32 GetTargetFlagMask(SpellTargetObjectTypes objType);
 
-class TC_GAME_API SpellImplicitTargetInfo
+class EC_GAME_API SpellImplicitTargetInfo
 {
 private:
     Targets _target;
@@ -201,7 +201,7 @@ private:
     static std::array<StaticData, TOTAL_SPELL_TARGETS> _data;
 };
 
-class TC_GAME_API SpellEffectInfo
+class EC_GAME_API SpellEffectInfo
 {
     friend class SpellInfo;
     SpellInfo const* _spellInfo;
@@ -273,7 +273,7 @@ private:
     std::unique_ptr<ImmunityInfo> _immunityInfo;
 };
 
-struct TC_GAME_API SpellDiminishInfo
+struct EC_GAME_API SpellDiminishInfo
 {
     DiminishingGroup DiminishGroup = DIMINISHING_NONE;
     DiminishingReturnsType DiminishReturnType = DRTYPE_NONE;
@@ -281,7 +281,7 @@ struct TC_GAME_API SpellDiminishInfo
     int32 DiminishDurationLimit = 0;
 };
 
-class TC_GAME_API SpellInfo
+class EC_GAME_API SpellInfo
 {
     friend class SpellMgr;
 

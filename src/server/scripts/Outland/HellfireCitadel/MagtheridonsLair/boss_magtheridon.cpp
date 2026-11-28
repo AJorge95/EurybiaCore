@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -529,7 +529,7 @@ class spell_magtheridon_blaze_target : public SpellScript
 
     void FilterTargets(std::list<WorldObject*>& targets)
     {
-        Trinity::Containers::RandomResize(targets, 1);
+        Eurybia::Containers::RandomResize(targets, 1);
     }
 
     void HandleScript(SpellEffIndex /*effIndex*/)
@@ -577,7 +577,7 @@ class spell_magtheridon_quake_target_selector : public SpellScript
 
     void FilterTargets(std::list<WorldObject*>& targets)
     {
-        Trinity::Containers::RandomResize(targets, 1);
+        Eurybia::Containers::RandomResize(targets, 1);
     }
 
     void HandleScript(SpellEffIndex /*effIndex*/)
@@ -606,7 +606,7 @@ class spell_magtheridon_debris : public SpellScript
 
     void FilterTargets(std::list<WorldObject*>& targets)
     {
-        Trinity::Containers::RandomResize(targets, 1);
+        Eurybia::Containers::RandomResize(targets, 1);
     }
 
     void HandleScript(SpellEffIndex /*effIndex*/)

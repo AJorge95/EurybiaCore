@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -16,7 +16,7 @@
  */
 
 #define CATCH_CONFIG_ENABLE_CHRONO_STRINGMAKER
-#include "tc_catch2.h"
+#include "ec_catch2.h"
 
 #include "Config.h"
 #include <boost/filesystem.hpp>
@@ -60,7 +60,7 @@ TEST_CASE("Environment variables", "[Config]")
     {
         REQUIRE(sConfigMgr->GetIntDefault("Int.Nested", 10) == 4242);
 
-        putenv(strdup("TC_INT_NESTED=8080"));
+        putenv(strdup("EC_INT_NESTED=8080"));
         REQUIRE(!sConfigMgr->OverrideWithEnvVariablesIfAny().empty());
         REQUIRE(sConfigMgr->GetIntDefault("Int.Nested", 10) == 8080);
     }
@@ -69,7 +69,7 @@ TEST_CASE("Environment variables", "[Config]")
     {
         REQUIRE(sConfigMgr->GetStringDefault("lower", "") == "simpleString");
 
-        putenv(strdup("TC_LOWER=envstring"));
+        putenv(strdup("EC_LOWER=envstring"));
         REQUIRE(!sConfigMgr->OverrideWithEnvVariablesIfAny().empty());
         REQUIRE(sConfigMgr->GetStringDefault("lower", "") == "envstring");
     }
@@ -78,7 +78,7 @@ TEST_CASE("Environment variables", "[Config]")
     {
         REQUIRE(sConfigMgr->GetStringDefault("UPPER", "") == "simpleString");
 
-        putenv(strdup("TC_UPPER=envupperstring"));
+        putenv(strdup("EC_UPPER=envupperstring"));
         REQUIRE(!sConfigMgr->OverrideWithEnvVariablesIfAny().empty());
         REQUIRE(sConfigMgr->GetStringDefault("UPPER", "") == "envupperstring");
     }
@@ -87,20 +87,20 @@ TEST_CASE("Environment variables", "[Config]")
     {
         REQUIRE(sConfigMgr->GetFloatDefault("SomeLong.NestedNameWithNumber.Like1", 0) == 1.0f);
 
-        putenv(strdup("TC_SOME_LONG_NESTED_NAME_WITH_NUMBER_LIKE_1=42"));
+        putenv(strdup("EC_SOME_LONG_NESTED_NAME_WITH_NUMBER_LIKE_1=42"));
         REQUIRE(!sConfigMgr->OverrideWithEnvVariablesIfAny().empty());
         REQUIRE(sConfigMgr->GetFloatDefault("SomeLong.NestedNameWithNumber.Like1", 0) == 42.0f);
     }
 
     SECTION("String that not exist in config")
     {
-        putenv(strdup("TC_UNIQUE_STRING=somevalue"));
+        putenv(strdup("EC_UNIQUE_STRING=somevalue"));
         REQUIRE(sConfigMgr->GetStringDefault("Unique.String", "") == "somevalue");
     }
 
     SECTION("Int that not exist in config")
     {
-        putenv(strdup("TC_UNIQUE_INT=100"));
+        putenv(strdup("EC_UNIQUE_INT=100"));
         REQUIRE(sConfigMgr->GetIntDefault("Unique.Int", 1) == 100);
     }
 

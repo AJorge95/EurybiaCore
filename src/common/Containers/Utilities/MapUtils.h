@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,12 +15,12 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_MAP_UTILS_H
-#define TRINITYCORE_MAP_UTILS_H
+#ifndef EURYBIACORE_MAP_UTILS_H
+#define EURYBIACORE_MAP_UTILS_H
 
 #include <type_traits>
 
-namespace Trinity::Containers
+namespace Eurybia::Containers
 {
 /**
  * Returns a pointer to mapped value (or the value itself if map stores pointers)
@@ -48,4 +48,4 @@ void MultimapErasePair(M<K, V, Rest...>& multimap, K const& key, V const& value)
     }
 }
 }
-#endif // TRINITYCORE_MAP_UTILS_H
+#endif // EURYBIACORE_MAP_UTILS_H

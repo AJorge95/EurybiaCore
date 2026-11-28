@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -26,7 +26,7 @@
 class Appender;
 struct LogMessage;
 
-class TC_COMMON_API Logger
+class EC_COMMON_API Logger
 {
     public:
         Logger(std::string const& name, LogLevel level);

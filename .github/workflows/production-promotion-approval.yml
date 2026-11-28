@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Immutable TrinityCore project release tag
+        description: Immutable EurybiaCore project release tag
         type: string
         required: true
       package_sha256:
@@ -48,7 +48,7 @@ jobs:
           LOCAL_VALIDATION_PROOF_PATH="$(jq -r '.inputs.local_validation_proof_path // empty' "$GITHUB_EVENT_PATH")"
           CONFIRMATION="$(jq -r '.inputs.confirmation // empty' "$GITHUB_EVENT_PATH")"
 
-          [[ "$RELEASE_TAG" =~ ^trinitycore-3\.3\.5-project-snapshot-[a-z0-9-]+$ ]] || { echo "Release tag format is invalid." >&2; exit 1; }
+          [[ "$RELEASE_TAG" =~ ^eurybiacore-3\.3\.5-project-snapshot-[a-z0-9-]+$ ]] || { echo "Release tag format is invalid." >&2; exit 1; }
           [[ "$PACKAGE_SHA256" =~ ^[0-9a-f]{64}$ ]] || { echo "Package SHA-256 must be 64 lowercase hexadecimal characters." >&2; exit 1; }
           [[ "$LOCAL_VALIDATION_PROOF_PATH" =~ ^docs/project/local-validation/[A-Za-z0-9][A-Za-z0-9._-]*\.md$ ]] || { echo "local validation proof must be a Markdown file under docs/project/local-validation/." >&2; exit 1; }
           [[ "$CONFIRMATION" == "AUTHORIZE $RELEASE_TAG $PACKAGE_SHA256" ]] || { echo "The typed owner confirmation does not match the selected release and digest." >&2; exit 1; }
@@ -68,7 +68,7 @@ jobs:
           mapfile -t ARCHIVES < <(jq -r '.assets[] | select(.name | endswith("-ubuntu26.04.tar.gz")) | [.name, .digest] | @tsv' "$RELEASE_JSON")
           [[ "${#ARCHIVES[@]}" == "1" ]] || { echo "Release must contain exactly one Ubuntu 26.04 package." >&2; exit 1; }
           IFS=$'	' read -r ARCHIVE_NAME API_PACKAGE_DIGEST <<< "${ARCHIVES[0]}"
-          [[ "$ARCHIVE_NAME" =~ ^trinitycore-3\.3\.5-[0-9a-f]{12}-ubuntu26\.04\.tar\.gz$ ]] || { echo "Unexpected package filename." >&2; exit 1; }
+          [[ "$ARCHIVE_NAME" =~ ^eurybiacore-3\.3\.5-[0-9a-f]{12}-ubuntu26\.04\.tar\.gz$ ]] || { echo "Unexpected package filename." >&2; exit 1; }
           [[ "$API_PACKAGE_DIGEST" == "sha256:$PACKAGE_SHA256" ]] || { echo "Release API package digest does not match the requested digest." >&2; exit 1; }
 
           SIDECAR_NAME="${ARCHIVE_NAME}.sha256"

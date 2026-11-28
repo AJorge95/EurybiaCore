@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,7 +15,7 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include "tc_catch2.h"
+#include "ec_catch2.h"
 
 #include "CompilerDefs.h"
 #include "UniqueTrackablePtr.h"
@@ -48,13 +48,13 @@ struct TestObj4 : public TestObj
 {
 };
 
-TEST_CASE("Trinity::unique_trackable_ptr frees memory", "[UniqueTrackablePtr]")
+TEST_CASE("Eurybia::unique_trackable_ptr frees memory", "[UniqueTrackablePtr]")
 {
     bool deleted = false;
 
     SECTION("reassigning new object deletes old one")
     {
-        Trinity::unique_trackable_ptr<TestObj> ptr = Trinity::make_unique_trackable<TestObj>(&deleted);
+        Eurybia::unique_trackable_ptr<TestObj> ptr = Eurybia::make_unique_trackable<TestObj>(&deleted);
 
         ptr.reset(new TestObj());
 
@@ -66,18 +66,18 @@ TEST_CASE("Trinity::unique_trackable_ptr frees memory", "[UniqueTrackablePtr]")
         REQUIRE(deleted == false);
 
         {
-            Trinity::unique_trackable_ptr<TestObj> ptr = Trinity::make_unique_trackable<TestObj>(&deleted);
+            Eurybia::unique_trackable_ptr<TestObj> ptr = Eurybia::make_unique_trackable<TestObj>(&deleted);
         }
 
         REQUIRE(deleted == true);
     }
 }
 
-TEST_CASE("Trinity::unique_weak_ptr", "[UniqueTrackablePtr]")
+TEST_CASE("Eurybia::unique_weak_ptr", "[UniqueTrackablePtr]")
 {
-    Trinity::unique_trackable_ptr<int> ptr = Trinity::make_unique_trackable<int>();
+    Eurybia::unique_trackable_ptr<int> ptr = Eurybia::make_unique_trackable<int>();
 
-    Trinity::unique_weak_ptr<int> weakRef = ptr;
+    Eurybia::unique_weak_ptr<int> weakRef = ptr;
 
     SECTION("when unique_trackable_ptr no longer holds a value then weak cannot retrieve it")
     {
@@ -91,7 +91,7 @@ TEST_CASE("Trinity::unique_weak_ptr", "[UniqueTrackablePtr]")
     {
         ptr.reset(new int);
 
-        Trinity::unique_weak_ptr<int> weakRef2 = ptr;
+        Eurybia::unique_weak_ptr<int> weakRef2 = ptr;
 
         REQUIRE(weakRef.expired());
         REQUIRE(!weakRef2.expired());
@@ -111,52 +111,52 @@ TEST_CASE("Trinity::unique_weak_ptr", "[UniqueTrackablePtr]")
 #pragma GCC diagnostic ignored "-Wreinterpret-base-class"
 #endif
 
-TEST_CASE("Trinity::unique_strong_ref_ptr type casts", "[UniqueTrackablePtr]")
+TEST_CASE("Eurybia::unique_strong_ref_ptr type casts", "[UniqueTrackablePtr]")
 {
-    Trinity::unique_trackable_ptr<TestObj> ptr = Trinity::make_unique_trackable<TestObj3>();
+    Eurybia::unique_trackable_ptr<TestObj> ptr = Eurybia::make_unique_trackable<TestObj3>();
 
-    Trinity::unique_weak_ptr<TestObj> weak = ptr;
+    Eurybia::unique_weak_ptr<TestObj> weak = ptr;
 
-    Trinity::unique_strong_ref_ptr<TestObj> temp = weak.lock();
+    Eurybia::unique_strong_ref_ptr<TestObj> temp = weak.lock();
     REQUIRE(temp != nullptr);
 
     SECTION("static_pointer_cast")
     {
-        Trinity::unique_strong_ref_ptr<TestObj3> testObj2 = Trinity::static_pointer_cast<TestObj3>(temp);
+        Eurybia::unique_strong_ref_ptr<TestObj3> testObj2 = Eurybia::static_pointer_cast<TestObj3>(temp);
 
         REQUIRE(testObj2.get() == static_cast<TestObj3*>(ptr.get()));
 
         // sanity check that we didn't accidentally setup inheritance of TestObjs incorrectly
         REQUIRE(testObj2.get() != reinterpret_cast<TestObj3*>(ptr.get()));
 
-        REQUIRE(testObj2 == Trinity::static_pointer_cast<TestObj3>(weak).lock());
+        REQUIRE(testObj2 == Eurybia::static_pointer_cast<TestObj3>(weak).lock());
     }
 
     SECTION("reinterpret_pointer_cast")
     {
-        Trinity::unique_strong_ref_ptr<TestObj3> testObj2 = Trinity::reinterpret_pointer_cast<TestObj3>(temp);
+        Eurybia::unique_strong_ref_ptr<TestObj3> testObj2 = Eurybia::reinterpret_pointer_cast<TestObj3>(temp);
 
         REQUIRE(testObj2.get() == reinterpret_cast<TestObj3*>(ptr.get()));
 
-        REQUIRE(testObj2 == Trinity::reinterpret_pointer_cast<TestObj3>(weak).lock());
+        REQUIRE(testObj2 == Eurybia::reinterpret_pointer_cast<TestObj3>(weak).lock());
     }
 
     SECTION("succeeding dynamic_pointer_cast")
     {
-        Trinity::unique_strong_ref_ptr<TestObj3> testObj2 = Trinity::dynamic_pointer_cast<TestObj3>(temp);
+        Eurybia::unique_strong_ref_ptr<TestObj3> testObj2 = Eurybia::dynamic_pointer_cast<TestObj3>(temp);
 
         REQUIRE(testObj2.get() == dynamic_cast<TestObj3*>(ptr.get()));
 
-        REQUIRE(testObj2 == Trinity::dynamic_pointer_cast<TestObj3>(weak).lock());
+        REQUIRE(testObj2 == Eurybia::dynamic_pointer_cast<TestObj3>(weak).lock());
     }
 
     SECTION("failing dynamic_pointer_cast")
     {
-        Trinity::unique_strong_ref_ptr<TestObj4> testObj2 = Trinity::dynamic_pointer_cast<TestObj4>(temp);
+        Eurybia::unique_strong_ref_ptr<TestObj4> testObj2 = Eurybia::dynamic_pointer_cast<TestObj4>(temp);
 
         REQUIRE(testObj2 == nullptr);
 
-        REQUIRE(testObj2 == Trinity::dynamic_pointer_cast<TestObj4>(weak).lock());
+        REQUIRE(testObj2 == Eurybia::dynamic_pointer_cast<TestObj4>(weak).lock());
     }
 }
 

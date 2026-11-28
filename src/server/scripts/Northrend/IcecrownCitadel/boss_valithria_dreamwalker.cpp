@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -221,7 +221,7 @@ class ValithriaDespawner : public BasicEvent
 
         bool Execute(uint64 /*currTime*/, uint32 /*diff*/) override
         {
-            Trinity::CreatureWorker<ValithriaDespawner> worker(_creature, *this);
+            Eurybia::CreatureWorker<ValithriaDespawner> worker(_creature, *this);
             Cell::VisitGridObjects(_creature, worker, 333.0f);
             return true;
         }
@@ -976,8 +976,8 @@ struct npc_dream_cloud : public ScriptedAI
                 case EVENT_CHECK_PLAYER:
                 {
                     Player* player = nullptr;
-                    Trinity::AnyPlayerInObjectRangeCheck check(me, 5.0f);
-                    Trinity::PlayerSearcher<Trinity::AnyPlayerInObjectRangeCheck> searcher(me, player, check);
+                    Eurybia::AnyPlayerInObjectRangeCheck check(me, 5.0f);
+                    Eurybia::PlayerSearcher<Eurybia::AnyPlayerInObjectRangeCheck> searcher(me, player, check);
                     Cell::VisitWorldObjects(me, searcher, 7.5f);
                     _events.ScheduleEvent(player ? EVENT_EXPLODE : EVENT_CHECK_PLAYER, 1s);
                     break;
@@ -1067,11 +1067,11 @@ class spell_dreamwalker_summoner : public SpellScript
 
     void FilterTargets(std::list<WorldObject*>& targets)
     {
-        targets.remove_if(Trinity::UnitAuraCheck(true, SPELL_RECENTLY_SPAWNED));
+        targets.remove_if(Eurybia::UnitAuraCheck(true, SPELL_RECENTLY_SPAWNED));
         if (targets.empty())
             return;
 
-        WorldObject* target = Trinity::Containers::SelectRandomContainerElement(targets);
+        WorldObject* target = Eurybia::Containers::SelectRandomContainerElement(targets);
         targets.clear();
         targets.push_back(target);
     }
@@ -1125,7 +1125,7 @@ class spell_dreamwalker_summon_suppresser : public AuraScript
 
         uint8 suppresserNumber = caster->GetAI()->GetData(DATA_SUPPRESSERS_COUNT);
         for (uint8 i = 0; i < suppresserNumber; ++i)
-            caster->CastSpell(Trinity::Containers::SelectRandomContainerElement(summoners), SPELL_SUMMON_SUPPRESSER, true);
+            caster->CastSpell(Eurybia::Containers::SelectRandomContainerElement(summoners), SPELL_SUMMON_SUPPRESSER, true);
     }
 
     void Register() override

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_CHAT_H
-#define TRINITYCORE_CHAT_H
+#ifndef EURYBIACORE_CHAT_H
+#define EURYBIACORE_CHAT_H
 
 #include "Common.h"
 #include "ChatCommand.h"
@@ -39,7 +39,7 @@ class WorldPacket;
 
 struct GameTele;
 
-class TC_GAME_API ChatHandler
+class EC_GAME_API ChatHandler
 {
     public:
         bool IsConsole() const { return (m_session == nullptr); }
@@ -52,7 +52,7 @@ class TC_GAME_API ChatHandler
         static char* LineFromMessage(char*& pos) { char* start = strtok(pos, "\n"); pos = nullptr; return start; }
 
         // function with different implementation for chat/console
-        virtual char const* GetTrinityString(uint32 entry) const;
+        virtual char const* GetEurybiaString(uint32 entry) const;
         virtual void SendSysMessage(std::string_view str, bool escapeCharacters = false);
 
         void SendSysMessage(uint32 entry);
@@ -78,7 +78,7 @@ class TC_GAME_API ChatHandler
         template<typename... Args>
         std::string PGetParseString(uint32 entry, Args&&... args) const
         {
-            return PGetParseString(GetTrinityString(entry), std::forward<Args>(args)...);
+            return PGetParseString(GetEurybiaString(entry), std::forward<Args>(args)...);
         }
 
         static std::string StringVPrintf(std::string_view messageFormat, fmt::printf_args messageFormatArgs);
@@ -134,14 +134,14 @@ class TC_GAME_API ChatHandler
         bool sentErrorMessage;
 };
 
-class TC_GAME_API CliHandler : public ChatHandler
+class EC_GAME_API CliHandler : public ChatHandler
 {
     public:
         using Print = void(void*, std::string_view);
         explicit CliHandler(void* callbackArg, Print* zprint) : m_callbackArg(callbackArg), m_print(zprint) { }
 
         // overwrite functions
-        char const* GetTrinityString(uint32 entry) const override;
+        char const* GetEurybiaString(uint32 entry) const override;
         bool HasPermission(uint32 /*permission*/) const override { return true; }
         void SendSysMessage(std::string_view, bool escapeCharacters) override;
         bool ParseCommands(std::string_view str) override;
@@ -155,7 +155,7 @@ class TC_GAME_API CliHandler : public ChatHandler
         Print* m_print;
 };
 
-class TC_GAME_API AddonChannelCommandHandler : public ChatHandler
+class EC_GAME_API AddonChannelCommandHandler : public ChatHandler
 {
     public:
         static std::string_view const PREFIX;

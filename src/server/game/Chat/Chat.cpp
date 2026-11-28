@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -34,9 +34,9 @@
 
 Player* ChatHandler::GetPlayer() const { return m_session ? m_session->GetPlayer() : nullptr; }
 
-char const* ChatHandler::GetTrinityString(uint32 entry) const
+char const* ChatHandler::GetEurybiaString(uint32 entry) const
 {
-    return m_session->GetTrinityString(entry);
+    return m_session->GetEurybiaString(entry);
 }
 
 bool ChatHandler::HasPermission(uint32 permission) const
@@ -106,7 +106,7 @@ void ChatHandler::SendSysMessage(std::string_view str, bool escapeCharacters)
     // Replace every "|" with "||" in msg
     if (escapeCharacters && msg.find('|') != std::string::npos)
     {
-        std::vector<std::string_view> tokens = Trinity::Tokenize(msg, '|', true);
+        std::vector<std::string_view> tokens = Eurybia::Tokenize(msg, '|', true);
         std::ostringstream stream;
         for (size_t i = 0; i < tokens.size() - 1; ++i)
             stream << tokens[i] << "||";
@@ -116,7 +116,7 @@ void ChatHandler::SendSysMessage(std::string_view str, bool escapeCharacters)
     }
 
     WorldPackets::Chat::Chat packet;
-    for (std::string_view line : Trinity::Tokenize(str, '\n', true))
+    for (std::string_view line : Eurybia::Tokenize(str, '\n', true))
     {
         packet.Initialize(CHAT_MSG_SYSTEM, LANG_UNIVERSAL, nullptr, nullptr, line);
         m_session->SendPacket(packet.Write());
@@ -126,7 +126,7 @@ void ChatHandler::SendSysMessage(std::string_view str, bool escapeCharacters)
 void ChatHandler::SendGlobalSysMessage(const char *str)
 {
     WorldPackets::Chat::Chat packet;
-    for (std::string_view line : Trinity::Tokenize(str, '\n', true))
+    for (std::string_view line : Eurybia::Tokenize(str, '\n', true))
     {
         packet.Initialize(CHAT_MSG_SYSTEM, LANG_UNIVERSAL, nullptr, nullptr, line);
         sWorld->SendGlobalMessage(packet.Write());
@@ -136,7 +136,7 @@ void ChatHandler::SendGlobalSysMessage(const char *str)
 void ChatHandler::SendGlobalGMSysMessage(const char *str)
 {
     WorldPackets::Chat::Chat packet;
-    for (std::string_view line : Trinity::Tokenize(str, '\n', true))
+    for (std::string_view line : Eurybia::Tokenize(str, '\n', true))
     {
         packet.Initialize(CHAT_MSG_SYSTEM, LANG_UNIVERSAL, nullptr, nullptr, line);
         sWorld->SendGlobalGMMessage(packet.Write());
@@ -145,7 +145,7 @@ void ChatHandler::SendGlobalGMSysMessage(const char *str)
 
 void ChatHandler::SendSysMessage(uint32 entry)
 {
-    SendSysMessage(GetTrinityString(entry));
+    SendSysMessage(GetEurybiaString(entry));
 }
 
 std::string ChatHandler::StringVPrintf(std::string_view messageFormat, fmt::printf_args messageFormatArgs)
@@ -155,7 +155,7 @@ std::string ChatHandler::StringVPrintf(std::string_view messageFormat, fmt::prin
 
 bool ChatHandler::_ParseCommands(std::string_view text)
 {
-    if (Trinity::ChatCommands::TryExecuteCommand(*this, text))
+    if (Eurybia::ChatCommands::TryExecuteCommand(*this, text))
         return true;
 
     // Pretend commands don't exist for regular players
@@ -185,7 +185,7 @@ bool ChatHandler::ParseCommands(std::string_view text)
         return false;
 
     // ignore messages with separator after .
-    if (text[1] == Trinity::Impl::ChatCommands::COMMAND_DELIMITER)
+    if (text[1] == Eurybia::Impl::ChatCommands::COMMAND_DELIMITER)
         return false;
 
     return _ParseCommands(text.substr(1));
@@ -372,8 +372,8 @@ GameObject* ChatHandler::GetNearbyGameObject()
 
     Player* pl = m_session->GetPlayer();
     GameObject* obj = nullptr;
-    Trinity::NearestGameObjectCheck check(*pl);
-    Trinity::GameObjectLastSearcher<Trinity::NearestGameObjectCheck> searcher(pl, obj, check);
+    Eurybia::NearestGameObjectCheck check(*pl);
+    Eurybia::GameObjectLastSearcher<Eurybia::NearestGameObjectCheck> searcher(pl, obj, check);
     Cell::VisitGridObjects(pl, searcher, SIZE_OF_GRIDS);
     return obj;
 }
@@ -449,13 +449,13 @@ ObjectGuid::LowType ChatHandler::extractLowGuidFromLink(char* text, HighGuid& gu
         case GUID_LINK_CREATURE:
         {
             guidHigh = HighGuid::Unit;
-            ObjectGuid::LowType lowguid = Trinity::StringTo<ObjectGuid::LowType>(idS).value_or(0);
+            ObjectGuid::LowType lowguid = Eurybia::StringTo<ObjectGuid::LowType>(idS).value_or(0);
             return lowguid;
         }
         case GUID_LINK_GAMEOBJECT:
         {
             guidHigh = HighGuid::GameObject;
-            ObjectGuid::LowType lowguid = Trinity::StringTo<ObjectGuid::LowType>(idS).value_or(0);
+            ObjectGuid::LowType lowguid = Eurybia::StringTo<ObjectGuid::LowType>(idS).value_or(0);
             return lowguid;
         }
     }
@@ -596,9 +596,9 @@ std::string ChatHandler::GetNameLink(Player const* chr) const
     return playerLink(chr->GetName());
 }
 
-char const* CliHandler::GetTrinityString(uint32 entry) const
+char const* CliHandler::GetEurybiaString(uint32 entry) const
 {
-    return sObjectMgr->GetTrinityStringForDBCLocale(entry);
+    return sObjectMgr->GetEurybiaStringForDBCLocale(entry);
 }
 
 void CliHandler::SendSysMessage(std::string_view str, bool /*escapeCharacters*/)
@@ -619,7 +619,7 @@ bool CliHandler::ParseCommands(std::string_view str)
 
 std::string CliHandler::GetNameLink() const
 {
-    return GetTrinityString(LANG_CONSOLE_COMMAND);
+    return GetEurybiaString(LANG_CONSOLE_COMMAND);
 }
 
 bool CliHandler::needReportToTarget(Player* /*chr*/) const
@@ -681,13 +681,13 @@ LocaleConstant CliHandler::GetSessionDbLocaleIndex() const
     return sObjectMgr->GetDBCLocaleIndex();
 }
 
-std::string_view const AddonChannelCommandHandler::PREFIX = "TrinityCore";
+std::string_view const AddonChannelCommandHandler::PREFIX = "EurybiaCore";
 
 bool AddonChannelCommandHandler::ParseCommands(std::string_view str)
 {
     if (str.length() < 17)
         return false;
-    if (!StringStartsWith(str, "TrinityCore\t"))
+    if (!StringStartsWith(str, "EurybiaCore\t"))
         return false;
     char opcode = str[12];
     echo = &str[13];

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_CLIENT_BUILD_INFO_H
-#define TRINITYCORE_CLIENT_BUILD_INFO_H
+#ifndef EURYBIACORE_CLIENT_BUILD_INFO_H
+#define EURYBIACORE_CLIENT_BUILD_INFO_H
 
 #include "Define.h"
 #include <array>
@@ -44,14 +44,14 @@ consteval uint32 operator""_fourcc(char const* chars, std::size_t length)
     return ToFourCC({ chars, length });
 }
 
-TC_SHARED_API std::array<char, 5> ToCharArray(uint32 value);
+EC_SHARED_API std::array<char, 5> ToCharArray(uint32 value);
 
 namespace Platform
 {
     inline constexpr uint32 Win_x86     = "Win"_fourcc;
     inline constexpr uint32 Mac_x86     = "OSX"_fourcc;
 
-    TC_SHARED_API bool IsValid(std::string_view platform);
+    EC_SHARED_API bool IsValid(std::string_view platform);
 }
 
 struct ExecutableHash
@@ -72,8 +72,8 @@ struct Info
     std::vector<ExecutableHash> ExecutableHashes;
 };
 
-TC_SHARED_API void LoadBuildInfo();
-TC_SHARED_API Info const* GetBuildInfo(uint32 build);
+EC_SHARED_API void LoadBuildInfo();
+EC_SHARED_API Info const* GetBuildInfo(uint32 build);
 }
 
-#endif // TRINITYCORE_CLIENT_BUILD_INFO_H
+#endif // EURYBIACORE_CLIENT_BUILD_INFO_H

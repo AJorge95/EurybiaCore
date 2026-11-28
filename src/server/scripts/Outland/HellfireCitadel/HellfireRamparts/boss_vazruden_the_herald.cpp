@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -375,7 +375,7 @@ struct boss_vazruden_the_herald : public BossAI
 
                     std::erase(availableFlyToSpells, _lastFlyToSpell);
 
-                    uint32 selectedSpell = Trinity::Containers::SelectRandomContainerElement(availableFlyToSpells);
+                    uint32 selectedSpell = Eurybia::Containers::SelectRandomContainerElement(availableFlyToSpells);
 
                     _lastFlyToSpell = selectedSpell;
 

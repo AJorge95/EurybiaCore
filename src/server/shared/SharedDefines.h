@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_SHAREDDEFINES_H
-#define TRINITY_SHAREDDEFINES_H
+#ifndef EURYBIA_SHAREDDEFINES_H
+#define EURYBIA_SHAREDDEFINES_H
 
 #include "DBCEnums.h"
 #include "Define.h"
@@ -3161,38 +3161,38 @@ enum SkillCategory
 
 enum TotemCategory
 {
-    TC_SKINNING_SKIFE_OLD          = 1,
-    TC_EARTH_TOTEM                 = 2,
-    TC_AIR_TOTEM                   = 3,
-    TC_FIRE_TOTEM                  = 4,
-    TC_WATER_TOTEM                 = 5,
-    TC_COPPER_ROD                  = 6,
-    TC_SILVER_ROD                  = 7,
-    TC_GOLDEN_ROD                  = 8,
-    TC_TRUESILVER_ROD              = 9,
-    TC_ARCANITE_ROD                = 10,
-    TC_MINING_PICK_OLD             = 11,
-    TC_PHILOSOPHERS_STONE          = 12,
-    TC_BLACKSMITH_HAMMER_OLD       = 13,
-    TC_ARCLIGHT_SPANNER            = 14,
-    TC_GYROMATIC_MA                = 15,
-    TC_MASTER_TOTEM                = 21,
-    TC_FEL_IRON_ROD                = 41,
-    TC_ADAMANTITE_ROD              = 62,
-    TC_ETERNIUM_ROD                = 63,
-    TC_HOLLOW_QUILL                = 81,
-    TC_RUNED_AZURITE_ROD           = 101,
-    TC_VIRTUOSO_INKING_SET         = 121,
-    TC_DRUMS                       = 141,
-    TC_GNOMISH_ARMY_KNIFE          = 161,
-    TC_BLACKSMITH_HAMMER           = 162,
-    TC_MINING_PICK                 = 165,
-    TC_SKINNING_KNIFE              = 166,
-    TC_HAMMER_PICK                 = 167,
-    TC_BLADED_PICKAXE              = 168,
-    TC_FLINT_AND_TINDER            = 169,
-    TC_RUNED_COBALT_ROD            = 189,
-    TC_RUNED_TITANIUM_ROD          = 190
+    EC_SKINNING_SKIFE_OLD          = 1,
+    EC_EARTH_TOTEM                 = 2,
+    EC_AIR_TOTEM                   = 3,
+    EC_FIRE_TOTEM                  = 4,
+    EC_WATER_TOTEM                 = 5,
+    EC_COPPER_ROD                  = 6,
+    EC_SILVER_ROD                  = 7,
+    EC_GOLDEN_ROD                  = 8,
+    EC_TRUESILVER_ROD              = 9,
+    EC_ARCANITE_ROD                = 10,
+    EC_MINING_PICK_OLD             = 11,
+    EC_PHILOSOPHERS_STONE          = 12,
+    EC_BLACKSMITH_HAMMER_OLD       = 13,
+    EC_ARCLIGHT_SPANNER            = 14,
+    EC_GYROMATIC_MA                = 15,
+    EC_MASTER_TOTEM                = 21,
+    EC_FEL_IRON_ROD                = 41,
+    EC_ADAMANTITE_ROD              = 62,
+    EC_ETERNIUM_ROD                = 63,
+    EC_HOLLOW_QUILL                = 81,
+    EC_RUNED_AZURITE_ROD           = 101,
+    EC_VIRTUOSO_INKING_SET         = 121,
+    EC_DRUMS                       = 141,
+    EC_GNOMISH_ARMY_KNIFE          = 161,
+    EC_BLACKSMITH_HAMMER           = 162,
+    EC_MINING_PICK                 = 165,
+    EC_SKINNING_KNIFE              = 166,
+    EC_HAMMER_PICK                 = 167,
+    EC_BLADED_PICKAXE              = 168,
+    EC_FLINT_AND_TINDER            = 169,
+    EC_RUNED_COBALT_ROD            = 189,
+    EC_RUNED_TITANIUM_ROD          = 190
 };
 
 enum UnitDynFlags
@@ -3969,18 +3969,18 @@ enum WorldState : uint32
     WS_DAILY_CALENDAR_DELETION_OLD_EVENTS_TIME = 20009,      // Next daily calendar deletions of old events time
 };
 
-namespace Trinity
+namespace Eurybia
 {
 namespace Impl
 {
-    struct TC_SHARED_API CurrentServerProcessHolder
+    struct EC_SHARED_API CurrentServerProcessHolder
     {
         static ServerProcessTypes type() { return _type; }
         static ServerProcessTypes _type;
     };
 }
 }
-#define THIS_SERVER_PROCESS (Trinity::Impl::CurrentServerProcessHolder::type())
+#define THIS_SERVER_PROCESS (Eurybia::Impl::CurrentServerProcessHolder::type())
 
 #define MAX_CREATURE_SPELL_DATA_SLOT 4
 

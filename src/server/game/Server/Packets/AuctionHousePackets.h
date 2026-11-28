@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_AUCTION_HOUSE_PACKETS_H
-#define TRINITYCORE_AUCTION_HOUSE_PACKETS_H
+#ifndef EURYBIACORE_AUCTION_HOUSE_PACKETS_H
+#define EURYBIACORE_AUCTION_HOUSE_PACKETS_H
 
 #include "Packet.h"
 #include "ObjectGuid.h"
@@ -65,4 +65,4 @@ namespace WorldPackets
     }
 }
 
-#endif // TRINITYCORE_AUCTION_HOUSE_PACKETS_H
+#endif // EURYBIACORE_AUCTION_HOUSE_PACKETS_H

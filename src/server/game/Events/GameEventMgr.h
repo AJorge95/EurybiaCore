@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_GAMEEVENT_MGR_H
-#define TRINITY_GAMEEVENT_MGR_H
+#ifndef EURYBIA_GAMEEVENT_MGR_H
+#define EURYBIA_GAMEEVENT_MGR_H
 
 #include "Common.h"
 #include "ObjectGuid.h"
@@ -98,7 +98,7 @@ class Player;
 class Creature;
 class Quest;
 
-class TC_GAME_API GameEventMgr
+class EC_GAME_API GameEventMgr
 {
     private:
         GameEventMgr();
@@ -189,7 +189,7 @@ class TC_GAME_API GameEventMgr
 
 #define sGameEventMgr GameEventMgr::instance()
 
-TC_GAME_API bool IsHolidayActive(HolidayIds id);
-TC_GAME_API bool IsEventActive(uint16 eventId);
+EC_GAME_API bool IsHolidayActive(HolidayIds id);
+EC_GAME_API bool IsEventActive(uint16 eventId);
 
 #endif

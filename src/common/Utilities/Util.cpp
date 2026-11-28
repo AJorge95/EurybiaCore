@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -31,9 +31,9 @@
 #include <ctime>
 #include <boost/core/demangle.hpp>
 
-void Trinity::VerifyOsVersion()
+void Eurybia::VerifyOsVersion()
 {
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
     auto isWindowsBuildGreaterOrEqual = [](DWORD build)
     {
         OSVERSIONINFOEX osvi = { sizeof(osvi), 0, 0, build, 0, {0}, 0, 0, 0, 0 };
@@ -43,17 +43,17 @@ void Trinity::VerifyOsVersion()
         return VerifyVersionInfo(&osvi, VER_BUILDNUMBER, conditionMask);
     };
 
-    if (!isWindowsBuildGreaterOrEqual(TRINITY_REQUIRED_WINDOWS_BUILD))
+    if (!isWindowsBuildGreaterOrEqual(EURYBIA_REQUIRED_WINDOWS_BUILD))
     {
         OSVERSIONINFOEX osvi = { sizeof(osvi), 0, 0, 0, 0, {0}, 0, 0, 0, 0 };
         GetVersionEx((LPOSVERSIONINFO)&osvi);
-        ABORT_MSG("TrinityCore requires Windows 10 19H1 (1903) or Windows Server 2019 (1903) - require build number 10.0.%d but found %d.%d.%d",
-            TRINITY_REQUIRED_WINDOWS_BUILD, osvi.dwMajorVersion, osvi.dwMinorVersion, osvi.dwBuildNumber);
+        ABORT_MSG("EurybiaCore requires Windows 10 19H1 (1903) or Windows Server 2019 (1903) - require build number 10.0.%d but found %d.%d.%d",
+            EURYBIA_REQUIRED_WINDOWS_BUILD, osvi.dwMajorVersion, osvi.dwMinorVersion, osvi.dwBuildNumber);
     }
 #endif
 }
 
-std::vector<std::string_view> Trinity::Tokenize(std::string_view str, char sep, bool keepEmpty)
+std::vector<std::string_view> Eurybia::Tokenize(std::string_view str, char sep, bool keepEmpty)
 {
     std::vector<std::string_view> tokens;
 
@@ -122,13 +122,13 @@ std::string secsToTimeString(uint64 timeInSecs, TimeFormat timeFormat, bool hour
     if (timeFormat == TimeFormat::Numeric)
     {
         if (days)
-            return Trinity::StringFormat("{}:{:02}:{:02}:{:02}", days, hours, minutes, secs);
+            return Eurybia::StringFormat("{}:{:02}:{:02}:{:02}", days, hours, minutes, secs);
         else if (hours)
-            return Trinity::StringFormat("{}:{:02}:{:02}", hours, minutes, secs);
+            return Eurybia::StringFormat("{}:{:02}:{:02}", hours, minutes, secs);
         else if (minutes)
-            return Trinity::StringFormat("{}:{:02}", minutes, secs);
+            return Eurybia::StringFormat("{}:{:02}", minutes, secs);
         else
-            return Trinity::StringFormat("0:{:02}", secs);
+            return Eurybia::StringFormat("0:{:02}", secs);
     }
 
     std::ostringstream ss;
@@ -221,7 +221,7 @@ Optional<int32> MoneyStringToMoney(std::string const& moneyString)
     bool hadS = false;
     bool hadC = false;
 
-    for (std::string_view token : Trinity::Tokenize(moneyString, ' ', false))
+    for (std::string_view token : Eurybia::Tokenize(moneyString, ' ', false))
     {
         uint32 unit;
         switch (token[token.length() - 1])
@@ -245,7 +245,7 @@ Optional<int32> MoneyStringToMoney(std::string const& moneyString)
                 return std::nullopt;
         }
 
-        Optional<uint32> amount = Trinity::StringTo<uint32>(token.substr(0, token.length() - 1));
+        Optional<uint32> amount = Eurybia::StringTo<uint32>(token.substr(0, token.length() - 1));
         if (amount)
             money += (unit * *amount);
         else
@@ -297,7 +297,7 @@ std::string TimeToTimestampStr(time_t t)
     //       HH     hour (2 digits 00-23)
     //       MM     minutes (2 digits 00-59)
     //       SS     seconds (2 digits 00-59)
-    return Trinity::StringFormat("{:04}-{:02}-{:02}_{:02}-{:02}-{:02}", aTm.tm_year + 1900, aTm.tm_mon + 1, aTm.tm_mday, aTm.tm_hour, aTm.tm_min, aTm.tm_sec);
+    return Eurybia::StringFormat("{:04}-{:02}-{:02}_{:02}-{:02}-{:02}", aTm.tm_year + 1900, aTm.tm_mon + 1, aTm.tm_mday, aTm.tm_hour, aTm.tm_min, aTm.tm_sec);
 }
 
 std::string TimeToHumanReadable(time_t t)
@@ -316,7 +316,7 @@ bool IsIPAddress(char const* ipaddress)
         return false;
 
     boost::system::error_code error;
-    Trinity::Net::make_address(ipaddress, error);
+    Eurybia::Net::make_address(ipaddress, error);
     return !error;
 }
 
@@ -384,7 +384,7 @@ bool Utf8toWStr(char const* utf8str, size_t csize, wchar_t* wstr, size_t& wsize)
 {
     try
     {
-        Trinity::CheckedBufferOutputIterator<wchar_t> out(wstr, wsize);
+        Eurybia::CheckedBufferOutputIterator<wchar_t> out(wstr, wsize);
         out = utf8::utf8to16(utf8str, utf8str+csize, out);
         wsize -= out.remaining(); // remaining unused space
         wstr[wsize] = L'\0';
@@ -532,7 +532,7 @@ std::wstring GetMainPartOfName(std::wstring const& wname, uint32 declension)
 
 bool utf8ToConsole(std::string_view utf8str, std::string& conStr)
 {
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
     std::wstring wstr;
     if (!Utf8toWStr(utf8str, wstr))
         return false;
@@ -549,7 +549,7 @@ bool utf8ToConsole(std::string_view utf8str, std::string& conStr)
 
 bool consoleToUtf8(std::string_view conStr, std::string& utf8str)
 {
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
     std::wstring wstr;
     wstr.resize(conStr.size());
     OemToCharBuffW(&conStr[0], &wstr[0], uint32(conStr.size()));
@@ -588,7 +588,7 @@ void utf8printf(FILE* out, const char *str, ...)
 
 void vutf8printf(FILE* out, const char *str, va_list* ap)
 {
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
     char temp_buf[32 * 1024];
     wchar_t wtemp_buf[32 * 1024];
 
@@ -618,7 +618,7 @@ bool Utf8ToUpperOnlyLatin(std::string& utf8String)
     return WStrToUtf8(wstr, utf8String);
 }
 
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
 bool ReadWinConsole(std::string& str, size_t size /*= 256*/)
 {
     wchar_t* commandbuf = new wchar_t[size + 1];
@@ -651,7 +651,7 @@ bool WriteWinConsole(std::string_view str, bool error /*= false*/)
 }
 #endif
 
-TC_COMMON_API Optional<std::size_t> RemoveCRLF(std::string & str)
+EC_COMMON_API Optional<std::size_t> RemoveCRLF(std::string & str)
 {
     std::size_t nextLineIndex = str.find_first_of("\r\n");
     if (nextLineIndex == std::string::npos)
@@ -661,7 +661,7 @@ TC_COMMON_API Optional<std::size_t> RemoveCRLF(std::string & str)
     return nextLineIndex;
 }
 
-std::string Trinity::Impl::ByteArrayToHexStr(uint8 const* bytes, size_t arrayLen, bool reverse /* = false */)
+std::string Eurybia::Impl::ByteArrayToHexStr(uint8 const* bytes, size_t arrayLen, bool reverse /* = false */)
 {
     int32 init = 0;
     int32 end = arrayLen;
@@ -678,12 +678,12 @@ std::string Trinity::Impl::ByteArrayToHexStr(uint8 const* bytes, size_t arrayLen
     result.reserve(arrayLen * 2);
     auto inserter = std::back_inserter(result);
     for (int32 i = init; i != end; i += op)
-        Trinity::StringFormatTo(inserter, "{:02X}", bytes[i]);
+        Eurybia::StringFormatTo(inserter, "{:02X}", bytes[i]);
 
     return result;
 }
 
-void Trinity::Impl::HexStrToByteArray(std::string_view str, uint8* out, size_t outlen, bool reverse /*= false*/)
+void Eurybia::Impl::HexStrToByteArray(std::string_view str, uint8* out, size_t outlen, bool reverse /*= false*/)
 {
     ASSERT(str.size() == (2 * outlen));
 
@@ -700,7 +700,7 @@ void Trinity::Impl::HexStrToByteArray(std::string_view str, uint8* out, size_t o
 
     uint32 j = 0;
     for (int32 i = init; i != end; i += 2 * op)
-        out[j++] = Trinity::StringTo<uint8>(str.substr(i, 2), 16).value_or(0);
+        out[j++] = Eurybia::StringTo<uint8>(str.substr(i, 2), 16).value_or(0);
 }
 
 bool StringEqualI(std::string_view a, std::string_view b)
@@ -719,7 +719,7 @@ bool StringCompareLessI(std::string_view a, std::string_view b)
     return std::lexicographical_compare(a.begin(), a.end(), b.begin(), b.end(), [](char c1, char c2) { return std::tolower(c1) < std::tolower(c2); });
 }
 
-std::string Trinity::Impl::GetTypeName(std::type_info const& info)
+std::string Eurybia::Impl::GetTypeName(std::type_info const& info)
 {
     return boost::core::demangle(info.name());
 }

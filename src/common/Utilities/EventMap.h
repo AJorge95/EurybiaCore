@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,14 +15,14 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_EVENT_MAP_H
-#define TRINITYCORE_EVENT_MAP_H
+#ifndef EURYBIACORE_EVENT_MAP_H
+#define EURYBIACORE_EVENT_MAP_H
 
 #include "Define.h"
 #include "Duration.h"
 #include <map>
 
-class TC_COMMON_API EventMap
+class EC_COMMON_API EventMap
 {
     using EventId = uint16;
     using GroupIndex = uint8;
@@ -294,4 +294,4 @@ private:
     Event _lastEvent;
 };
 
-#endif // TRINITYCORE_EVENT_MAP_H
+#endif // EURYBIACORE_EVENT_MAP_H

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_WOWTIME_H
-#define TRINITYCORE_WOWTIME_H
+#ifndef EURYBIACORE_WOWTIME_H
+#define EURYBIACORE_WOWTIME_H
 
 #include "Define.h"
 #include "Duration.h"
@@ -59,8 +59,8 @@ public:
     int8 GetHolidayOffset() const { return _holidayOffset; }
     void SetHolidayOffset(int8 holidayOffset) { _holidayOffset = holidayOffset; }
 
-    friend TC_GAME_API std::strong_ordering operator<=>(WowTime const& left, WowTime const& right);
-    friend TC_GAME_API bool operator==(WowTime const& left, WowTime const& right)
+    friend EC_GAME_API std::strong_ordering operator<=>(WowTime const& left, WowTime const& right);
+    friend EC_GAME_API bool operator==(WowTime const& left, WowTime const& right)
     {
         return advstd::is_eq(left <=> right);
     }
@@ -73,8 +73,8 @@ public:
     WowTime& operator-=(Seconds seconds);
     WowTime operator-(Seconds seconds) const;
 
-    friend TC_GAME_API ByteBuffer& operator<<(ByteBuffer& data, WowTime const& wowTime);
-    friend TC_GAME_API ByteBuffer& operator>>(ByteBuffer& data, WowTime& wowTime);
+    friend EC_GAME_API ByteBuffer& operator<<(ByteBuffer& data, WowTime const& wowTime);
+    friend EC_GAME_API ByteBuffer& operator>>(ByteBuffer& data, WowTime& wowTime);
 
 private:
     int32 _year = -1;
@@ -87,4 +87,4 @@ private:
     int8 _holidayOffset = 0;
 };
 
-#endif // TRINITYCORE_WOWTIME_H
+#endif // EURYBIACORE_WOWTIME_H

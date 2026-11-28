@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_ASYNC_ACCEPTOR_H
-#define TRINITYCORE_ASYNC_ACCEPTOR_H
+#ifndef EURYBIACORE_ASYNC_ACCEPTOR_H
+#define EURYBIACORE_ASYNC_ACCEPTOR_H
 
 #include "IoContext.h"
 #include "IpAddress.h"
@@ -28,9 +28,9 @@
 
 using boost::asio::ip::tcp;
 
-#define TRINITY_MAX_LISTEN_CONNECTIONS boost::asio::socket_base::max_listen_connections
+#define EURYBIA_MAX_LISTEN_CONNECTIONS boost::asio::socket_base::max_listen_connections
 
-namespace Trinity::Net
+namespace Eurybia::Net
 {
 template <typename Callable>
 concept AcceptCallback = std::invocable<Callable, IoContextTcpSocket&&, uint32>;
@@ -63,7 +63,7 @@ public:
                 }
                 catch (boost::system::system_error const& err)
                 {
-                    TC_LOG_INFO("network", "Failed to initialize client's socket {}", err.what());
+                    EC_LOG_INFO("network", "Failed to initialize client's socket {}", err.what());
                 }
             }
 
@@ -78,15 +78,15 @@ public:
         _acceptor.open(_endpoint.protocol(), errorCode);
         if (errorCode)
         {
-            TC_LOG_INFO("network", "Failed to open acceptor {}", errorCode.message());
+            EC_LOG_INFO("network", "Failed to open acceptor {}", errorCode.message());
             return false;
         }
 
-#if TRINITY_PLATFORM != TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM != EURYBIA_PLATFORM_WINDOWS
         _acceptor.set_option(boost::asio::ip::tcp::acceptor::reuse_address(true), errorCode);
         if (errorCode)
         {
-            TC_LOG_INFO("network", "Failed to set reuse_address option on acceptor {}", errorCode.message());
+            EC_LOG_INFO("network", "Failed to set reuse_address option on acceptor {}", errorCode.message());
             return false;
         }
 #endif
@@ -94,14 +94,14 @@ public:
         _acceptor.bind(_endpoint, errorCode);
         if (errorCode)
         {
-            TC_LOG_INFO("network", "Could not bind to {}:{} {}", _endpoint.address().to_string(), _endpoint.port(), errorCode.message());
+            EC_LOG_INFO("network", "Could not bind to {}:{} {}", _endpoint.address().to_string(), _endpoint.port(), errorCode.message());
             return false;
         }
 
-        _acceptor.listen(TRINITY_MAX_LISTEN_CONNECTIONS, errorCode);
+        _acceptor.listen(EURYBIA_MAX_LISTEN_CONNECTIONS, errorCode);
         if (errorCode)
         {
-            TC_LOG_INFO("network", "Failed to start listening on {}:{} {}", _endpoint.address().to_string(), _endpoint.port(), errorCode.message());
+            EC_LOG_INFO("network", "Failed to start listening on {}:{} {}", _endpoint.address().to_string(), _endpoint.port(), errorCode.message());
             return false;
         }
 
@@ -130,4 +130,4 @@ private:
 };
 }
 
-#endif // TRINITYCORE_ASYNC_ACCEPTOR_H
+#endif // EURYBIACORE_ASYNC_ACCEPTOR_H

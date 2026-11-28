@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,16 +15,16 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_TOTP_H
-#define TRINITY_TOTP_H
+#ifndef EURYBIA_TOTP_H
+#define EURYBIA_TOTP_H
 
 #include "Define.h"
 #include <ctime>
 #include <vector>
 
-namespace Trinity::Crypto
+namespace Eurybia::Crypto
 {
-    struct TC_COMMON_API TOTP
+    struct EC_COMMON_API TOTP
     {
         static constexpr size_t RECOMMENDED_SECRET_LENGTH = 20;
         using Secret = std::vector<uint8>;

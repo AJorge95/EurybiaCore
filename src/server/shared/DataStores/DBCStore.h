@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -24,7 +24,7 @@
 #include <vector>
 
  /// Interface class for common access
-class TC_SHARED_API DBCStorageBase
+class EC_SHARED_API DBCStorageBase
 {
     public:
         DBCStorageBase(char const* fmt);

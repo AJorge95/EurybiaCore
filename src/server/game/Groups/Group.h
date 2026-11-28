@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_GROUP_H
-#define TRINITYCORE_GROUP_H
+#ifndef EURYBIACORE_GROUP_H
+#define EURYBIACORE_GROUP_H
 
 #include "DBCEnums.h"
 #include "DatabaseEnvFwd.h"
@@ -161,7 +161,7 @@ struct InstanceGroupBind
 
 /** request member stats checken **/
 /// @todo uninvite people that not accepted invite
-class TC_GAME_API Group
+class EC_GAME_API Group
 {
     public:
         struct MemberSlot
@@ -337,7 +337,7 @@ class TC_GAME_API Group
         // FG: evil hacks
         void BroadcastGroupUpdate(void);
 
-        Trinity::unique_weak_ptr<Group> GetWeakPtr() const { return m_scriptRef; }
+        Eurybia::unique_weak_ptr<Group> GetWeakPtr() const { return m_scriptRef; }
 
     protected:
         bool _setMembersGroup(ObjectGuid guid, uint8 group);
@@ -376,6 +376,6 @@ class TC_GAME_API Group
         TimeTracker         m_leaderOfflineTimer;
 
         struct NoopGroupDeleter { void operator()(Group*) const { /*noop - not managed*/ } };
-        Trinity::unique_trackable_ptr<Group> m_scriptRef;
+        Eurybia::unique_trackable_ptr<Group> m_scriptRef;
 };
 #endif

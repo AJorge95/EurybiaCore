@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,13 +15,13 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include "tc_catch2.h"
+#include "ec_catch2.h"
 
 #include "FlatSet.h"
 
 TEST_CASE("Insertion", "[FlatSet]")
 {
-    Trinity::Containers::FlatSet<int> flat;
+    Eurybia::Containers::FlatSet<int> flat;
 
     REQUIRE(flat.insert(5).second == true);
     REQUIRE(flat.insert(3).second == true);
@@ -49,7 +49,7 @@ TEST_CASE("Insertion", "[FlatSet]")
 
 TEST_CASE("Erase", "[FlatSet]")
 {
-    Trinity::Containers::FlatSet<int> flat;
+    Eurybia::Containers::FlatSet<int> flat;
     flat.insert(3);
     flat.insert(5);
     flat.insert(7);

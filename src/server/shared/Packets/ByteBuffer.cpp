@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -53,7 +53,7 @@ ByteBufferSourceException::ByteBufferSourceException(size_t pos, size_t size, si
 
 ByteBufferInvalidValueException::ByteBufferInvalidValueException(char const* type, char const* value)
 {
-    message().assign(Trinity::StringFormat("Invalid {} value ({}) found in ByteBuffer", type, value));
+    message().assign(Eurybia::StringFormat("Invalid {} value ({}) found in ByteBuffer", type, value));
 }
 
 ByteBuffer& ByteBuffer::operator>>(float& value)
@@ -132,7 +132,7 @@ void ByteBuffer::print_storage() const
         o << read<uint8>(i) << " - ";
     o << " ";
 
-    TC_LOG_TRACE("network", "{}", o.str());
+    EC_LOG_TRACE("network", "{}", o.str());
 }
 
 void ByteBuffer::textlike() const
@@ -149,7 +149,7 @@ void ByteBuffer::textlike() const
         o << buf;
     }
     o << " ";
-    TC_LOG_TRACE("network", "{}", o.str());
+    EC_LOG_TRACE("network", "{}", o.str());
 }
 
 void ByteBuffer::hexlike() const
@@ -181,5 +181,5 @@ void ByteBuffer::hexlike() const
         o << buf;
     }
     o << " ";
-    TC_LOG_TRACE("network", "{}", o.str());
+    EC_LOG_TRACE("network", "{}", o.str());
 }

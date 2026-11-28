@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -22,7 +22,7 @@
 #include "AuthDefines.h"
 #include <span>
 
-class TC_COMMON_API WorldPacketCrypt
+class EC_COMMON_API WorldPacketCrypt
 {
 public:
     WorldPacketCrypt();
@@ -35,8 +35,8 @@ public:
     bool IsInitialized() const { return _initialized; }
 
 private:
-    Trinity::Crypto::ARC4 _clientDecrypt;
-    Trinity::Crypto::ARC4 _serverEncrypt;
+    Eurybia::Crypto::ARC4 _clientDecrypt;
+    Eurybia::Crypto::ARC4 _serverEncrypt;
     bool _initialized;
 };
 

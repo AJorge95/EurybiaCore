@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_CONTAINERS_H
-#define TRINITY_CONTAINERS_H
+#ifndef EURYBIA_CONTAINERS_H
+#define EURYBIA_CONTAINERS_H
 
 #include "Define.h"
 #include "MapUtils.h"
@@ -28,7 +28,7 @@
 #include <utility>
 #include <vector>
 
-namespace Trinity
+namespace Eurybia
 {
     template <class T>
     class CheckedBufferOutputIterator
@@ -65,7 +65,7 @@ namespace Trinity
         template<class C>
         void RandomResize(C& container, std::size_t requestedSize)
         {
-            static_assert(std::is_base_of<std::forward_iterator_tag, typename std::iterator_traits<typename C::iterator>::iterator_category>::value, "Invalid container passed to Trinity::Containers::RandomResize");
+            static_assert(std::is_base_of<std::forward_iterator_tag, typename std::iterator_traits<typename C::iterator>::iterator_category>::value, "Invalid container passed to Eurybia::Containers::RandomResize");
             if (std::size(container) <= requestedSize)
                 return;
             auto keepIt = std::begin(container), curIt = std::begin(container);
@@ -156,7 +156,7 @@ namespace Trinity
         }
 
         /**
-         * @fn void Trinity::Containers::RandomShuffle(C& container)
+         * @fn void Eurybia::Containers::RandomShuffle(C& container)
          *
          * @brief Reorder the elements of the container randomly.
          *
@@ -169,7 +169,7 @@ namespace Trinity
         }
 
         /**
-         * @fn bool Trinity::Containers::Intersects(Iterator first1, Iterator last1, Iterator first2, Iterator last2)
+         * @fn bool Eurybia::Containers::Intersects(Iterator first1, Iterator last1, Iterator first2, Iterator last2)
          *
          * @brief Checks if two SORTED containers have a common element
          *
@@ -238,6 +238,6 @@ namespace Trinity
     }
     //! namespace Containers
 }
-//! namespace Trinity
+//! namespace Eurybia
 
-#endif //! #ifdef TRINITY_CONTAINERS_H
+#endif //! #ifdef EURYBIA_CONTAINERS_H

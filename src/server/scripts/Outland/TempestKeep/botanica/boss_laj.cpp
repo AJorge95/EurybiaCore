@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -139,7 +139,7 @@ struct boss_laj : public BossAI
 
                     std::array<uint32, 4> transformSpells;
                     std::ranges::remove_copy(AllTransformSpells, transformSpells.begin(), _lastTransformSpell);
-                    _lastTransformSpell = Trinity::Containers::SelectRandomContainerElement(transformSpells);
+                    _lastTransformSpell = Eurybia::Containers::SelectRandomContainerElement(transformSpells);
 
                     DoCastSelf(_lastTransformSpell);
                     events.Repeat(25s, 45s);

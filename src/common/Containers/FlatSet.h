@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -14,14 +14,14 @@
  * You should have received a copy of the GNU General Public License along
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
-#ifndef TRINITYCORE_FLAT_SET_H
-#define TRINITYCORE_FLAT_SET_H
+#ifndef EURYBIACORE_FLAT_SET_H
+#define EURYBIACORE_FLAT_SET_H
 
 #include <algorithm>
 #include <functional>
 #include <vector>
 
-namespace Trinity::Containers
+namespace Eurybia::Containers
 {
 template <class Key, class Compare = std::less<Key>, class KeyContainer = std::vector<Key>>
 class FlatSet
@@ -104,4 +104,4 @@ private:
 };
 }
 
-#endif // TRINITYCORE_FLAT_SET_H
+#endif // EURYBIACORE_FLAT_SET_H

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -20,14 +20,14 @@
 #include "SmartEnum.h"
 #include <stdexcept>
 
-namespace Trinity::Impl::EnumUtilsImpl
+namespace Eurybia::Impl::EnumUtilsImpl
 {
 
 /*********************************************************************\
 |* data for enum 'InventoryResult' in 'ItemDefines.h' auto-generated *|
 \*********************************************************************/
 template <>
-TC_API_EXPORT EnumText EnumUtils<InventoryResult>::ToString(InventoryResult value)
+EC_API_EXPORT EnumText EnumUtils<InventoryResult>::ToString(InventoryResult value)
 {
     switch (value)
     {
@@ -128,10 +128,10 @@ TC_API_EXPORT EnumText EnumUtils<InventoryResult>::ToString(InventoryResult valu
 }
 
 template <>
-TC_API_EXPORT size_t EnumUtils<InventoryResult>::Count() { return 92; }
+EC_API_EXPORT size_t EnumUtils<InventoryResult>::Count() { return 92; }
 
 template <>
-TC_API_EXPORT InventoryResult EnumUtils<InventoryResult>::FromIndex(size_t index)
+EC_API_EXPORT InventoryResult EnumUtils<InventoryResult>::FromIndex(size_t index)
 {
     switch (index)
     {
@@ -232,7 +232,7 @@ TC_API_EXPORT InventoryResult EnumUtils<InventoryResult>::FromIndex(size_t index
 }
 
 template <>
-TC_API_EXPORT size_t EnumUtils<InventoryResult>::ToIndex(InventoryResult value)
+EC_API_EXPORT size_t EnumUtils<InventoryResult>::ToIndex(InventoryResult value)
 {
     switch (value)
     {
@@ -336,7 +336,7 @@ TC_API_EXPORT size_t EnumUtils<InventoryResult>::ToIndex(InventoryResult value)
 |* data for enum 'BuyResult' in 'ItemDefines.h' auto-generated *|
 \***************************************************************/
 template <>
-TC_API_EXPORT EnumText EnumUtils<BuyResult>::ToString(BuyResult value)
+EC_API_EXPORT EnumText EnumUtils<BuyResult>::ToString(BuyResult value)
 {
     switch (value)
     {
@@ -354,10 +354,10 @@ TC_API_EXPORT EnumText EnumUtils<BuyResult>::ToString(BuyResult value)
 }
 
 template <>
-TC_API_EXPORT size_t EnumUtils<BuyResult>::Count() { return 9; }
+EC_API_EXPORT size_t EnumUtils<BuyResult>::Count() { return 9; }
 
 template <>
-TC_API_EXPORT BuyResult EnumUtils<BuyResult>::FromIndex(size_t index)
+EC_API_EXPORT BuyResult EnumUtils<BuyResult>::FromIndex(size_t index)
 {
     switch (index)
     {
@@ -375,7 +375,7 @@ TC_API_EXPORT BuyResult EnumUtils<BuyResult>::FromIndex(size_t index)
 }
 
 template <>
-TC_API_EXPORT size_t EnumUtils<BuyResult>::ToIndex(BuyResult value)
+EC_API_EXPORT size_t EnumUtils<BuyResult>::ToIndex(BuyResult value)
 {
     switch (value)
     {
@@ -396,7 +396,7 @@ TC_API_EXPORT size_t EnumUtils<BuyResult>::ToIndex(BuyResult value)
 |* data for enum 'SellResult' in 'ItemDefines.h' auto-generated *|
 \****************************************************************/
 template <>
-TC_API_EXPORT EnumText EnumUtils<SellResult>::ToString(SellResult value)
+EC_API_EXPORT EnumText EnumUtils<SellResult>::ToString(SellResult value)
 {
     switch (value)
     {
@@ -412,10 +412,10 @@ TC_API_EXPORT EnumText EnumUtils<SellResult>::ToString(SellResult value)
 }
 
 template <>
-TC_API_EXPORT size_t EnumUtils<SellResult>::Count() { return 7; }
+EC_API_EXPORT size_t EnumUtils<SellResult>::Count() { return 7; }
 
 template <>
-TC_API_EXPORT SellResult EnumUtils<SellResult>::FromIndex(size_t index)
+EC_API_EXPORT SellResult EnumUtils<SellResult>::FromIndex(size_t index)
 {
     switch (index)
     {
@@ -431,7 +431,7 @@ TC_API_EXPORT SellResult EnumUtils<SellResult>::FromIndex(size_t index)
 }
 
 template <>
-TC_API_EXPORT size_t EnumUtils<SellResult>::ToIndex(SellResult value)
+EC_API_EXPORT size_t EnumUtils<SellResult>::ToIndex(SellResult value)
 {
     switch (value)
     {

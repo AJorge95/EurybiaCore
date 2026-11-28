@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -67,7 +67,7 @@ void Log::CreateAppenderFromConfig(std::string const& appenderName)
     // if type = Console. optional1 = Color
     std::string options = sConfigMgr->GetStringDefault(appenderName, "");
 
-    std::vector<std::string_view> tokens = Trinity::Tokenize(options, ',', true);
+    std::vector<std::string_view> tokens = Eurybia::Tokenize(options, ',', true);
 
     size_t const size = tokens.size();
     std::string name = appenderName.substr(9);
@@ -79,8 +79,8 @@ void Log::CreateAppenderFromConfig(std::string const& appenderName)
     }
 
     AppenderFlags flags = APPENDER_FLAGS_NONE;
-    AppenderType type = AppenderType(Trinity::StringTo<uint8>(tokens[0]).value_or(APPENDER_INVALID));
-    LogLevel level = LogLevel(Trinity::StringTo<uint8>(tokens[1]).value_or(LOG_LEVEL_INVALID));
+    AppenderType type = AppenderType(Eurybia::StringTo<uint8>(tokens[0]).value_or(APPENDER_INVALID));
+    LogLevel level = LogLevel(Eurybia::StringTo<uint8>(tokens[1]).value_or(LOG_LEVEL_INVALID));
 
     auto factoryFunction = appenderFactory.find(type);
     if (factoryFunction == appenderFactory.end())
@@ -97,7 +97,7 @@ void Log::CreateAppenderFromConfig(std::string const& appenderName)
 
     if (size > 2)
     {
-        if (Optional<uint8> flagsVal = Trinity::StringTo<uint8>(tokens[2]))
+        if (Optional<uint8> flagsVal = Eurybia::StringTo<uint8>(tokens[2]))
             flags = AppenderFlags(*flagsVal);
         else
         {
@@ -133,7 +133,7 @@ void Log::CreateLoggerFromConfig(std::string const& appenderName)
         return;
     }
 
-    std::vector<std::string_view> tokens = Trinity::Tokenize(options, ',', true);
+    std::vector<std::string_view> tokens = Eurybia::Tokenize(options, ',', true);
 
     if (tokens.size() != 2)
     {
@@ -148,7 +148,7 @@ void Log::CreateLoggerFromConfig(std::string const& appenderName)
         return;
     }
 
-    level = LogLevel(Trinity::StringTo<uint8>(tokens[0]).value_or(LOG_LEVEL_INVALID));
+    level = LogLevel(Eurybia::StringTo<uint8>(tokens[0]).value_or(LOG_LEVEL_INVALID));
     if (level > NUM_ENABLED_LOG_LEVELS)
     {
         fprintf(stderr, "Log::CreateLoggerFromConfig: Wrong Log Level '%s' for logger %s\n", std::string(tokens[0]).c_str(), name.c_str());
@@ -161,7 +161,7 @@ void Log::CreateLoggerFromConfig(std::string const& appenderName)
     logger = std::make_unique<Logger>(name, level);
     //fprintf(stdout, "Log::CreateLoggerFromConfig: Created Logger %s, Level %u\n", name.c_str(), level);
 
-    for (std::string_view appenderName : Trinity::Tokenize(tokens[1], ' ', false))
+    for (std::string_view appenderName : Eurybia::Tokenize(tokens[1], ' ', false))
     {
         if (Appender* appender = GetAppenderByName(appenderName))
         {
@@ -214,14 +214,14 @@ void Log::RegisterAppender(uint8 index, AppenderCreatorFn appenderCreateFn)
     appenderFactory[index] = appenderCreateFn;
 }
 
-void Log::OutMessageImpl(std::string_view filter, LogLevel level, Trinity::FormatStringView messageFormat, Trinity::FormatArgs messageFormatArgs)
+void Log::OutMessageImpl(std::string_view filter, LogLevel level, Eurybia::FormatStringView messageFormat, Eurybia::FormatArgs messageFormatArgs)
 {
-    write(std::make_unique<LogMessage>(level, filter, Trinity::StringVFormat(messageFormat, messageFormatArgs)));
+    write(std::make_unique<LogMessage>(level, filter, Eurybia::StringVFormat(messageFormat, messageFormatArgs)));
 }
 
-void Log::OutCommandImpl(uint32 account, Trinity::FormatStringView messageFormat, Trinity::FormatArgs messageFormatArgs)
+void Log::OutCommandImpl(uint32 account, Eurybia::FormatStringView messageFormat, Eurybia::FormatArgs messageFormatArgs)
 {
-    write(std::make_unique<LogMessage>(LOG_LEVEL_INFO, "commands.gm", Trinity::StringVFormat(messageFormat, messageFormatArgs), Trinity::ToString(account)));
+    write(std::make_unique<LogMessage>(LOG_LEVEL_INFO, "commands.gm", Eurybia::StringVFormat(messageFormat, messageFormatArgs), Eurybia::ToString(account)));
 }
 
 void Log::write(std::unique_ptr<LogMessage> msg) const
@@ -231,7 +231,7 @@ void Log::write(std::unique_ptr<LogMessage> msg) const
     if (_ioContext)
     {
         std::shared_ptr<LogOperation> logOperation = std::make_shared<LogOperation>(logger, std::move(msg));
-        Trinity::Asio::post(*_ioContext, Trinity::Asio::bind_executor(*_strand, [logOperation]() { logOperation->call(); }));
+        Eurybia::Asio::post(*_ioContext, Eurybia::Asio::bind_executor(*_strand, [logOperation]() { logOperation->call(); }));
     }
     else
         logger->write(msg.get());
@@ -267,7 +267,7 @@ std::string Log::GetTimestampStr()
     //       HH     hour (2 digits 00-23)
     //       MM     minutes (2 digits 00-59)
     //       SS     seconds (2 digits 00-59)
-    return Trinity::StringFormat("{:04}-{:02}-{:02}_{:02}-{:02}-{:02}",
+    return Eurybia::StringFormat("{:04}-{:02}-{:02}_{:02}-{:02}-{:02}",
         aTm.tm_year + 1900, aTm.tm_mon + 1, aTm.tm_mday, aTm.tm_hour, aTm.tm_min, aTm.tm_sec);
 }
 
@@ -358,12 +358,12 @@ Log* Log::instance()
     return &instance;
 }
 
-void Log::Initialize(Trinity::Asio::IoContext* ioContext)
+void Log::Initialize(Eurybia::Asio::IoContext* ioContext)
 {
     if (ioContext)
     {
         _ioContext = ioContext;
-        _strand = new Trinity::Asio::Strand(*ioContext);
+        _strand = new Eurybia::Asio::Strand(*ioContext);
     }
 
     LoadFromConfig();

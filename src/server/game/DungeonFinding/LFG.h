@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -105,9 +105,9 @@ typedef std::map<ObjectGuid, LfgLockMap> LfgLockPartyMap;
 typedef std::map<ObjectGuid, uint8> LfgRolesMap;
 typedef std::map<ObjectGuid, ObjectGuid> LfgGroupsMap;
 
-TC_GAME_API std::string ConcatenateDungeons(LfgDungeonSet const& dungeons);
-TC_GAME_API std::string GetRolesString(uint8 roles);
-TC_GAME_API std::string GetStateString(LfgState state);
+EC_GAME_API std::string ConcatenateDungeons(LfgDungeonSet const& dungeons);
+EC_GAME_API std::string GetRolesString(uint8 roles);
+EC_GAME_API std::string GetStateString(LfgState state);
 
 // allow implicit enum to int conversions for formatting
 inline int32 format_as(LfgUpdateType e) { return e; }

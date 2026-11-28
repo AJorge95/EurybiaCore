@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -19,18 +19,18 @@
 #include "Chat.h"
 #include "ObjectMgr.h"
 
-void Trinity::Impl::ChatCommands::SendErrorMessageToHandler(ChatHandler* handler, std::string_view str)
+void Eurybia::Impl::ChatCommands::SendErrorMessageToHandler(ChatHandler* handler, std::string_view str)
 {
     handler->SendSysMessage(str);
     handler->SetSentErrorMessage(true);
 }
 
-char const* Trinity::Impl::ChatCommands::GetTrinityString(ChatHandler const* handler, TrinityStrings which)
+char const* Eurybia::Impl::ChatCommands::GetEurybiaString(ChatHandler const* handler, EurybiaStrings which)
 {
-    return handler->GetTrinityString(which);
+    return handler->GetEurybiaString(which);
 }
 
-std::string Trinity::Impl::ChatCommands::FormatTrinityString(std::string_view messageFormat, fmt::printf_args messageFormatArgs)
+std::string Eurybia::Impl::ChatCommands::FormatEurybiaString(std::string_view messageFormat, fmt::printf_args messageFormatArgs)
 {
     return ChatHandler::StringVPrintf(messageFormat, messageFormatArgs);
 }

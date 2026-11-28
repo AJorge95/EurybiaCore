@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -39,7 +39,7 @@ void WardenMac::Init(WorldSession* pClient, SessionKey const& K)
 {
     _session = pClient;
     // Generate Warden Key
-    SessionKeyGenerator<Trinity::Crypto::SHA1> WK(K);
+    SessionKeyGenerator<Eurybia::Crypto::SHA1> WK(K);
     WK.Generate(_inputKey.data(), 16);
     WK.Generate(_outputKey.data(), 16);
     /*
@@ -54,16 +54,16 @@ void WardenMac::Init(WorldSession* pClient, SessionKey const& K)
 
     _inputCrypto.Init(_inputKey);
     _outputCrypto.Init(_outputKey);
-    TC_LOG_DEBUG("warden", "Server side warden for client {} initializing...", pClient->GetAccountId());
-    TC_LOG_DEBUG("warden", "C->S Key: {}", ByteArrayToHexStr(_inputKey));
-    TC_LOG_DEBUG("warden", "S->C Key: {}", ByteArrayToHexStr(_outputKey));
-    TC_LOG_DEBUG("warden", "  Seed: {}", ByteArrayToHexStr(_seed));
-    TC_LOG_DEBUG("warden", "Loading Module...");
+    EC_LOG_DEBUG("warden", "Server side warden for client {} initializing...", pClient->GetAccountId());
+    EC_LOG_DEBUG("warden", "C->S Key: {}", ByteArrayToHexStr(_inputKey));
+    EC_LOG_DEBUG("warden", "S->C Key: {}", ByteArrayToHexStr(_outputKey));
+    EC_LOG_DEBUG("warden", "  Seed: {}", ByteArrayToHexStr(_seed));
+    EC_LOG_DEBUG("warden", "Loading Module...");
 
     MakeModuleForClient();
 
-    TC_LOG_DEBUG("warden", "Module Key: {}", ByteArrayToHexStr(_module->Key));
-    TC_LOG_DEBUG("warden", "Module ID: {}", ByteArrayToHexStr(_module->Id));
+    EC_LOG_DEBUG("warden", "Module Key: {}", ByteArrayToHexStr(_module->Key));
+    EC_LOG_DEBUG("warden", "Module ID: {}", ByteArrayToHexStr(_module->Id));
     RequestModule();
 }
 
@@ -76,12 +76,12 @@ void WardenMac::InitializeModuleForClient(ClientWardenModule& module)
 
 void WardenMac::InitializeModule()
 {
-    TC_LOG_DEBUG("warden", "Initialize module");
+    EC_LOG_DEBUG("warden", "Initialize module");
 }
 
 void WardenMac::RequestHash()
 {
-    TC_LOG_DEBUG("warden", "Request hash");
+    EC_LOG_DEBUG("warden", "Request hash");
 
     // Create packet structure
     WardenHashRequest Request;
@@ -141,16 +141,16 @@ void WardenMac::HandleHashResult(ByteBuffer &buff)
     //const uint8 validHash[20] = { 0x56, 0x8C, 0x05, 0x4C, 0x78, 0x1A, 0x97, 0x2A, 0x60, 0x37, 0xA2, 0x29, 0x0C, 0x22, 0xB5, 0x25, 0x71, 0xA0, 0x6F, 0x4E };
 
     // Verify key
-    Trinity::Crypto::SHA1::Digest result;
+    Eurybia::Crypto::SHA1::Digest result;
     buff.read(result);
-    if (result != Trinity::Crypto::SHA1::GetDigestOf(reinterpret_cast<uint8*>(keyIn), 16))
+    if (result != Eurybia::Crypto::SHA1::GetDigestOf(reinterpret_cast<uint8*>(keyIn), 16))
     {
         char const* penalty = ApplyPenalty(nullptr);
-        TC_LOG_WARN("warden", "{} failed hash reply. Action: {}", _session->GetPlayerInfo(), penalty);
+        EC_LOG_WARN("warden", "{} failed hash reply. Action: {}", _session->GetPlayerInfo(), penalty);
         return;
     }
 
-    TC_LOG_DEBUG("warden", "Request hash reply: succeed");
+    EC_LOG_DEBUG("warden", "Request hash reply: succeed");
 
     // client 7F96EEFDA5B63D20A4DF8E00CBF48304
     //const uint8 client_key[16] = { 0x7F, 0x96, 0xEE, 0xFD, 0xA5, 0xB6, 0x3D, 0x20, 0xA4, 0xDF, 0x8E, 0x00, 0xCB, 0xF4, 0x83, 0x04 };
@@ -170,7 +170,7 @@ void WardenMac::HandleHashResult(ByteBuffer &buff)
 
 void WardenMac::RequestChecks()
 {
-    TC_LOG_DEBUG("warden", "Request data");
+    EC_LOG_DEBUG("warden", "Request data");
 
     ByteBuffer buff;
     buff << uint8(WARDEN_SMSG_CHEAT_CHECKS_REQUEST);
@@ -194,7 +194,7 @@ void WardenMac::RequestChecks()
 
 void WardenMac::HandleCheckResult(ByteBuffer &buff)
 {
-    TC_LOG_DEBUG("warden", "Handle data");
+    EC_LOG_DEBUG("warden", "Handle data");
 
     _dataSent = false;
     _clientResponseTimer = 0;
@@ -216,28 +216,28 @@ void WardenMac::HandleCheckResult(ByteBuffer &buff)
 
     std::string str = "Test string!";
 
-    Trinity::Crypto::SHA1 sha1;
+    Eurybia::Crypto::SHA1 sha1;
     sha1.UpdateData(str);
     uint32 magic = 0xFEEDFACE;                              // unsure
     sha1.UpdateData((uint8*)&magic, 4);
     sha1.Finalize();
 
-    std::array<uint8, Trinity::Crypto::SHA1::DIGEST_LENGTH> sha1Hash;
+    std::array<uint8, Eurybia::Crypto::SHA1::DIGEST_LENGTH> sha1Hash;
     buff.read(sha1Hash.data(), sha1Hash.size());
 
     if (sha1Hash != sha1.GetDigest())
     {
-        TC_LOG_DEBUG("warden", "Handle data failed: SHA1 hash is wrong!");
+        EC_LOG_DEBUG("warden", "Handle data failed: SHA1 hash is wrong!");
         //found = true;
     }
 
-    std::array<uint8, 16> ourMD5Hash = Trinity::Crypto::MD5::GetDigestOf(str);
+    std::array<uint8, 16> ourMD5Hash = Eurybia::Crypto::MD5::GetDigestOf(str);
     std::array<uint8, 16> theirsMD5Hash;
     buff.read(theirsMD5Hash);
 
     if (ourMD5Hash != theirsMD5Hash)
     {
-        TC_LOG_DEBUG("warden", "Handle data failed: MD5 hash is wrong!");
+        EC_LOG_DEBUG("warden", "Handle data failed: MD5 hash is wrong!");
         //found = true;
     }
 

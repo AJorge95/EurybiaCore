@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,14 +15,14 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include "tc_catch2.h"
+#include "ec_catch2.h"
 
 #include "DummyData.h"
 #include "Hyperlinks.h"
 #include "World.h"
 
 using namespace std::string_view_literals;
-using namespace Trinity::Hyperlinks;
+using namespace Eurybia::Hyperlinks;
 
 TEST_CASE("Basic link structure", "[Hyperlinks]")
 {

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -454,7 +454,7 @@ struct boss_professor_putricide : public BossAI
                     list.remove_if(RotfaceHeightCheck(rotface));
                     if (list.size() > 4)
                     {
-                        list.sort(Trinity::ObjectDistanceOrderPred(rotface));
+                        list.sort(Eurybia::ObjectDistanceOrderPred(rotface));
                         do
                         {
                             list.pop_back();
@@ -881,7 +881,7 @@ class spell_putricide_ooze_channel : public SpellScript
             return;
         }
 
-        WorldObject* target = Trinity::Containers::SelectRandomContainerElement(targets);
+        WorldObject* target = Eurybia::Containers::SelectRandomContainerElement(targets);
         targets.clear();
         targets.push_back(target);
         _target = target;
@@ -1094,8 +1094,8 @@ class spell_putricide_unbound_plague : public SpellScript
             }
         }
 
-        targets.remove_if(Trinity::UnitAuraCheck(true, sSpellMgr->GetSpellIdForDifficulty(SPELL_UNBOUND_PLAGUE, GetCaster())));
-        Trinity::Containers::RandomResize(targets, 1);
+        targets.remove_if(Eurybia::UnitAuraCheck(true, sSpellMgr->GetSpellIdForDifficulty(SPELL_UNBOUND_PLAGUE, GetCaster())));
+        Eurybia::Containers::RandomResize(targets, 1);
     }
 
     void HandleScript(SpellEffIndex /*effIndex*/)
@@ -1147,7 +1147,7 @@ class spell_putricide_eat_ooze : public SpellScript
         if (targets.empty())
             return;
 
-        targets.sort(Trinity::ObjectDistanceOrderPred(GetCaster()));
+        targets.sort(Eurybia::ObjectDistanceOrderPred(GetCaster()));
         WorldObject* target = targets.front();
         targets.clear();
         targets.push_back(target);

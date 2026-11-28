@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -30,7 +30,7 @@ namespace
 {
 std::unordered_map<uint32, Minutes, std::identity> InitTimezoneHashDb()
 {
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
 
     // Generate our hash db to match values sent in client authentication packets
     std::unordered_map<uint32, Minutes, std::identity> hashToOffset;
@@ -39,8 +39,8 @@ std::unordered_map<uint32, Minutes, std::identity> InitTimezoneHashDb()
     {
         std::chrono::sys_info sysInfo = zone.get_info(dummmy);
         Minutes offsetMinutes = std::chrono::duration_cast<Minutes>(sysInfo.offset);
-        std::string offsetStr = Trinity::ToString(offsetMinutes.count());
-        hashToOffset.emplace(Trinity::HashFnv1a(offsetStr), offsetMinutes);
+        std::string offsetStr = Eurybia::ToString(offsetMinutes.count());
+        hashToOffset.emplace(Eurybia::HashFnv1a(offsetStr), offsetMinutes);
     }
 
 #else
@@ -120,7 +120,7 @@ std::array<ClientSupportedTimezone, 11> const _clientSupportedTimezones =
 }};
 }
 
-namespace Trinity::Timezone
+namespace Eurybia::Timezone
 {
 Minutes GetOffsetByHash(uint32 hash)
 {
@@ -133,7 +133,7 @@ Minutes GetOffsetByHash(uint32 hash)
 Minutes GetSystemZoneOffsetAt(SystemTimePoint date)
 {
     Seconds offset;
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
     offset = std::chrono::current_zone()->get_info(date).offset;
 #else
     tm buf = TimeBreakdown(std::chrono::system_clock::to_time_t(date));
@@ -153,7 +153,7 @@ Minutes GetSystemZoneOffset(bool applyDst /*= true*/)
 
 std::string GetSystemZoneName()
 {
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
     return std::string(std::chrono::current_zone()->name());
 #else
     std::unique_ptr<boost::locale::abstract_calendar> p(std::use_facet<class boost::locale::calendar_facet>(Locale::GetCalendarLocale()).create_calendar());

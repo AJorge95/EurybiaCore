@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -18,14 +18,14 @@
 #include "IpBanCheckConnectionInitializer.h"
 #include "DatabaseEnv.h"
 
-QueryCallback Trinity::Net::IpBanCheckHelpers::AsyncQuery(std::string_view ipAddress)
+QueryCallback Eurybia::Net::IpBanCheckHelpers::AsyncQuery(std::string_view ipAddress)
 {
     LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_IP_INFO);
     stmt->setStringView(0, ipAddress);
     return LoginDatabase.AsyncQuery(stmt);
 }
 
-bool Trinity::Net::IpBanCheckHelpers::IsBanned(PreparedQueryResult const& result)
+bool Eurybia::Net::IpBanCheckHelpers::IsBanned(PreparedQueryResult const& result)
 {
     if (result)
     {

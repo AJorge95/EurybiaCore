@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
 
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,17 +15,17 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_LOCALE_H
-#define TRINITYCORE_LOCALE_H
+#ifndef EURYBIACORE_LOCALE_H
+#define EURYBIACORE_LOCALE_H
 
 #include "Define.h"
 #include <locale>
 
-namespace Trinity::Locale
+namespace Eurybia::Locale
 {
-TC_COMMON_API void Init();
-TC_COMMON_API std::locale const& GetGlobalLocale();
-TC_COMMON_API std::locale const& GetCalendarLocale();
+EC_COMMON_API void Init();
+EC_COMMON_API std::locale const& GetGlobalLocale();
+EC_COMMON_API std::locale const& GetCalendarLocale();
 }
 
-#endif // TRINITYCORE_LOCALE_H
+#endif // EURYBIACORE_LOCALE_H

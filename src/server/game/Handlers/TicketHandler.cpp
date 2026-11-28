@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -37,7 +37,7 @@ void WorldSession::HandleGMTicketCreateOpcode(WorldPackets::Ticket::GMTicketCrea
 
     if (GetPlayer()->GetLevel() < sWorld->getIntConfig(CONFIG_TICKET_LEVEL_REQ))
     {
-        SendNotification(GetTrinityString(LANG_TICKET_REQ), sWorld->getIntConfig(CONFIG_TICKET_LEVEL_REQ));
+        SendNotification(GetEurybiaString(LANG_TICKET_REQ), sWorld->getIntConfig(CONFIG_TICKET_LEVEL_REQ));
         return;
     }
 
@@ -63,7 +63,7 @@ void WorldSession::HandleGMTicketCreateOpcode(WorldPackets::Ticket::GMTicketCrea
             uLongf realSize = gmTicketCreate.DecompressedSize;
             if (uncompress(reinterpret_cast<Bytef*>(chatLog.data()), &realSize, gmTicketCreate.ChatLines.data(), gmTicketCreate.ChatLines.size()) != Z_OK)
             {
-                TC_LOG_ERROR("network", "CMSG_GM_TICKET_CREATE possibly corrupt. Uncompression failed.");
+                EC_LOG_ERROR("network", "CMSG_GM_TICKET_CREATE possibly corrupt. Uncompression failed.");
                 return;
             }
 

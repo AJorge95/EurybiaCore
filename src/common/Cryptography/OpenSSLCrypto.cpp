@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -27,10 +27,10 @@ OSSL_PROVIDER* LegacyProvider;
 void OpenSSLCrypto::threadsSetup([[maybe_unused]] boost::filesystem::path const& providerModulePath)
 {
 #if OPENSSL_VERSION_NUMBER >= 0x30000000L
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
     OSSL_PROVIDER_set_default_search_path(nullptr, providerModulePath.string().c_str());
 #define OPENSSL_LEGACY_PROVIDER_FILENAME "legacy.dll"
-#elif TRINITY_PLATFORM == TRINITY_PLATFORM_APPLE
+#elif EURYBIA_PLATFORM == EURYBIA_PLATFORM_APPLE
 #define OPENSSL_LEGACY_PROVIDER_FILENAME "legacy.dylib"
 #else
 #define OPENSSL_LEGACY_PROVIDER_FILENAME "legacy.so"

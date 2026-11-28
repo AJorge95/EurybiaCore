@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_COMMON_H
-#define TRINITYCORE_COMMON_H
+#ifndef EURYBIACORE_COMMON_H
+#define EURYBIACORE_COMMON_H
 
 #include "Define.h"
 #include <array>
@@ -63,9 +63,9 @@ enum LocaleConstant : uint8
 
 #define MAX_LOCALES 8
 
-TC_COMMON_API extern char const* localeNames[TOTAL_LOCALES];
+EC_COMMON_API extern char const* localeNames[TOTAL_LOCALES];
 
-TC_COMMON_API LocaleConstant GetLocaleByName(std::string const& name);
+EC_COMMON_API LocaleConstant GetLocaleByName(std::string const& name);
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846

@@ -1,4 +1,4 @@
-# This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+# This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
 #
 # This file is free software; as a special exception the author gives
 # unlimited permission to copy and/or distribute it, with or without
@@ -38,7 +38,7 @@ target_include_directories(database
 
 target_link_libraries(database
   PRIVATE
-    trinity-core-interface
+    eurybia-core-interface
     mysql
   PUBLIC
     common)
@@ -46,7 +46,7 @@ target_link_libraries(database
 set_target_properties(database
   PROPERTIES
     COMPILE_WARNING_AS_ERROR ${WITH_WARNINGS_AS_ERRORS}
-    DEFINE_SYMBOL TRINITY_API_EXPORT_DATABASE
+    DEFINE_SYMBOL EURYBIA_API_EXPORT_DATABASE
     FOLDER "server")
 
 if(BUILD_SHARED_LIBS)

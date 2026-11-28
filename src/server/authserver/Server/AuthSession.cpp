@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -77,9 +77,9 @@ static_assert(sizeof(sAuthLogonChallenge_C) == (1 + 1 + 2 + 4 + 1 + 1 + 1 + 2 + 
 typedef struct AUTH_LOGON_PROOF_C
 {
     uint8   cmd;
-    Trinity::Crypto::SRP6::EphemeralKey A;
-    Trinity::Crypto::SHA1::Digest clientM;
-    Trinity::Crypto::SHA1::Digest crc_hash;
+    Eurybia::Crypto::SRP6::EphemeralKey A;
+    Eurybia::Crypto::SHA1::Digest clientM;
+    Eurybia::Crypto::SHA1::Digest crc_hash;
     uint8   number_of_keys;
     uint8   securityFlags;
 } sAuthLogonProof_C;
@@ -89,7 +89,7 @@ typedef struct AUTH_LOGON_PROOF_S
 {
     uint8   cmd;
     uint8   error;
-    Trinity::Crypto::SHA1::Digest M2;
+    Eurybia::Crypto::SHA1::Digest M2;
     little_uint32_t AccountFlags;
     little_uint32_t SurveyId;
     little_uint16_t LoginFlags;
@@ -100,7 +100,7 @@ typedef struct AUTH_LOGON_PROOF_S_OLD
 {
     uint8   cmd;
     uint8   error;
-    Trinity::Crypto::SHA1::Digest M2;
+    Eurybia::Crypto::SHA1::Digest M2;
     little_uint32_t unk2;
 } sAuthLogonProof_S_Old;
 static_assert(sizeof(sAuthLogonProof_S_Old) == (1 + 1 + 20 + 4));
@@ -109,7 +109,7 @@ typedef struct AUTH_RECONNECT_PROOF_C
 {
     uint8   cmd;
     uint8   R1[16];
-    Trinity::Crypto::SHA1::Digest R2, R3;
+    Eurybia::Crypto::SHA1::Digest R2, R3;
     uint8   number_of_keys;
 } sAuthReconnectProof_C;
 static_assert(sizeof(sAuthReconnectProof_C) == (1 + 16 + 20 + 20 + 1));
@@ -198,7 +198,7 @@ void AccountInfo::LoadResult(Field* fields)
     Utf8ToUpperOnlyLatin(Login);
 }
 
-AuthSession::AuthSession(Trinity::Net::IoContextTcpSocket&& socket) : Socket(std::move(socket)),
+AuthSession::AuthSession(Eurybia::Net::IoContextTcpSocket&& socket) : Socket(std::move(socket)),
     _timeout(underlying_stream().get_executor()),
     _status(STATUS_CHALLENGE), _locale(LOCALE_enUS), _os(0), _build(0), _expversion(0), _timezoneOffset(0min)
 {
@@ -207,13 +207,13 @@ AuthSession::AuthSession(Trinity::Net::IoContextTcpSocket&& socket) : Socket(std
 void AuthSession::Start()
 {
     // build initializer chain
-    std::array<std::shared_ptr<Trinity::Net::SocketConnectionInitializer>, 2> initializers =
+    std::array<std::shared_ptr<Eurybia::Net::SocketConnectionInitializer>, 2> initializers =
     { {
-        std::make_shared<Trinity::Net::IpBanCheckConnectionInitializer<AuthSession>>(this),
-        std::make_shared<Trinity::Net::ReadConnectionInitializer<AuthSession>>(this),
+        std::make_shared<Eurybia::Net::IpBanCheckConnectionInitializer<AuthSession>>(this),
+        std::make_shared<Eurybia::Net::ReadConnectionInitializer<AuthSession>>(this),
     } };
 
-    Trinity::Net::SocketConnectionInitializer::SetupChain(initializers)->Start();
+    Eurybia::Net::SocketConnectionInitializer::SetupChain(initializers)->Start();
     SetTimeout();
 }
 
@@ -227,7 +227,7 @@ bool AuthSession::Update()
     return true;
 }
 
-Trinity::Net::SocketReadCallbackResult AuthSession::ReadHandler()
+Eurybia::Net::SocketReadCallbackResult AuthSession::ReadHandler()
 {
     MessageBuffer& packet = GetReadBuffer();
     while (packet.GetActiveSize())
@@ -237,7 +237,7 @@ Trinity::Net::SocketReadCallbackResult AuthSession::ReadHandler()
         if (!itr || _status != itr->status)
         {
             CloseSocket();
-            return Trinity::Net::SocketReadCallbackResult::Stop;
+            return Eurybia::Net::SocketReadCallbackResult::Stop;
         }
 
         std::size_t size = itr->packetSize;
@@ -251,7 +251,7 @@ Trinity::Net::SocketReadCallbackResult AuthSession::ReadHandler()
             if (size > MAX_ACCEPTED_CHALLENGE_SIZE)
             {
                 CloseSocket();
-                return Trinity::Net::SocketReadCallbackResult::Stop;
+                return Eurybia::Net::SocketReadCallbackResult::Stop;
             }
         }
 
@@ -261,14 +261,14 @@ Trinity::Net::SocketReadCallbackResult AuthSession::ReadHandler()
         if (!itr->handler(this))
         {
             CloseSocket();
-            return Trinity::Net::SocketReadCallbackResult::Stop;
+            return Eurybia::Net::SocketReadCallbackResult::Stop;
         }
 
         packet.ReadCompleted(size);
         SetTimeout();
     }
 
-    return Trinity::Net::SocketReadCallbackResult::KeepReading;
+    return Eurybia::Net::SocketReadCallbackResult::KeepReading;
 }
 
 void AuthSession::QueueQuery(QueryCallback&& queryCallback)
@@ -298,7 +298,7 @@ bool AuthSession::HandleLogonChallenge()
         return false;
 
     std::string_view login = challenge->GetLogin();
-    TC_LOG_DEBUG("server.authserver", "[AuthChallenge] '{}'", login);
+    EC_LOG_DEBUG("server.authserver", "[AuthChallenge] '{}'", login);
 
     _build = challenge->build;
     _expversion = uint8(AuthHelper::IsPostBCAcceptedClientBuild(_build) ? POST_BC_EXP_FLAG : (AuthHelper::IsPreBCAcceptedClientBuild(_build) ? PRE_BC_EXP_FLAG : NO_VALID_EXP_FLAG));
@@ -339,7 +339,7 @@ void AuthSession::LogonChallengeCallback(PreparedQueryResult result)
     // If the IP is 'locked', check that the player comes indeed from the correct IP address
     if (_accountInfo.IsLockedToIP)
     {
-        TC_LOG_DEBUG("server.authserver", "[AuthChallenge] Account '{}' is locked to IP - '{}' is logging in from '{}'", _accountInfo.Login, _accountInfo.LastIP, ipAddress);
+        EC_LOG_DEBUG("server.authserver", "[AuthChallenge] Account '{}' is locked to IP - '{}' is logging in from '{}'", _accountInfo.Login, _accountInfo.LastIP, ipAddress);
         if (_accountInfo.LastIP != ipAddress)
         {
             pkt << uint8(WOW_FAIL_LOCKED_ENFORCED);
@@ -352,12 +352,12 @@ void AuthSession::LogonChallengeCallback(PreparedQueryResult result)
         if (IpLocationRecord const* location = sIPLocation->GetLocationRecord(ipAddress))
             _ipCountry = location->CountryCode;
 
-        TC_LOG_DEBUG("server.authserver", "[AuthChallenge] Account '{}' is not locked to ip", _accountInfo.Login);
+        EC_LOG_DEBUG("server.authserver", "[AuthChallenge] Account '{}' is not locked to ip", _accountInfo.Login);
         if (_accountInfo.LockCountry.empty() || _accountInfo.LockCountry == "00")
-            TC_LOG_DEBUG("server.authserver", "[AuthChallenge] Account '{}' is not locked to country", _accountInfo.Login);
+            EC_LOG_DEBUG("server.authserver", "[AuthChallenge] Account '{}' is not locked to country", _accountInfo.Login);
         else if (!_ipCountry.empty())
         {
-            TC_LOG_DEBUG("server.authserver", "[AuthChallenge] Account '{}' is locked to country: '{}' Player country is '{}'", _accountInfo.Login, _accountInfo.LockCountry, _ipCountry);
+            EC_LOG_DEBUG("server.authserver", "[AuthChallenge] Account '{}' is locked to country: '{}' Player country is '{}'", _accountInfo.Login, _accountInfo.LockCountry, _ipCountry);
             if (_ipCountry != _accountInfo.LockCountry)
             {
                 pkt << uint8(WOW_FAIL_UNLOCKABLE_LOCK);
@@ -374,14 +374,14 @@ void AuthSession::LogonChallengeCallback(PreparedQueryResult result)
         {
             pkt << uint8(WOW_FAIL_BANNED);
             SendPacket(pkt);
-            TC_LOG_INFO("server.authserver.banned", "'{}:{}' [AuthChallenge] Banned account {} tried to login!", ipAddress, port, _accountInfo.Login);
+            EC_LOG_INFO("server.authserver.banned", "'{}:{}' [AuthChallenge] Banned account {} tried to login!", ipAddress, port, _accountInfo.Login);
             return;
         }
         else
         {
             pkt << uint8(WOW_FAIL_SUSPENDED);
             SendPacket(pkt);
-            TC_LOG_INFO("server.authserver.banned", "'{}:{}' [AuthChallenge] Temporarily banned account {} tried to login!", ipAddress, port, _accountInfo.Login);
+            EC_LOG_INFO("server.authserver.banned", "'{}:{}' [AuthChallenge] Temporarily banned account {} tried to login!", ipAddress, port, _accountInfo.Login);
             return;
         }
     }
@@ -394,11 +394,11 @@ void AuthSession::LogonChallengeCallback(PreparedQueryResult result)
         _totpSecret = fields[9].GetBinary();
         if (auto const& secret = sSecretMgr->GetSecret(SECRET_TOTP_MASTER_KEY))
         {
-            bool success = Trinity::Crypto::AEDecrypt<Trinity::Crypto::AES>(*_totpSecret, *secret);
+            bool success = Eurybia::Crypto::AEDecrypt<Eurybia::Crypto::AES>(*_totpSecret, *secret);
             if (!success)
             {
                 pkt << uint8(WOW_FAIL_DB_BUSY);
-                TC_LOG_ERROR("server.authserver", "[AuthChallenge] Account '{}' has invalid ciphertext for TOTP token key stored", _accountInfo.Login);
+                EC_LOG_ERROR("server.authserver", "[AuthChallenge] Account '{}' has invalid ciphertext for TOTP token key stored", _accountInfo.Login);
                 SendPacket(pkt);
                 return;
             }
@@ -407,8 +407,8 @@ void AuthSession::LogonChallengeCallback(PreparedQueryResult result)
 
     _srp6.emplace(
         _accountInfo.Login,
-        fields[10].GetBinary<Trinity::Crypto::SRP6::SALT_LENGTH>(),
-        fields[11].GetBinary<Trinity::Crypto::SRP6::VERIFIER_LENGTH>()
+        fields[10].GetBinary<Eurybia::Crypto::SRP6::SALT_LENGTH>(),
+        fields[11].GetBinary<Eurybia::Crypto::SRP6::VERIFIER_LENGTH>()
     );
 
     // Fill the response packet with the result
@@ -443,7 +443,7 @@ void AuthSession::LogonChallengeCallback(PreparedQueryResult result)
         if (securityFlags & 0x04)               // Security token input
             pkt << uint8(1);
 
-        TC_LOG_DEBUG("server.authserver", "'{}:{}' [AuthChallenge] account {} is using '{}' locale ({})",
+        EC_LOG_DEBUG("server.authserver", "'{}:{}' [AuthChallenge] account {} is using '{}' locale ({})",
             ipAddress, port, _accountInfo.Login, localeNames[_locale], uint32(_locale));
 
         _status = STATUS_LOGON_PROOF;
@@ -457,7 +457,7 @@ void AuthSession::LogonChallengeCallback(PreparedQueryResult result)
 // Logon Proof command handler
 bool AuthSession::HandleLogonProof()
 {
-    TC_LOG_DEBUG("server.authserver", "Entering _HandleLogonProof");
+    EC_LOG_DEBUG("server.authserver", "Entering _HandleLogonProof");
     _status = STATUS_CLOSED;
 
     // Read the packet
@@ -467,7 +467,7 @@ bool AuthSession::HandleLogonProof()
     if (_expversion == NO_VALID_EXP_FLAG)
     {
         // Check if we have the appropriate patch on the disk
-        TC_LOG_DEBUG("network", "Client with invalid version, patching is not implemented");
+        EC_LOG_DEBUG("network", "Client with invalid version, patching is not implemented");
         return false;
     }
 
@@ -485,7 +485,7 @@ bool AuthSession::HandleLogonProof()
             GetReadBuffer().ReadCompleted(sizeof(size) + size);
 
             uint32 incomingToken = atoi(token.c_str());
-            tokenSuccess = Trinity::Crypto::TOTP::ValidateToken(*_totpSecret, incomingToken);
+            tokenSuccess = Eurybia::Crypto::TOTP::ValidateToken(*_totpSecret, incomingToken);
             memset(_totpSecret->data(), 0, _totpSecret->size());
         }
         else if (!sentToken && !_totpSecret)
@@ -510,7 +510,7 @@ bool AuthSession::HandleLogonProof()
             return true;
         }
 
-        TC_LOG_DEBUG("server.authserver", "'{}:{}' User '{}' successfully authenticated", GetRemoteIpAddress().to_string(), GetRemotePort(), _accountInfo.Login);
+        EC_LOG_DEBUG("server.authserver", "'{}:{}' User '{}' successfully authenticated", GetRemoteIpAddress().to_string(), GetRemotePort(), _accountInfo.Login);
 
         // Update the sessionkey, last_ip, last login time and reset number of failed logins in the account table for this account
         // No SQL injection (escaped user name) and IP address as received by socket
@@ -524,7 +524,7 @@ bool AuthSession::HandleLogonProof()
         stmt->setInt16(4, _timezoneOffset.count());
         stmt->setString(5, _accountInfo.Login);
         QueueQuery(LoginDatabase.AsyncQuery(stmt)
-            .WithPreparedCallback([this, M2 = Trinity::Crypto::SRP6::GetSessionVerifier(logonProof->A, logonProof->clientM, _sessionKey)](PreparedQueryResult const&)
+            .WithPreparedCallback([this, M2 = Eurybia::Crypto::SRP6::GetSessionVerifier(logonProof->A, logonProof->clientM, _sessionKey)](PreparedQueryResult const&)
         {
             // Finish SRP6 and send the final result to the client
             ByteBuffer packet;
@@ -565,7 +565,7 @@ bool AuthSession::HandleLogonProof()
         packet << uint16(0);    // LoginFlags, 1 has account message
         SendPacket(packet);
 
-        TC_LOG_INFO("server.authserver.hack", "'{}:{}' [AuthChallenge] account {} tried to login with invalid password!",
+        EC_LOG_INFO("server.authserver.hack", "'{}:{}' [AuthChallenge] account {} tried to login with invalid password!",
             GetRemoteIpAddress().to_string(), GetRemotePort(), _accountInfo.Login);
 
         uint32 MaxWrongPassCount = sConfigMgr->GetIntDefault("WrongPass.MaxCount", 0);
@@ -600,7 +600,7 @@ bool AuthSession::HandleLogonProof()
                     stmt->setUInt32(1, WrongPassBanTime);
                     LoginDatabase.Execute(stmt);
 
-                    TC_LOG_DEBUG("server.authserver", "'{}:{}' [AuthChallenge] account {} got banned for '{}' seconds because it failed to authenticate '{}' times",
+                    EC_LOG_DEBUG("server.authserver", "'{}:{}' [AuthChallenge] account {} got banned for '{}' seconds because it failed to authenticate '{}' times",
                         GetRemoteIpAddress().to_string(), GetRemotePort(), _accountInfo.Login, WrongPassBanTime, _accountInfo.FailedLogins);
                 }
                 else
@@ -610,7 +610,7 @@ bool AuthSession::HandleLogonProof()
                     stmt->setUInt32(1, WrongPassBanTime);
                     LoginDatabase.Execute(stmt);
 
-                    TC_LOG_DEBUG("server.authserver", "'{}:{}' [AuthChallenge] IP got banned for '{}' seconds because account {} failed to authenticate '{}' times",
+                    EC_LOG_DEBUG("server.authserver", "'{}:{}' [AuthChallenge] IP got banned for '{}' seconds because account {} failed to authenticate '{}' times",
                         GetRemoteIpAddress().to_string(), GetRemotePort(), WrongPassBanTime, _accountInfo.Login, _accountInfo.FailedLogins);
                 }
             }
@@ -629,7 +629,7 @@ bool AuthSession::HandleReconnectChallenge()
         return false;
 
     std::string_view login = challenge->GetLogin();
-    TC_LOG_DEBUG("server.authserver", "[ReconnectChallenge] '{}'", login);
+    EC_LOG_DEBUG("server.authserver", "[ReconnectChallenge] '{}'", login);
 
     _build = challenge->build;
     _expversion = uint8(AuthHelper::IsPostBCAcceptedClientBuild(_build) ? POST_BC_EXP_FLAG : (AuthHelper::IsPreBCAcceptedClientBuild(_build) ? PRE_BC_EXP_FLAG : NO_VALID_EXP_FLAG));
@@ -663,7 +663,7 @@ void AuthSession::ReconnectChallengeCallback(PreparedQueryResult result)
 
     _accountInfo.LoadResult(fields);
     _sessionKey = fields[9].GetBinary<SESSION_KEY_LENGTH>();
-    Trinity::Crypto::GetRandomBytes(_reconnectProof);
+    Eurybia::Crypto::GetRandomBytes(_reconnectProof);
     _status = STATUS_RECONNECT_PROOF;
 
     pkt << uint8(WOW_SUCCESS);
@@ -675,7 +675,7 @@ void AuthSession::ReconnectChallengeCallback(PreparedQueryResult result)
 
 bool AuthSession::HandleReconnectProof()
 {
-    TC_LOG_DEBUG("server.authserver", "Entering _HandleReconnectProof");
+    EC_LOG_DEBUG("server.authserver", "Entering _HandleReconnectProof");
     _status = STATUS_CLOSED;
 
     sAuthReconnectProof_C *reconnectProof = reinterpret_cast<sAuthReconnectProof_C*>(GetReadBuffer().GetReadPointer());
@@ -683,7 +683,7 @@ bool AuthSession::HandleReconnectProof()
     if (_accountInfo.Login.empty())
         return false;
 
-    Trinity::Crypto::SHA1 sha;
+    Eurybia::Crypto::SHA1 sha;
     sha.UpdateData(_accountInfo.Login);
     sha.UpdateData(reconnectProof->R1, 16);
     sha.UpdateData(_reconnectProof);
@@ -712,7 +712,7 @@ bool AuthSession::HandleReconnectProof()
     }
     else
     {
-        TC_LOG_ERROR("server.authserver.hack", "'{}:{}' [ERROR] user {} tried to login, but session is invalid.", GetRemoteIpAddress().to_string(),
+        EC_LOG_ERROR("server.authserver.hack", "'{}:{}' [ERROR] user {} tried to login, but session is invalid.", GetRemoteIpAddress().to_string(),
             GetRemotePort(), _accountInfo.Login);
         return false;
     }
@@ -720,7 +720,7 @@ bool AuthSession::HandleReconnectProof()
 
 bool AuthSession::HandleRealmList()
 {
-    TC_LOG_DEBUG("server.authserver", "Entering _HandleRealmList");
+    EC_LOG_DEBUG("server.authserver", "Entering _HandleRealmList");
 
     LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_REALM_CHARACTER_COUNTS);
     stmt->setUInt32(0, _accountInfo.Id);
@@ -768,7 +768,7 @@ void AuthSession::RealmListCallback(PreparedQueryResult result)
 
         std::string name = realm.Name;
         if (_expversion & PRE_BC_EXP_FLAG && flag & REALM_FLAG_SPECIFYBUILD)
-            Trinity::StringFormatTo(std::back_inserter(name), " ({}.{}.{})", buildInfo->MajorVersion, buildInfo->MinorVersion, buildInfo->BugfixVersion);
+            Eurybia::StringFormatTo(std::back_inserter(name), " ({}.{}.{})", buildInfo->MajorVersion, buildInfo->MinorVersion, buildInfo->BugfixVersion);
 
         uint8 lock = (realm.AllowedSecurityLevel > _accountInfo.SecurityLevel) ? 1 : 0;
 
@@ -828,7 +828,7 @@ void AuthSession::RealmListCallback(PreparedQueryResult result)
 
 bool AuthSession::HandleXferAccept()
 {
-    TC_LOG_DEBUG("server.authserver", "Entering _HandleXferAccept");
+    EC_LOG_DEBUG("server.authserver", "Entering _HandleXferAccept");
 
     // empty handler meant to close the connection if received
     return false;
@@ -836,7 +836,7 @@ bool AuthSession::HandleXferAccept()
 
 bool AuthSession::HandleXferResume()
 {
-    TC_LOG_DEBUG("server.authserver", "Entering _HandleXferResume");
+    EC_LOG_DEBUG("server.authserver", "Entering _HandleXferResume");
 
     // empty handler meant to close the connection if received
     return false;
@@ -844,19 +844,19 @@ bool AuthSession::HandleXferResume()
 
 bool AuthSession::HandleXferCancel()
 {
-    TC_LOG_DEBUG("server.authserver", "Entering _HandleXferCancel");
+    EC_LOG_DEBUG("server.authserver", "Entering _HandleXferCancel");
 
     // empty handler meant to close the connection if received
     return false;
 }
 
-bool AuthSession::VerifyVersion(std::span<uint8 const> a, Trinity::Crypto::SHA1::Digest const& versionProof, bool isReconnect)
+bool AuthSession::VerifyVersion(std::span<uint8 const> a, Eurybia::Crypto::SHA1::Digest const& versionProof, bool isReconnect)
 {
     if (!sConfigMgr->GetBoolDefault("StrictVersionCheck", false))
         return true;
 
-    Trinity::Crypto::SHA1::Digest zeros = { };
-    Trinity::Crypto::SHA1::Digest const* versionHash = nullptr;
+    Eurybia::Crypto::SHA1::Digest zeros = { };
+    Eurybia::Crypto::SHA1::Digest const* versionHash = nullptr;
     if (!isReconnect)
     {
         ClientBuild::Info const* buildInfo = ClientBuild::GetBuildInfo(_build);
@@ -872,7 +872,7 @@ bool AuthSession::VerifyVersion(std::span<uint8 const> a, Trinity::Crypto::SHA1:
     else
         versionHash = &zeros;
 
-    Trinity::Crypto::SHA1 version;
+    Eurybia::Crypto::SHA1 version;
     version.UpdateData(a);
     version.UpdateData(*versionHash);
     version.Finalize();
@@ -906,7 +906,7 @@ void AuthSession::SetTimeout()
         if (error == boost::asio::error::operation_aborted)
             return;
 
-        TC_LOG_DEBUG("server.authserver", "{}:{} session timed out.", self->GetRemoteIpAddress().to_string(), self->GetRemotePort());
+        EC_LOG_DEBUG("server.authserver", "{}:{} session timed out.", self->GetRemoteIpAddress().to_string(), self->GetRemotePort());
         self->CloseSocket();
     });
 }

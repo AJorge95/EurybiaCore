@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_WORLD_SOCKET_H
-#define TRINITYCORE_WORLD_SOCKET_H
+#ifndef EURYBIACORE_WORLD_SOCKET_H
+#define EURYBIACORE_WORLD_SOCKET_H
 
 #include "Common.h"
 #include "ServerPktHeader.h"
@@ -64,12 +64,12 @@ struct ClientPktHeader
 
 struct AuthSession;
 
-class TC_GAME_API WorldSocket final : public Trinity::Net::Socket<>
+class EC_GAME_API WorldSocket final : public Eurybia::Net::Socket<>
 {
     using BaseSocket = Socket;
 
 public:
-    WorldSocket(Trinity::Net::IoContextTcpSocket&& socket);
+    WorldSocket(Eurybia::Net::IoContextTcpSocket&& socket);
     ~WorldSocket();
 
     WorldSocket(WorldSocket const& right) = delete;
@@ -85,7 +85,7 @@ public:
     void SetSendBufferSize(std::size_t sendBufferSize) { _sendBufferSize = sendBufferSize; }
 
     void OnClose() override;
-    Trinity::Net::SocketReadCallbackResult ReadHandler() override;
+    Eurybia::Net::SocketReadCallbackResult ReadHandler() override;
 
     void QueueQuery(QueryCallback&& queryCallback);
 

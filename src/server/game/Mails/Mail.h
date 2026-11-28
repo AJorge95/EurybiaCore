@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_MAIL_H
-#define TRINITY_MAIL_H
+#ifndef EURYBIA_MAIL_H
+#define EURYBIA_MAIL_H
 
 #include "Common.h"
 #include "DatabaseEnvFwd.h"
@@ -79,7 +79,7 @@ enum MailState
     MAIL_STATE_DELETED   = 3
 };
 
-class TC_GAME_API MailSender
+class EC_GAME_API MailSender
 {
     public:                                                 // Constructors
         MailSender(MailMessageType messageType, ObjectGuid::LowType sender_guidlow_or_entry, MailStationery stationery = MAIL_STATIONERY_DEFAULT)
@@ -101,7 +101,7 @@ class TC_GAME_API MailSender
         MailStationery m_stationery;
 };
 
-class TC_GAME_API MailReceiver
+class EC_GAME_API MailReceiver
 {
     public:                                                 // Constructors
         explicit MailReceiver(ObjectGuid::LowType receiver_lowguid) : m_receiver(nullptr), m_receiver_lowguid(receiver_lowguid) { }
@@ -115,7 +115,7 @@ class TC_GAME_API MailReceiver
         ObjectGuid::LowType m_receiver_lowguid;
 };
 
-class TC_GAME_API MailDraft
+class EC_GAME_API MailDraft
 {
     typedef std::map<ObjectGuid::LowType, Item*> MailItemMap;
 
@@ -163,7 +163,7 @@ struct MailItemInfo
 };
 typedef std::vector<MailItemInfo> MailItemInfoVec;
 
-struct TC_GAME_API Mail
+struct EC_GAME_API Mail
 {
     uint32 messageID;
     uint8 messageType;

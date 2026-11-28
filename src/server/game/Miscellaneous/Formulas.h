@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_FORMULAS_H
-#define TRINITY_FORMULAS_H
+#ifndef EURYBIA_FORMULAS_H
+#define EURYBIA_FORMULAS_H
 
 #include "DBCStores.h"
 #include "Creature.h"
@@ -27,7 +27,7 @@
 #include "SharedDefines.h"
 #include "World.h"
 
-namespace Trinity
+namespace Eurybia
 {
     namespace Honor
     {
@@ -42,7 +42,7 @@ namespace Trinity
         {
             return uint32(ceil(hk_honor_at_level_f(level, multiplier)));
         }
-    } // namespace Trinity::Honor
+    } // namespace Eurybia::Honor
 
     namespace XP
     {
@@ -132,7 +132,7 @@ namespace Trinity
                     nBaseExp = 580;
                     break;
                 default:
-                    TC_LOG_ERROR("misc", "BaseGain: Unsupported content level {}", content);
+                    EC_LOG_ERROR("misc", "BaseGain: Unsupported content level {}", content);
                     nBaseExp = 45;
                     break;
             }
@@ -237,7 +237,7 @@ namespace Trinity
             sScriptMgr->OnGroupRateCalculation(rate, count, isRaid);
             return rate;
         }
-    } // namespace Trinity::XP
-} // namespace Trinity
+    } // namespace Eurybia::XP
+} // namespace Eurybia
 
 #endif

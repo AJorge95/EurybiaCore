@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -296,7 +296,7 @@ uint32 ThreatManager::GetThreatListPlayerCount(bool includeOffline/* = false*/) 
     return returnValue;
 }
 
-Trinity::IteratorPair<ThreatManager::ThreatListIterator, std::nullptr_t> ThreatManager::GetUnsortedThreatList() const
+Eurybia::IteratorPair<ThreatManager::ThreatListIterator, std::nullptr_t> ThreatManager::GetUnsortedThreatList() const
 {
     auto itr = _myThreatListEntries.begin();
     auto end = _myThreatListEntries.end();
@@ -310,7 +310,7 @@ Trinity::IteratorPair<ThreatManager::ThreatListIterator, std::nullptr_t> ThreatM
     return { ThreatListIterator{ std::move(generator) }, nullptr };
 }
 
-Trinity::IteratorPair<ThreatManager::ThreatListIterator, std::nullptr_t> ThreatManager::GetSortedThreatList() const
+Eurybia::IteratorPair<ThreatManager::ThreatListIterator, std::nullptr_t> ThreatManager::GetSortedThreatList() const
 {
     auto itr = _sortedThreatList->ordered_begin();
     auto end = _sortedThreatList->ordered_end();
@@ -665,7 +665,7 @@ void ThreatManager::ProcessAIUpdates()
     if (!ai)
         return;
     for (ObjectGuid const& guid : v)
-        if (ThreatReference const* ref = Trinity::Containers::MapGetValuePtr(_myThreatListEntries, guid))
+        if (ThreatReference const* ref = Eurybia::Containers::MapGetValuePtr(_myThreatListEntries, guid))
             ai->JustStartedThreateningMe(ref->GetVictim());
 }
 

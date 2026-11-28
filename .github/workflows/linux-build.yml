@@ -1,4 +1,4 @@
-name: TrinityCore 3.3.5 Linux CI
+name: EurybiaCore 3.3.5 Linux CI
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: trinitycore-ci-${{ github.workflow }}-${{ github.ref }}
+  group: eurybiacore-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -84,7 +84,7 @@ jobs:
             -DTOOLS=1 -DSCRIPTS=dynamic -DSERVERS=1 -DNOJEM=0 \
             -DCMAKE_C_FLAGS_DEBUG="-DNDEBUG -g0" \
             -DCMAKE_CXX_FLAGS_DEBUG="-DNDEBUG -g0" \
-            -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/trinitycore-install" \
+            -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/eurybiacore-install" \
             -DBUILD_TESTING=1 2>&1 | tee "$RUNNER_TEMP/configure.log"
 
       - name: Build ${{ matrix.build_type }}
@@ -107,8 +107,8 @@ jobs:
         run: |
           set -euo pipefail
           cmake --install "$BUILD_DIR"
-          "$RUNNER_TEMP/trinitycore-install/bin/authserver" --version
-          "$RUNNER_TEMP/trinitycore-install/bin/worldserver" --version
+          "$RUNNER_TEMP/eurybiacore-install/bin/authserver" --version
+          "$RUNNER_TEMP/eurybiacore-install/bin/worldserver" --version
 
       - name: Upload diagnostics on failure
         if: failure()

@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_DUEL_PACKETS_H
-#define TRINITYCORE_DUEL_PACKETS_H
+#ifndef EURYBIACORE_DUEL_PACKETS_H
+#define EURYBIACORE_DUEL_PACKETS_H
 
 #include "Packet.h"
 #include "ObjectGuid.h"
@@ -37,4 +37,4 @@ namespace WorldPackets
     }
 }
 
-#endif // TRINITYCORE_DUEL_PACKETS_H
+#endif // EURYBIACORE_DUEL_PACKETS_H

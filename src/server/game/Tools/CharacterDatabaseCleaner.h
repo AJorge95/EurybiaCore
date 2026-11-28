@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -29,20 +29,20 @@ namespace CharacterDatabaseCleaner
         CLEANING_FLAG_QUESTSTATUS           = 0x10
     };
 
-    TC_GAME_API void CleanDatabase();
+    EC_GAME_API void CleanDatabase();
 
-    TC_GAME_API void CheckUnique(char const* column, char const* table, bool (*check)(uint32));
+    EC_GAME_API void CheckUnique(char const* column, char const* table, bool (*check)(uint32));
 
-    TC_GAME_API bool AchievementProgressCheck(uint32 criteria);
-    TC_GAME_API bool SkillCheck(uint32 skill);
-    TC_GAME_API bool SpellCheck(uint32 spell_id);
-    TC_GAME_API bool TalentCheck(uint32 talent_id);
+    EC_GAME_API bool AchievementProgressCheck(uint32 criteria);
+    EC_GAME_API bool SkillCheck(uint32 skill);
+    EC_GAME_API bool SpellCheck(uint32 spell_id);
+    EC_GAME_API bool TalentCheck(uint32 talent_id);
 
-    TC_GAME_API void CleanCharacterAchievementProgress();
-    TC_GAME_API void CleanCharacterSkills();
-    TC_GAME_API void CleanCharacterSpell();
-    TC_GAME_API void CleanCharacterTalent();
-    TC_GAME_API void CleanCharacterQuestStatus();
+    EC_GAME_API void CleanCharacterAchievementProgress();
+    EC_GAME_API void CleanCharacterSkills();
+    EC_GAME_API void CleanCharacterSpell();
+    EC_GAME_API void CleanCharacterTalent();
+    EC_GAME_API void CleanCharacterQuestStatus();
 }
 
 #endif

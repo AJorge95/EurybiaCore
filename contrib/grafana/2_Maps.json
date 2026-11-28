@@ -630,8 +630,8 @@
         "allFormat": "regex values",
         "allValue": null,
         "current": {
-          "text": "Trinity",
-          "value": "Trinity"
+          "text": "Eurybia",
+          "value": "Eurybia"
         },
         "datasource": "Influx",
         "definition": "",

@@ -1,5 +1,5 @@
 ###############################################
-# TrinityCore World Server configuration file #
+# EurybiaCore World Server configuration file #
 ###############################################
 [worldserver]
 
@@ -70,7 +70,7 @@ RealmID = 1
 #    DataDir
 #        Description: Data directory setting.
 #        Important:   DataDir needs to be quoted, as the string might contain space characters.
-#        Example:     "@prefix@/share/trinitycore"
+#        Example:     "@prefix@/share/eurybiacore"
 #        Default:     "."
 
 DataDir = "."
@@ -95,9 +95,9 @@ LogsDir = ""
 #                                                                 section my.ini)
 #                     ".;/path/to/unix_socket;username;password;database" - (use Unix sockets on
 #                                                                           Unix/Linux)
-#        Default:     "127.0.0.1;3306;trinity;trinity;auth"       - (LoginDatabaseInfo)
-#                     "127.0.0.1;3306;trinity;trinity;world"      - (WorldDatabaseInfo)
-#                     "127.0.0.1;3306;trinity;trinity;characters" - (CharacterDatabaseInfo)
+#        Default:     "127.0.0.1;3306;eurybia;eurybia;auth"       - (LoginDatabaseInfo)
+#                     "127.0.0.1;3306;eurybia;eurybia;world"      - (WorldDatabaseInfo)
+#                     "127.0.0.1;3306;eurybia;eurybia;characters" - (CharacterDatabaseInfo)
 #
 #    Don't change hostname unless you are hosting MySQL on a different machine, if you need help
 #    with configuration allowing to connect from different machine than the one running server
@@ -107,9 +107,9 @@ LogsDir = ""
 #    The SSL option will enable TLS when connecting to the specified database. If not provided or
 #    any value other than 'ssl' is set, TLS will not be used.
 
-LoginDatabaseInfo     = "127.0.0.1;3306;trinity;trinity;auth"
-WorldDatabaseInfo     = "127.0.0.1;3306;trinity;trinity;world"
-CharacterDatabaseInfo = "127.0.0.1;3306;trinity;trinity;characters"
+LoginDatabaseInfo     = "127.0.0.1;3306;eurybia;eurybia;auth"
+WorldDatabaseInfo     = "127.0.0.1;3306;eurybia;eurybia;world"
+CharacterDatabaseInfo = "127.0.0.1;3306;eurybia;eurybia;characters"
 
 #
 #    LoginDatabase.WorkerThreads
@@ -187,16 +187,16 @@ CMakeCommand  = ""
 #    BuildDirectory
 #        Description: The path to your build directory.
 #                     If the path is left empty, the built-in CMAKE_BINARY_DIR is used.
-#        Example:     "../TrinityCore"
+#        Example:     "../EurybiaCore"
 #        Default:     ""
 
 BuildDirectory  = ""
 
 #
 #    SourceDirectory
-#        Description: The path to your TrinityCore source directory.
+#        Description: The path to your EurybiaCore source directory.
 #                     If the path is left empty, the built-in CMAKE_SOURCE_DIR is used.
-#        Example:     "../TrinityCore"
+#        Example:     "../EurybiaCore"
 #        Default:     ""
 
 SourceDirectory  = ""
@@ -215,8 +215,8 @@ MySQLExecutable = ""
 #
 #    IPLocationFile
 #        Description: The path to your IP2Location database CSV file.
-#        Example:     "C:/Trinity/IP2LOCATION-LITE-DB1.CSV"
-#                     "/home/trinity/IP2LOCATION-LITE-DB1.CSV"
+#        Example:     "C:/Eurybia/IP2LOCATION-LITE-DB1.CSV"
+#                     "/home/eurybia/IP2LOCATION-LITE-DB1.CSV"
 #        Default:     ""  - (Disabled)
 
 IPLocationFile = ""
@@ -1247,10 +1247,10 @@ FlashAtStart = 1
 #
 #    Motd
 #        Description: Message of the Day, displayed at login. Use '@' for a newline.
-#        Example:     "Welcome to John's Server!@This server is proud to be powered by TrinityCore."
-#        Default:     "Welcome to a TrinityCore server."
+#        Example:     "Welcome to John's Server!@This server is proud to be powered by EurybiaCore."
+#        Default:     "Welcome to a EurybiaCore server."
 
-Motd = "Welcome to a TrinityCore server."
+Motd = "Welcome to a EurybiaCore server."
 
 #
 #    Server.LoginInfo
@@ -1323,7 +1323,7 @@ Account.PasswordChangeSecurity = 0
 #
 #   BirthdayTime
 #        Description: Set to date of project's birth in UNIX time. By default the date when
-#                     TrinityCore was started (Thu Oct 2, 2008)
+#                     EurybiaCore was started (Thu Oct 2, 2008)
 #        Default:     1222964635
 #
 #
@@ -4162,7 +4162,7 @@ Metric.OverallStatusInterval = 1
 #    Metric.Threshold.name
 #        Description: Skips sending statistics with a value lower than the config value.
 #                     If the threshold is commented out, the metric will be ignored.
-#                     Only metrics logged with TC_METRIC_DETAILED_TIMER in the sources are affected.
+#                     Only metrics logged with EC_METRIC_DETAILED_TIMER in the sources are affected.
 #                     Disabled by default. Requires WITH_DETAILED_METRICS CMake flag.
 #
 #        Format:      Value as integer

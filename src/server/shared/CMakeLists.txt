@@ -1,4 +1,4 @@
-# This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+# This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
 #
 # This file is free software; as a special exception the author gives
 # unlimited permission to copy and/or distribute it, with or without
@@ -39,14 +39,14 @@ target_include_directories(shared
 
 target_link_libraries(shared
   PRIVATE
-    trinity-core-interface
+    eurybia-core-interface
   PUBLIC
     database)
 
 set_target_properties(shared
   PROPERTIES
     COMPILE_WARNING_AS_ERROR ${WITH_WARNINGS_AS_ERRORS}
-    DEFINE_SYMBOL TRINITY_API_EXPORT_SHARED
+    DEFINE_SYMBOL EURYBIA_API_EXPORT_SHARED
     FOLDER "server")
 
 if(BUILD_SHARED_LIBS)

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_SPELLDEFINES_H
-#define TRINITY_SPELLDEFINES_H
+#ifndef EURYBIA_SPELLDEFINES_H
+#define EURYBIA_SPELLDEFINES_H
 
 #include "Define.h"
 #include "ObjectGuid.h"
@@ -208,7 +208,7 @@ enum SpellCastTargetFlags : uint32
     TARGET_FLAG_ITEM_MASK = TARGET_FLAG_TRADE_ITEM | TARGET_FLAG_ITEM | TARGET_FLAG_GAMEOBJECT_ITEM
 };
 
-struct TC_GAME_API SpellDestination
+struct EC_GAME_API SpellDestination
 {
     SpellDestination();
     SpellDestination(float x, float y, float z, float orientation = 0.0f, uint32 mapId = MAPID_INVALID);
@@ -223,7 +223,7 @@ struct TC_GAME_API SpellDestination
     Position _transportOffset;
 };
 
-class TC_GAME_API SpellCastTargets
+class EC_GAME_API SpellCastTargets
 {
 public:
     SpellCastTargets();
@@ -314,7 +314,7 @@ private:
     std::string m_strTarget;
 };
 
-struct TC_GAME_API CastSpellTargetArg
+struct EC_GAME_API CastSpellTargetArg
 {
     CastSpellTargetArg() { Targets.emplace(); }
     CastSpellTargetArg(std::nullptr_t) { Targets.emplace(); }
@@ -337,7 +337,7 @@ struct TC_GAME_API CastSpellTargetArg
     Optional<SpellCastTargets> Targets; // empty optional used to signal error state
 };
 
-struct TC_GAME_API CastSpellExtraArgs
+struct EC_GAME_API CastSpellExtraArgs
 {
     CastSpellExtraArgs() {}
     CastSpellExtraArgs(bool triggered) : TriggerFlags(triggered ? TRIGGERED_FULL_MASK : TRIGGERED_NONE) {}

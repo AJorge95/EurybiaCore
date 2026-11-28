@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -73,7 +73,7 @@ struct ItemTemplate;
 struct MapEntry;
 struct Position;
 
-namespace Trinity::ChatCommands { struct ChatCommandBuilder; }
+namespace Eurybia::ChatCommands { struct ChatCommandBuilder; }
 
 enum BattlegroundTypeId : uint32;
 enum ContentLevels : uint8;
@@ -166,7 +166,7 @@ enum XPColorChar : uint8;
     event on all registered scripts of that type.
 */
 
-class TC_GAME_API ScriptObject
+class EC_GAME_API ScriptObject
 {
     friend class ScriptMgr;
 
@@ -184,7 +184,7 @@ class TC_GAME_API ScriptObject
         std::string const _name;
 };
 
-class TC_GAME_API SpellScriptLoader : public ScriptObject
+class EC_GAME_API SpellScriptLoader : public ScriptObject
 {
     protected:
 
@@ -199,7 +199,7 @@ class TC_GAME_API SpellScriptLoader : public ScriptObject
         virtual AuraScript* GetAuraScript() const;
 };
 
-class TC_GAME_API ServerScript : public ScriptObject
+class EC_GAME_API ServerScript : public ScriptObject
 {
     protected:
 
@@ -229,7 +229,7 @@ class TC_GAME_API ServerScript : public ScriptObject
         virtual void OnPacketReceive(WorldSession* session, WorldPacket& packet);
 };
 
-class TC_GAME_API WorldScript : public ScriptObject
+class EC_GAME_API WorldScript : public ScriptObject
 {
     protected:
 
@@ -262,7 +262,7 @@ class TC_GAME_API WorldScript : public ScriptObject
         virtual void OnShutdown();
 };
 
-class TC_GAME_API FormulaScript : public ScriptObject
+class EC_GAME_API FormulaScript : public ScriptObject
 {
     protected:
 
@@ -293,7 +293,7 @@ class TC_GAME_API FormulaScript : public ScriptObject
 };
 
 template<class TMap>
-class TC_GAME_API MapScript
+class EC_GAME_API MapScript
 {
         MapEntry const* _mapEntry;
 
@@ -327,14 +327,14 @@ class TC_GAME_API MapScript
         virtual void OnUpdate(TMap* map, uint32 diff);
 };
 
-class TC_GAME_API WorldMapScript : public ScriptObject, public MapScript<Map>
+class EC_GAME_API WorldMapScript : public ScriptObject, public MapScript<Map>
 {
     protected:
 
         explicit WorldMapScript(char const* name, uint32 mapId);
 };
 
-class TC_GAME_API InstanceMapScript : public ScriptObject, public MapScript<InstanceMap>
+class EC_GAME_API InstanceMapScript : public ScriptObject, public MapScript<InstanceMap>
 {
     protected:
 
@@ -346,14 +346,14 @@ class TC_GAME_API InstanceMapScript : public ScriptObject, public MapScript<Inst
         virtual InstanceScript* GetInstanceScript(InstanceMap* map) const;
 };
 
-class TC_GAME_API BattlegroundMapScript : public ScriptObject, public MapScript<BattlegroundMap>
+class EC_GAME_API BattlegroundMapScript : public ScriptObject, public MapScript<BattlegroundMap>
 {
     protected:
 
         explicit BattlegroundMapScript(char const* name, uint32 mapId);
 };
 
-class TC_GAME_API ItemScript : public ScriptObject
+class EC_GAME_API ItemScript : public ScriptObject
 {
     protected:
 
@@ -377,7 +377,7 @@ class TC_GAME_API ItemScript : public ScriptObject
         virtual bool OnCastItemCombatSpell(Player* player, Unit* victim, SpellInfo const* spellInfo, Item* item);
 };
 
-class TC_GAME_API UnitScript : public ScriptObject
+class EC_GAME_API UnitScript : public ScriptObject
 {
     protected:
 
@@ -400,7 +400,7 @@ class TC_GAME_API UnitScript : public ScriptObject
         virtual void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage);
 };
 
-class TC_GAME_API CreatureScript : public ScriptObject
+class EC_GAME_API CreatureScript : public ScriptObject
 {
     protected:
 
@@ -411,7 +411,7 @@ class TC_GAME_API CreatureScript : public ScriptObject
         virtual CreatureAI* GetAI(Creature* creature) const = 0;
 };
 
-class TC_GAME_API GameObjectScript : public ScriptObject
+class EC_GAME_API GameObjectScript : public ScriptObject
 {
     protected:
 
@@ -423,7 +423,7 @@ class TC_GAME_API GameObjectScript : public ScriptObject
         virtual GameObjectAI* GetAI(GameObject* go) const = 0;
 };
 
-class TC_GAME_API AreaTriggerScript : public ScriptObject
+class EC_GAME_API AreaTriggerScript : public ScriptObject
 {
     protected:
 
@@ -435,7 +435,7 @@ class TC_GAME_API AreaTriggerScript : public ScriptObject
         virtual bool OnTrigger(Player* player, AreaTriggerEntry const* trigger);
 };
 
-class TC_GAME_API OnlyOnceAreaTriggerScript : public AreaTriggerScript
+class EC_GAME_API OnlyOnceAreaTriggerScript : public AreaTriggerScript
 {
     using AreaTriggerScript::AreaTriggerScript;
 
@@ -449,7 +449,7 @@ class TC_GAME_API OnlyOnceAreaTriggerScript : public AreaTriggerScript
         void ResetAreaTriggerDone(Player const* player, AreaTriggerEntry const* trigger);
 };
 
-class TC_GAME_API BattlefieldScript : public ScriptObject
+class EC_GAME_API BattlefieldScript : public ScriptObject
 {
     protected:
 
@@ -460,7 +460,7 @@ class TC_GAME_API BattlefieldScript : public ScriptObject
         virtual Battlefield* GetBattlefield() const = 0;
 };
 
-class TC_GAME_API BattlegroundScript : public ScriptObject
+class EC_GAME_API BattlegroundScript : public ScriptObject
 {
     protected:
 
@@ -472,7 +472,7 @@ class TC_GAME_API BattlegroundScript : public ScriptObject
         virtual Battleground* GetBattleground() const = 0;
 };
 
-class TC_GAME_API OutdoorPvPScript : public ScriptObject
+class EC_GAME_API OutdoorPvPScript : public ScriptObject
 {
     protected:
 
@@ -484,7 +484,7 @@ class TC_GAME_API OutdoorPvPScript : public ScriptObject
         virtual OutdoorPvP* GetOutdoorPvP() const = 0;
 };
 
-class TC_GAME_API CommandScript : public ScriptObject
+class EC_GAME_API CommandScript : public ScriptObject
 {
     protected:
 
@@ -493,10 +493,10 @@ class TC_GAME_API CommandScript : public ScriptObject
     public:
 
         // Should return a pointer to a valid command table (ChatCommand array) to be used by ChatHandler.
-        virtual std::vector<Trinity::ChatCommands::ChatCommandBuilder> GetCommands() const = 0;
+        virtual std::vector<Eurybia::ChatCommands::ChatCommandBuilder> GetCommands() const = 0;
 };
 
-class TC_GAME_API WeatherScript : public ScriptObject
+class EC_GAME_API WeatherScript : public ScriptObject
 {
     protected:
 
@@ -510,7 +510,7 @@ class TC_GAME_API WeatherScript : public ScriptObject
         virtual void OnUpdate(Weather* weather, uint32 diff);
 };
 
-class TC_GAME_API AuctionHouseScript : public ScriptObject
+class EC_GAME_API AuctionHouseScript : public ScriptObject
 {
     protected:
 
@@ -531,7 +531,7 @@ class TC_GAME_API AuctionHouseScript : public ScriptObject
         virtual void OnAuctionExpire(AuctionHouseObject* ah, AuctionEntry* entry);
 };
 
-class TC_GAME_API ConditionScript : public ScriptObject
+class EC_GAME_API ConditionScript : public ScriptObject
 {
     protected:
 
@@ -543,7 +543,7 @@ class TC_GAME_API ConditionScript : public ScriptObject
         virtual bool OnConditionCheck(Condition const* condition, ConditionSourceInfo& sourceInfo);
 };
 
-class TC_GAME_API VehicleScript : public ScriptObject
+class EC_GAME_API VehicleScript : public ScriptObject
 {
     protected:
 
@@ -570,7 +570,7 @@ class TC_GAME_API VehicleScript : public ScriptObject
         virtual void OnRemovePassenger(Vehicle* veh, Unit* passenger);
 };
 
-class TC_GAME_API DynamicObjectScript : public ScriptObject
+class EC_GAME_API DynamicObjectScript : public ScriptObject
 {
     protected:
 
@@ -581,7 +581,7 @@ class TC_GAME_API DynamicObjectScript : public ScriptObject
         virtual void OnUpdate(DynamicObject* obj, uint32 diff);
 };
 
-class TC_GAME_API TransportScript : public ScriptObject
+class EC_GAME_API TransportScript : public ScriptObject
 {
     protected:
 
@@ -604,7 +604,7 @@ class TC_GAME_API TransportScript : public ScriptObject
         virtual void OnUpdate(Transport* transport, uint32 diff);
 };
 
-class TC_GAME_API AchievementCriteriaScript : public ScriptObject
+class EC_GAME_API AchievementCriteriaScript : public ScriptObject
 {
     protected:
 
@@ -616,7 +616,7 @@ class TC_GAME_API AchievementCriteriaScript : public ScriptObject
         virtual bool OnCheck(Player* source, Unit* target) = 0;
 };
 
-class TC_GAME_API PlayerScript : public ScriptObject
+class EC_GAME_API PlayerScript : public ScriptObject
 {
     protected:
 
@@ -723,7 +723,7 @@ class TC_GAME_API PlayerScript : public ScriptObject
 
 };
 
-class TC_GAME_API AccountScript : public ScriptObject
+class EC_GAME_API AccountScript : public ScriptObject
 {
     protected:
 
@@ -750,7 +750,7 @@ class TC_GAME_API AccountScript : public ScriptObject
         virtual void OnFailedPasswordChange(uint32 accountId);
 };
 
-class TC_GAME_API GuildScript : public ScriptObject
+class EC_GAME_API GuildScript : public ScriptObject
 {
     protected:
 
@@ -791,7 +791,7 @@ class TC_GAME_API GuildScript : public ScriptObject
         virtual void OnBankEvent(Guild* guild, uint8 eventType, uint8 tabId, ObjectGuid::LowType playerGuid, uint32 itemOrMoney, uint16 itemStackCount, uint8 destTabId);
 };
 
-class TC_GAME_API GroupScript : public ScriptObject
+class EC_GAME_API GroupScript : public ScriptObject
 {
     protected:
 
@@ -816,7 +816,7 @@ class TC_GAME_API GroupScript : public ScriptObject
 };
 
 // Manages registration, loading, and execution of scripts.
-class TC_GAME_API ScriptMgr
+class EC_GAME_API ScriptMgr
 {
     friend class ScriptObject;
 
@@ -958,7 +958,7 @@ class TC_GAME_API ScriptMgr
 
     public: /* CommandScript */
 
-        std::vector<Trinity::ChatCommands::ChatCommandBuilder> GetChatCommands();
+        std::vector<Eurybia::ChatCommands::ChatCommandBuilder> GetChatCommands();
 
     public: /* WeatherScript */
 
@@ -1085,7 +1085,7 @@ class TC_GAME_API ScriptMgr
         std::string _currentContext;
 };
 
-namespace Trinity::SpellScripts
+namespace Eurybia::SpellScripts
 {
     template<typename T>
     using is_SpellScript = std::is_base_of<SpellScript, T>;
@@ -1097,9 +1097,9 @@ namespace Trinity::SpellScripts
 template <typename... Ts>
 class GenericSpellAndAuraScriptLoader : public SpellScriptLoader
 {
-    using SpellScriptType = typename Trinity::find_type_if_t<Trinity::SpellScripts::is_SpellScript, Ts...>;
-    using AuraScriptType = typename Trinity::find_type_if_t<Trinity::SpellScripts::is_AuraScript, Ts...>;
-    using ArgsType = typename Trinity::find_type_if_t<Trinity::is_tuple, Ts...>;
+    using SpellScriptType = typename Eurybia::find_type_if_t<Eurybia::SpellScripts::is_SpellScript, Ts...>;
+    using AuraScriptType = typename Eurybia::find_type_if_t<Eurybia::SpellScripts::is_AuraScript, Ts...>;
+    using ArgsType = typename Eurybia::find_type_if_t<Eurybia::is_tuple, Ts...>;
 
 public:
     GenericSpellAndAuraScriptLoader(char const* name, ArgsType&& args) : SpellScriptLoader(name), _args(std::move(args)) { }
@@ -1107,16 +1107,16 @@ public:
 private:
     SpellScript* GetSpellScript() const override
     {
-        if constexpr (!std::is_same_v<SpellScriptType, Trinity::find_type_end>)
-            return Trinity::new_from_tuple<SpellScriptType>(_args);
+        if constexpr (!std::is_same_v<SpellScriptType, Eurybia::find_type_end>)
+            return Eurybia::new_from_tuple<SpellScriptType>(_args);
         else
             return nullptr;
     }
 
     AuraScript* GetAuraScript() const override
     {
-        if constexpr (!std::is_same_v<AuraScriptType, Trinity::find_type_end>)
-            return Trinity::new_from_tuple<AuraScriptType>(_args);
+        if constexpr (!std::is_same_v<AuraScriptType, Eurybia::find_type_end>)
+            return Eurybia::new_from_tuple<AuraScriptType>(_args);
         else
             return nullptr;
     }

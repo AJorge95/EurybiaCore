@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,15 +15,15 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_SSL_STREAM_H
-#define TRINITYCORE_SSL_STREAM_H
+#ifndef EURYBIACORE_SSL_STREAM_H
+#define EURYBIACORE_SSL_STREAM_H
 
 #include "SocketConnectionInitializer.h"
 #include <boost/asio/ip/tcp.hpp>
 #include <boost/asio/ssl/stream.hpp>
 #include <boost/system/error_code.hpp>
 
-namespace Trinity::Net
+namespace Eurybia::Net
 {
 template <typename SocketImpl>
 struct SslHandshakeConnectionInitializer final : SocketConnectionInitializer
@@ -41,7 +41,7 @@ struct SslHandshakeConnectionInitializer final : SocketConnectionInitializer
 
                 if (error)
                 {
-                    TC_LOG_ERROR("session", "{} SSL Handshake failed {}", socket->GetClientInfo(), error.message());
+                    EC_LOG_ERROR("session", "{} SSL Handshake failed {}", socket->GetClientInfo(), error.message());
                     socket->CloseSocket();
                     return;
                 }
@@ -128,4 +128,4 @@ protected:
 };
 }
 
-#endif // TRINITYCORE_SSL_STREAM_H
+#endif // EURYBIACORE_SSL_STREAM_H

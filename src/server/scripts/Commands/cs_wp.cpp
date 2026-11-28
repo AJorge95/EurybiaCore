@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -36,7 +36,7 @@ EndScriptData */
 #include "WaypointManager.h"
 #include "WorldSession.h"
 
-#if TRINITY_COMPILER == TRINITY_COMPILER_GNU
+#if EURYBIA_COMPILER == EURYBIA_COMPILER_GNU
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
 
@@ -307,7 +307,7 @@ public:
         {
             Optional<uint32> id;
             if (arg_id)
-                id = Trinity::StringTo<uint32>(arg_id);
+                id = Eurybia::StringTo<uint32>(arg_id);
 
             if (id)
             {
@@ -349,7 +349,7 @@ public:
                 return true;
             }
 
-            uint32 id = Trinity::StringTo<uint32>(arg_id).value_or(0);
+            uint32 id = Eurybia::StringTo<uint32>(arg_id).value_or(0);
 
             uint32 a2, a3, a4, a5, a6, a7;
             float a8, a9, a10, a11;
@@ -393,7 +393,7 @@ public:
                 return true;
             }
 
-            uint32 id = Trinity::StringTo<uint32>(arg_id).value_or(0);
+            uint32 id = Eurybia::StringTo<uint32>(arg_id).value_or(0);
 
             stmt = WorldDatabase.GetPreparedStatement(WORLD_SEL_WAYPOINT_SCRIPT_ID_BY_GUID);
             stmt->setUInt32(0, id);
@@ -421,7 +421,7 @@ public:
                 return true;
             }
 
-            uint32 id = Trinity::StringTo<uint32>(arg_id).value_or(0);
+            uint32 id = Eurybia::StringTo<uint32>(arg_id).value_or(0);
 
             if (!id)
             {
@@ -459,7 +459,7 @@ public:
 
             if (arg_str_2 == "setid")
             {
-                uint32 newid = Trinity::StringTo<uint32>(arg_3).value_or(0);
+                uint32 newid = Eurybia::StringTo<uint32>(arg_3).value_or(0);
                 handler->PSendSysMessage("%s%s|r|cff00ffff%u|r|cff00ff00%s|r|cff00ffff%u|r", "|cff00ff00", "Wp Event: Waypoint script guid: ", newid, " id changed: ", id);
 
                 stmt = WorldDatabase.GetPreparedStatement(WORLD_UPD_WAYPOINT_SCRIPT_ID);
@@ -769,7 +769,7 @@ public:
             if (target)
                 handler->SendSysMessage(LANG_WAYPOINT_CREATSELECTED);
 
-            pathid = Trinity::StringTo<uint32>(guid_str).value_or(0);
+            pathid = Eurybia::StringTo<uint32>(guid_str).value_or(0);
         }
 
         std::string show = show_str;

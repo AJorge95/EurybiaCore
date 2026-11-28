@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -20,14 +20,14 @@
 #include "SmartEnum.h"
 #include <stdexcept>
 
-namespace Trinity::Impl::EnumUtilsImpl
+namespace Eurybia::Impl::EnumUtilsImpl
 {
 
 /************************************************************\
 |* data for enum 'LogLevel' in 'LogCommon.h' auto-generated *|
 \************************************************************/
 template <>
-TC_API_EXPORT EnumText EnumUtils<LogLevel>::ToString(LogLevel value)
+EC_API_EXPORT EnumText EnumUtils<LogLevel>::ToString(LogLevel value)
 {
     switch (value)
     {
@@ -43,10 +43,10 @@ TC_API_EXPORT EnumText EnumUtils<LogLevel>::ToString(LogLevel value)
 }
 
 template <>
-TC_API_EXPORT size_t EnumUtils<LogLevel>::Count() { return 7; }
+EC_API_EXPORT size_t EnumUtils<LogLevel>::Count() { return 7; }
 
 template <>
-TC_API_EXPORT LogLevel EnumUtils<LogLevel>::FromIndex(size_t index)
+EC_API_EXPORT LogLevel EnumUtils<LogLevel>::FromIndex(size_t index)
 {
     switch (index)
     {
@@ -62,7 +62,7 @@ TC_API_EXPORT LogLevel EnumUtils<LogLevel>::FromIndex(size_t index)
 }
 
 template <>
-TC_API_EXPORT size_t EnumUtils<LogLevel>::ToIndex(LogLevel value)
+EC_API_EXPORT size_t EnumUtils<LogLevel>::ToIndex(LogLevel value)
 {
     switch (value)
     {
@@ -81,7 +81,7 @@ TC_API_EXPORT size_t EnumUtils<LogLevel>::ToIndex(LogLevel value)
 |* data for enum 'AppenderType' in 'LogCommon.h' auto-generated *|
 \****************************************************************/
 template <>
-TC_API_EXPORT EnumText EnumUtils<AppenderType>::ToString(AppenderType value)
+EC_API_EXPORT EnumText EnumUtils<AppenderType>::ToString(AppenderType value)
 {
     switch (value)
     {
@@ -94,10 +94,10 @@ TC_API_EXPORT EnumText EnumUtils<AppenderType>::ToString(AppenderType value)
 }
 
 template <>
-TC_API_EXPORT size_t EnumUtils<AppenderType>::Count() { return 4; }
+EC_API_EXPORT size_t EnumUtils<AppenderType>::Count() { return 4; }
 
 template <>
-TC_API_EXPORT AppenderType EnumUtils<AppenderType>::FromIndex(size_t index)
+EC_API_EXPORT AppenderType EnumUtils<AppenderType>::FromIndex(size_t index)
 {
     switch (index)
     {
@@ -110,7 +110,7 @@ TC_API_EXPORT AppenderType EnumUtils<AppenderType>::FromIndex(size_t index)
 }
 
 template <>
-TC_API_EXPORT size_t EnumUtils<AppenderType>::ToIndex(AppenderType value)
+EC_API_EXPORT size_t EnumUtils<AppenderType>::ToIndex(AppenderType value)
 {
     switch (value)
     {

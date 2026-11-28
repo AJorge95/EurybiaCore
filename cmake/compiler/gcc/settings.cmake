@@ -1,24 +1,24 @@
 set(GCC_EXPECTED_VERSION 11.1.0)
 
 if(CMAKE_CXX_COMPILER_VERSION VERSION_LESS GCC_EXPECTED_VERSION)
-  message(FATAL_ERROR "GCC: TrinityCore requires version ${GCC_EXPECTED_VERSION} to build but found ${CMAKE_CXX_COMPILER_VERSION}")
+  message(FATAL_ERROR "GCC: EurybiaCore requires version ${GCC_EXPECTED_VERSION} to build but found ${CMAKE_CXX_COMPILER_VERSION}")
 else()
   message(STATUS "GCC: Minimum version required is ${GCC_EXPECTED_VERSION}, found ${CMAKE_CXX_COMPILER_VERSION} - ok!")
 endif()
 
-target_compile_options(trinity-compile-option-interface
+target_compile_options(eurybia-compile-option-interface
   INTERFACE
     -fno-delete-null-pointer-checks)
 
 if(PLATFORM EQUAL 32)
   # Required on 32-bit systems to enable SSE2 (standard on x64)
-  target_compile_options(trinity-compile-option-interface
+  target_compile_options(eurybia-compile-option-interface
     INTERFACE
       -msse2
       -mfpmath=sse)
 endif()
-if(TRINITY_SYSTEM_PROCESSOR MATCHES "x86|amd64")
-  target_compile_definitions(trinity-compile-option-interface
+if(EURYBIA_SYSTEM_PROCESSOR MATCHES "x86|amd64")
+  target_compile_definitions(eurybia-compile-option-interface
     INTERFACE
       HAVE_SSE2
       __SSE2__)
@@ -26,7 +26,7 @@ if(TRINITY_SYSTEM_PROCESSOR MATCHES "x86|amd64")
 endif()
 
 if(WITH_WARNINGS)
-  target_compile_options(trinity-warning-interface
+  target_compile_options(eurybia-warning-interface
     INTERFACE
       -W
       -Wall
@@ -42,7 +42,7 @@ if(WITH_WARNINGS)
 endif()
 
 if(WITH_COREDEBUG)
-  target_compile_options(trinity-compile-option-interface
+  target_compile_options(eurybia-compile-option-interface
     INTERFACE
       -ggdb3)
 
@@ -50,14 +50,14 @@ if(WITH_COREDEBUG)
 endif()
 
 if(ASAN)
-  target_compile_options(trinity-compile-option-interface
+  target_compile_options(eurybia-compile-option-interface
     INTERFACE
       -fno-omit-frame-pointer
       -fsanitize=address
       -fsanitize-recover=address
       -fsanitize-address-use-after-scope)
 
-  target_link_options(trinity-compile-option-interface
+  target_link_options(eurybia-compile-option-interface
     INTERFACE
       -fno-omit-frame-pointer
       -fsanitize=address
@@ -68,16 +68,16 @@ if(ASAN)
 endif()
 
 if(BUILD_SHARED_LIBS)
-  target_compile_options(trinity-compile-option-interface
+  target_compile_options(eurybia-compile-option-interface
     INTERFACE
       -fPIC
       -Wno-attributes)
 
-  target_compile_options(trinity-hidden-symbols-interface
+  target_compile_options(eurybia-hidden-symbols-interface
     INTERFACE
       -fvisibility=hidden)
 
-  # Should break the build when there are TRINITY_*_API macros missing
+  # Should break the build when there are EURYBIA_*_API macros missing
   # but it complains about missing references in precompiled headers.
   # set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wl,--no-undefined")
   # set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wl,--no-undefined")

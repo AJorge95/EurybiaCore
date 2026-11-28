@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -206,7 +206,7 @@ class spell_capacitus_polarity_shift : public SpellScript
             return;
 
         std::vector<WorldObject*> shuffledTargets(targets.begin(), targets.end());
-        Trinity::Containers::RandomShuffle(shuffledTargets);
+        Eurybia::Containers::RandomShuffle(shuffledTargets);
 
         targets.assign(shuffledTargets.begin(), shuffledTargets.end());
     }
@@ -284,7 +284,7 @@ class spell_capacitus_polarity_charge_damage : public SpellScript
             return;
 
         _targetCount = targets.size();
-        targets.remove_if(Trinity::UnitAuraCheck(true, GetTriggeringSpell()->Id));
+        targets.remove_if(Eurybia::UnitAuraCheck(true, GetTriggeringSpell()->Id));
         _targetCount -= targets.size();
     }
 

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -24,7 +24,7 @@
 
 #if __has_include(<mm_malloc.h>)
 #include <mm_malloc.h>
-#elif __has_include(<malloc.h>) && TRINITY_COMPILER == TRINITY_COMPILER_MICROSOFT
+#elif __has_include(<malloc.h>) && EURYBIA_COMPILER == EURYBIA_COMPILER_MICROSOFT
 #include <malloc.h>
 #else
 static __inline__ void *__attribute__((__always_inline__, __nodebug__, __malloc__))

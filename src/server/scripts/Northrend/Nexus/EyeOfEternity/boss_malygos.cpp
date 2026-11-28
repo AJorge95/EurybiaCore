@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -1581,10 +1581,10 @@ class spell_malygos_arcane_storm : public SpellScript
         {
             // Resize list only to objects that are vehicles.
             IsCreatureVehicleCheck check(true);
-            Trinity::Containers::RandomResize(targets, check, (malygos->GetMap()->GetDifficultyID() == RAID_DIFFICULTY_10MAN_NORMAL ? 4 : 10));
+            Eurybia::Containers::RandomResize(targets, check, (malygos->GetMap()->GetDifficultyID() == RAID_DIFFICULTY_10MAN_NORMAL ? 4 : 10));
         }
         else
-            Trinity::Containers::RandomResize(targets, (malygos->GetMap()->GetDifficultyID() == RAID_DIFFICULTY_10MAN_NORMAL ? 4 : 10));
+            Eurybia::Containers::RandomResize(targets, (malygos->GetMap()->GetDifficultyID() == RAID_DIFFICULTY_10MAN_NORMAL ? 4 : 10));
     }
 
     void HandleVisual(SpellEffIndex /*effIndex*/)
@@ -1782,7 +1782,7 @@ class spell_scion_of_eternity_arcane_barrage : public SpellScript
         // and if 3rd picks X again 4th will pick smth else (by not limiting the cast to certain caster).
         if (targets.size() > 1)
             if (malygos && !malygos->AI()->GetGUID(DATA_LAST_TARGET_BARRAGE_GUID).IsEmpty())
-                targets.remove_if(Trinity::ObjectGUIDCheck(malygos->AI()->GetGUID(DATA_LAST_TARGET_BARRAGE_GUID)));
+                targets.remove_if(Eurybia::ObjectGUIDCheck(malygos->AI()->GetGUID(DATA_LAST_TARGET_BARRAGE_GUID)));
 
         // Remove players not on Hover Disk from second list
         std::list<WorldObject*> playersWithoutDisk;
@@ -1798,7 +1798,7 @@ class spell_scion_of_eternity_arcane_barrage : public SpellScript
         // Finally here we remove all targets that have been damaged by Arcane Barrage
         // and have 2 seconds long aura still lasting. Used to give healers some time.
         if (!targets.empty())
-            targets.remove_if(Trinity::UnitAuraCheck(true, SPELL_ARCANE_BARRAGE_DAMAGE));
+            targets.remove_if(Eurybia::UnitAuraCheck(true, SPELL_ARCANE_BARRAGE_DAMAGE));
 
         // Now we resize the list to max output targets which can be only 1
         // to take it's guid and send/store it to DATA_LAST_TARGET_BARRAGE_GUID.
@@ -1807,7 +1807,7 @@ class spell_scion_of_eternity_arcane_barrage : public SpellScript
         if (!targets.empty())
         {
             if (targets.size() > 1)
-                Trinity::Containers::RandomResize(targets, 1);
+                Eurybia::Containers::RandomResize(targets, 1);
 
             if (WorldObject* filteredTarget = targets.front())
                 if (malygos)
@@ -1987,7 +1987,7 @@ class spell_malygos_surge_of_power_warning_selector_25 : public SpellScript
         std::list<WorldObject*> selectedTargets = targets;
 
         uint8 guidDataSlot = DATA_FIRST_SURGE_TARGET_GUID; // SetGuid in Malygos AI is reserved for 14th, 15th and 16th Id for the three targets
-        Trinity::Containers::RandomResize(selectedTargets, 3);
+        Eurybia::Containers::RandomResize(selectedTargets, 3);
         for (std::list<WorldObject*>::const_iterator itr = selectedTargets.begin(); itr != selectedTargets.end(); ++itr)
         {
             Creature* target = (*itr)->ToCreature();

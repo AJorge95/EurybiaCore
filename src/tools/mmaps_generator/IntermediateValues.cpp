@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -31,20 +31,20 @@ namespace MMAP
 
     void IntermediateValues::writeIV(uint32 mapID, uint32 tileX, uint32 tileY)
     {
-        std::string tileString = Trinity::StringFormat("[{:02},{:02}]: ", tileX, tileY);
+        std::string tileString = Eurybia::StringFormat("[{:02},{:02}]: ", tileX, tileY);
 
         printf("%sWriting debug output...                       \r", tileString.c_str());
 
         auto debugWrite = [&](char const* extension, auto const* data)
         {
-            std::string fileName = Trinity::StringFormat("meshes/{:03}{:02}{:02}.{}", mapID, tileY, tileX, extension);
+            std::string fileName = Eurybia::StringFormat("meshes/{:03}{:02}{:02}.{}", mapID, tileY, tileX, extension);
             if (FILE* file = fopen(fileName.c_str(), "wb"))
             {
                 this->debugWrite(file, data);
                 fclose(file);
             }
             else
-                perror(Trinity::StringFormat("{}Failed to open {} for writing!\n", tileString, fileName).c_str());
+                perror(Eurybia::StringFormat("{}Failed to open {} for writing!\n", tileString, fileName).c_str());
         };
 
         if (heightfield)
@@ -192,12 +192,12 @@ namespace MMAP
     void IntermediateValues::generateObjFile(uint32 mapID, uint32 tileX, uint32 tileY, MeshData &meshData)
     {
         std::string objFileName;
-        objFileName = Trinity::StringFormat("meshes/map{:03}{:02}{:02}.obj", mapID, tileY, tileX);
+        objFileName = Eurybia::StringFormat("meshes/map{:03}{:02}{:02}.obj", mapID, tileY, tileX);
 
         FILE* objFile = fopen(objFileName.c_str(), "wb");
         if (!objFile)
         {
-            perror(Trinity::StringFormat("Failed to open {} for writing!\n", objFileName).c_str());
+            perror(Eurybia::StringFormat("Failed to open {} for writing!\n", objFileName).c_str());
             return;
         }
 
@@ -224,12 +224,12 @@ namespace MMAP
 
         printf("[%02u,%02u]: Writing debug output...                       \r", tileY, tileX);
 
-        objFileName = Trinity::StringFormat("meshes/map{:03}.map", mapID);
+        objFileName = Eurybia::StringFormat("meshes/map{:03}.map", mapID);
 
         objFile = fopen(objFileName.c_str(), "wb");
         if (!objFile)
         {
-            perror(Trinity::StringFormat("Failed to open {} for writing!\n", objFileName).c_str());
+            perror(Eurybia::StringFormat("Failed to open {} for writing!\n", objFileName).c_str());
             return;
         }
 
@@ -237,11 +237,11 @@ namespace MMAP
         fwrite(&b, sizeof(char), 1, objFile);
         fclose(objFile);
 
-        objFileName = Trinity::StringFormat("meshes/map{:03}{:02}{:02}.mesh", mapID, tileY, tileX);
+        objFileName = Eurybia::StringFormat("meshes/map{:03}{:02}{:02}.mesh", mapID, tileY, tileX);
         objFile = fopen(objFileName.c_str(), "wb");
         if (!objFile)
         {
-            perror(Trinity::StringFormat("Failed to open {} for writing!\n", objFileName).c_str());
+            perror(Eurybia::StringFormat("Failed to open {} for writing!\n", objFileName).c_str());
             return;
         }
 

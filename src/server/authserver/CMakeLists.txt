@@ -1,4 +1,4 @@
-# This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+# This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
 #
 # This file is free software; as a special exception the author gives
 # unlimited permission to copy and/or distribute it, with or without
@@ -34,14 +34,14 @@ add_executable(authserver
 
 if(NOT WIN32)
   target_compile_definitions(authserver PRIVATE
-    _TRINITY_REALM_CONFIG="${CONF_DIR}/authserver.conf"
-    _TRINITY_REALM_CONFIG_DIR="${CONF_DIR}/authserver.conf.d"
+    _EURYBIA_REALM_CONFIG="${CONF_DIR}/authserver.conf"
+    _EURYBIA_REALM_CONFIG_DIR="${CONF_DIR}/authserver.conf.d"
   )
 endif()
 
 target_link_libraries(authserver
   PRIVATE
-    trinity-core-interface
+    eurybia-core-interface
   PUBLIC
     shared)
 

@@ -1,9 +1,9 @@
 # output generic information about the core and buildtype chosen
 message("")
-message("* TrinityCore revision   : ${rev_hash} ${rev_date} (${rev_branch} branch)")
+message("* EurybiaCore revision   : ${rev_hash} ${rev_date} (${rev_branch} branch)")
 get_property(IS_MULTI_CONFIG GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
 if(NOT IS_MULTI_CONFIG)
-  message("* TrinityCore buildtype  : ${CMAKE_BUILD_TYPE}")
+  message("* EurybiaCore buildtype  : ${CMAKE_BUILD_TYPE}")
 endif()
 message("")
 
@@ -79,9 +79,9 @@ if(WITH_COREDEBUG)
   message(" *** -DCMAKE_BUILD_TYPE=RelWithDebInfo")
   message(" *** DO NOT ENABLE IT UNLESS YOU KNOW WHAT YOU'RE DOING!")
   message("* Use coreside debug     : Yes")
-  target_compile_definitions(trinity-compile-option-interface
+  target_compile_definitions(eurybia-compile-option-interface
     INTERFACE
-      TRINITY_DEBUG)
+      EURYBIA_DEBUG)
 else()
   message("* Use coreside debug     : No  (default)")
 endif()
@@ -120,7 +120,7 @@ if(HELGRIND)
   message(" *** HELGRIND - WARNING!")
   message(" *** Please specify the valgrind include directory in VALGRIND_INCLUDE_DIR option if you get build errors")
   message(" *** Please note that this is for DEBUGGING WITH HELGRIND only!")
-  target_compile_definitions(trinity-compile-option-interface
+  target_compile_definitions(eurybia-compile-option-interface
     INTERFACE
       HELGRIND)
 endif()
@@ -129,7 +129,7 @@ if(ASAN)
   message("")
   message(" *** ASAN - WARNING!")
   message(" *** Please note that this is for DEBUGGING WITH ADDRESS SANITIZER only!")
-  target_compile_definitions(trinity-compile-option-interface
+  target_compile_definitions(eurybia-compile-option-interface
     INTERFACE
       ASAN)
 endif()
@@ -138,7 +138,7 @@ if(MSAN)
   message("")
   message(" *** MSAN - WARNING!")
   message(" *** Please note that this is for DEBUGGING WITH MEMORY SANITIZER only!")
-  target_compile_definitions(trinity-compile-option-interface
+  target_compile_definitions(eurybia-compile-option-interface
     INTERFACE
       MSAN)
 endif()
@@ -147,7 +147,7 @@ if(UBSAN)
   message("")
   message(" *** UBSAN - WARNING!")
   message(" *** Please note that this is for DEBUGGING WITH UNDEFINED BEHAVIOR SANITIZER only!")
-  target_compile_definitions(trinity-compile-option-interface
+  target_compile_definitions(eurybia-compile-option-interface
     INTERFACE
       UBSAN)
 endif()
@@ -156,7 +156,7 @@ if(TSAN)
   message("")
   message(" *** TSAN - WARNING!")
   message(" *** Please note that this is for DEBUGGING WITH THREAD SANITIZER only!")
-  target_compile_definitions(trinity-compile-option-interface
+  target_compile_definitions(eurybia-compile-option-interface
     INTERFACE
       TSAN)
 endif()
@@ -165,7 +165,7 @@ if(PERFORMANCE_PROFILING)
   message("")
   message(" *** PERFORMANCE_PROFILING - WARNING!")
   message(" *** Please note that this is for PERFORMANCE PROFILING only! Do NOT report any issue when enabling this configuration!")
-  target_compile_definitions(trinity-compile-option-interface
+  target_compile_definitions(eurybia-compile-option-interface
     INTERFACE
       PERFORMANCE_PROFILING)
 endif()
@@ -174,14 +174,14 @@ if(WITHOUT_METRICS)
   message("")
   message(" *** WITHOUT_METRICS - WARNING!")
   message(" *** Please note that this will disable all metrics output (i.e. InfluxDB and Grafana)")
-  target_compile_definitions(trinity-compile-option-interface
+  target_compile_definitions(eurybia-compile-option-interface
     INTERFACE
       WITHOUT_METRICS)
 elseif (WITH_DETAILED_METRICS)
   message("")
   message(" *** WITH_DETAILED_METRICS - WARNING!")
   message(" *** Please note that this will enable detailed metrics output (i.e. time each session takes to update)")
-  target_compile_definitions(trinity-compile-option-interface
+  target_compile_definitions(eurybia-compile-option-interface
     INTERFACE
       WITH_DETAILED_METRICS)
 endif()
@@ -195,9 +195,9 @@ if(BUILD_SHARED_LIBS)
     message("")
     message(" *** Dynamic linking was enforced through a dynamic script module!")
   endif()
-  target_compile_definitions(trinity-compile-option-interface
+  target_compile_definitions(eurybia-compile-option-interface
     INTERFACE
-      TRINITY_API_USE_DYNAMIC_LINKING)
+      EURYBIA_API_USE_DYNAMIC_LINKING)
 
   WarnAboutSpacesInBuildPath()
 endif()

@@ -1,4 +1,4 @@
-# This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+# This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
 #
 # This file is free software; as a special exception the author gives
 # unlimited permission to copy and/or distribute it, with or without
@@ -61,7 +61,7 @@ endif()
 
 target_link_libraries(common
   PRIVATE
-    trinity-core-interface
+    eurybia-core-interface
   PUBLIC
     argon2
     boost
@@ -78,7 +78,7 @@ target_link_libraries(common
 set_target_properties(common
   PROPERTIES
     COMPILE_WARNING_AS_ERROR ${WITH_WARNINGS_AS_ERRORS}
-    DEFINE_SYMBOL TRINITY_API_EXPORT_COMMON
+    DEFINE_SYMBOL EURYBIA_API_EXPORT_COMMON
     FOLDER "server")
 
 add_dependencies(common revision_data.h)

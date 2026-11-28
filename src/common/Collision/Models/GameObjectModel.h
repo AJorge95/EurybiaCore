@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -37,7 +37,7 @@ namespace VMAP
 class GameObject;
 struct GameObjectDisplayInfoEntry;
 
-class TC_COMMON_API GameObjectModelOwnerBase
+class EC_COMMON_API GameObjectModelOwnerBase
 {
 public:
     virtual ~GameObjectModelOwnerBase() = default;
@@ -51,7 +51,7 @@ public:
     virtual void DebugVisualizeCorner(G3D::Vector3 const& /*corner*/) const = 0;
 };
 
-class TC_COMMON_API GameObjectModel /*, public Intersectable*/
+class EC_COMMON_API GameObjectModel /*, public Intersectable*/
 {
     GameObjectModel() : phasemask(0), iInvScale(0), iScale(0), iModel(nullptr), isWmo(false) { }
 public:
@@ -92,6 +92,6 @@ private:
     bool isWmo;
 };
 
-TC_COMMON_API void LoadGameObjectModelList(std::string const& dataPath);
+EC_COMMON_API void LoadGameObjectModelList(std::string const& dataPath);
 
 #endif // _GAMEOBJECT_MODEL_H

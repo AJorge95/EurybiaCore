@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_CHAT_PACKETS_H
-#define TRINITYCORE_CHAT_PACKETS_H
+#ifndef EURYBIACORE_CHAT_PACKETS_H
+#define EURYBIACORE_CHAT_PACKETS_H
 
 #include "Packet.h"
 #include "ObjectGuid.h"
@@ -44,7 +44,7 @@ namespace WorldPackets
 
         // SMSG_MESSAGECHAT
         // SMSG_GM_MESSAGECHAT
-        class TC_GAME_API Chat final : public ServerPacket
+        class EC_GAME_API Chat final : public ServerPacket
         {
         public:
             explicit Chat() : ServerPacket(SMSG_MESSAGECHAT, 100) { }
@@ -107,7 +107,7 @@ namespace WorldPackets
             int32 SoundIndex = 0;
         };
 
-        class TC_GAME_API PrintNotification final : public ServerPacket
+        class EC_GAME_API PrintNotification final : public ServerPacket
         {
         public:
             explicit PrintNotification(std::string const& notifyText) : ServerPacket(SMSG_NOTIFICATION, notifyText.size() + 1), NotifyText(notifyText) { }
@@ -140,4 +140,4 @@ namespace WorldPackets
     }
 }
 
-#endif // TRINITYCORE_CHAT_PACKETS_H
+#endif // EURYBIACORE_CHAT_PACKETS_H

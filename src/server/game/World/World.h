@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -533,7 +533,7 @@ enum RealmZone
 };
 
 /// Storage class for commands issued for delayed execution
-struct TC_GAME_API CliCommandHolder
+struct EC_GAME_API CliCommandHolder
 {
     using Print = void(*)(void*, std::string_view);
     using CommandFinished = void(*)(void*, bool success);
@@ -566,7 +566,7 @@ struct CharacterInfo
 };
 
 /// The World
-class TC_GAME_API World
+class EC_GAME_API World
 {
     public:
         static World* instance();
@@ -895,7 +895,7 @@ class TC_GAME_API World
     friend class debug_commandscript;
 };
 
-TC_GAME_API extern Realm realm;
+EC_GAME_API extern Realm realm;
 uint32 GetVirtualRealmAddress();
 
 #define sWorld World::instance()

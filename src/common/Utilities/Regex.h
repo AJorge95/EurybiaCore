@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,21 +15,21 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TrinityCore_Regex_h__
-#define TrinityCore_Regex_h__
+#ifndef EurybiaCore_Regex_h__
+#define EurybiaCore_Regex_h__
 
 // std::wregex doesn't work with patterns provided in db2 files
 // so we have to use boost
 #include <boost/regex.hpp>
-#define TC_REGEX_NAMESPACE boost
+#define EC_REGEX_NAMESPACE boost
 
-namespace Trinity
+namespace Eurybia
 {
-    using regex = TC_REGEX_NAMESPACE :: regex;
-    using wregex = TC_REGEX_NAMESPACE :: wregex;
+    using regex = EC_REGEX_NAMESPACE :: regex;
+    using wregex = EC_REGEX_NAMESPACE :: wregex;
 
-    using :: TC_REGEX_NAMESPACE :: regex_match;
-    using :: TC_REGEX_NAMESPACE :: regex_search;
+    using :: EC_REGEX_NAMESPACE :: regex_match;
+    using :: EC_REGEX_NAMESPACE :: regex_search;
 }
 
-#endif // TrinityCore_Regex_h__
+#endif // EurybiaCore_Regex_h__

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -41,7 +41,7 @@ enum ColorTypes
     NUM_COLOR_TYPES // SKIP
 };
 
-class TC_COMMON_API AppenderConsole : public Appender
+class EC_COMMON_API AppenderConsole : public Appender
 {
     public:
         static constexpr AppenderType type = APPENDER_CONSOLE;

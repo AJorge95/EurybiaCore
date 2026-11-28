@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -1323,7 +1323,7 @@ class spell_dru_starfall_dummy : public SpellScript
 
     void FilterTargets(std::list<WorldObject*>& targets)
     {
-        Trinity::Containers::RandomResize(targets, 2);
+        Eurybia::Containers::RandomResize(targets, 2);
     }
 
     void HandleDummy(SpellEffIndex /*effIndex*/)
@@ -1775,7 +1775,7 @@ class spell_dru_t10_restoration_4p_bonus : public SpellScript
                 return;
             }
 
-            Unit* target = Trinity::Containers::SelectRandomContainerElement(tempTargets);
+            Unit* target = Eurybia::Containers::SelectRandomContainerElement(tempTargets);
             targets.clear();
             targets.push_back(target);
         }
@@ -1868,7 +1868,7 @@ class spell_dru_wild_growth : public SpellScript
 
         if (targets.size() > maxTargets)
         {
-            targets.sort(Trinity::HealthPctOrderPred());
+            targets.sort(Eurybia::HealthPctOrderPred());
             targets.resize(maxTargets);
         }
 

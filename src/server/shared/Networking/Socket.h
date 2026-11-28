@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_SOCKET_H
-#define TRINITYCORE_SOCKET_H
+#ifndef EURYBIACORE_SOCKET_H
+#define EURYBIACORE_SOCKET_H
 
 #include "Concepts.h"
 #include "Log.h"
@@ -33,10 +33,10 @@ using boost::asio::ip::tcp;
 
 #define READ_BLOCK_SIZE 4096
 #ifdef BOOST_ASIO_HAS_IOCP
-#define TC_SOCKET_USE_IOCP
+#define EC_SOCKET_USE_IOCP
 #endif
 
-namespace Trinity::Net
+namespace Eurybia::Net
 {
 using IoContextTcpSocket = boost::asio::basic_stream_socket<boost::asio::ip::tcp, boost::asio::io_context::executor_type>;
 
@@ -47,7 +47,7 @@ enum class SocketReadCallbackResult
 };
 
 template <typename Callable>
-concept SocketReadCallback = Trinity::invocable_r<Callable, SocketReadCallbackResult>;
+concept SocketReadCallback = Eurybia::invocable_r<Callable, SocketReadCallbackResult>;
 
 template <typename SocketType>
 struct InvokeReadHandlerCallback
@@ -139,7 +139,7 @@ public:
         if (_openState == OpenState_Closed)
             return false;
 
-#ifndef TC_SOCKET_USE_IOCP
+#ifndef EC_SOCKET_USE_IOCP
         if (_isWritingAsync || (_writeQueue.empty() && _openState == OpenState_Open))
             return true;
 
@@ -181,7 +181,7 @@ public:
     {
         _writeQueue.push(std::move(buffer));
 
-#ifdef TC_SOCKET_USE_IOCP
+#ifdef EC_SOCKET_USE_IOCP
         AsyncProcessQueue();
 #endif
     }
@@ -196,7 +196,7 @@ public:
         boost::system::error_code shutdownError;
         _socket.shutdown(boost::asio::socket_base::shutdown_send, shutdownError);
         if (shutdownError)
-            TC_LOG_DEBUG("network", "Socket::CloseSocket: {} errored when shutting down socket: {} ({})", GetRemoteIpAddress().to_string(),
+            EC_LOG_DEBUG("network", "Socket::CloseSocket: {} errored when shutting down socket: {} ({})", GetRemoteIpAddress().to_string(),
                 shutdownError.value(), shutdownError.message());
 
         this->OnClose();
@@ -231,7 +231,7 @@ protected:
 
         _isWritingAsync = true;
 
-#ifdef TC_SOCKET_USE_IOCP
+#ifdef EC_SOCKET_USE_IOCP
         MessageBuffer& buffer = _writeQueue.front();
         _socket.async_write_some(boost::asio::buffer(buffer.GetReadPointer(), buffer.GetActiveSize()),
             [self = this->shared_from_this()](boost::system::error_code const& error, std::size_t transferedBytes)
@@ -254,7 +254,7 @@ protected:
         boost::system::error_code err;
         _socket.set_option(tcp::no_delay(enable), err);
         if (err)
-            TC_LOG_DEBUG("network", "Socket::SetNoDelay: failed to set_option(boost::asio::ip::tcp::no_delay) for {} - {} ({})",
+            EC_LOG_DEBUG("network", "Socket::SetNoDelay: failed to set_option(boost::asio::ip::tcp::no_delay) for {} - {} ({})",
                 GetRemoteIpAddress().to_string(), err.value(), err.message());
     }
 
@@ -271,7 +271,7 @@ private:
         return IsOpen();
     }
 
-#ifdef TC_SOCKET_USE_IOCP
+#ifdef EC_SOCKET_USE_IOCP
 
     void WriteHandler(boost::system::error_code error, std::size_t transferedBytes)
     {
@@ -361,4 +361,4 @@ private:
 };
 }
 
-#endif // TRINITYCORE_SOCKET_H
+#endif // EURYBIACORE_SOCKET_H

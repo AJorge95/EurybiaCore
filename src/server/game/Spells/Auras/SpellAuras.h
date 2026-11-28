@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_SPELLAURAS_H
-#define TRINITY_SPELLAURAS_H
+#ifndef EURYBIA_SPELLAURAS_H
+#define EURYBIA_SPELLAURAS_H
 
 #include "SpellAuraDefines.h"
 #include "SpellInfo.h"
@@ -51,7 +51,7 @@ class UnitAura;
 // update aura target map every 500 ms instead of every update - reduce amount of grid searcher calls
 #define UPDATE_TARGET_MAP_INTERVAL 500
 
-class TC_GAME_API AuraApplication
+class EC_GAME_API AuraApplication
 {
     friend class Unit;
 
@@ -121,7 +121,7 @@ struct CasterInfo
     bool  ApplyResilience = false;
 };
 
-class TC_GAME_API Aura
+class EC_GAME_API Aura
 {
     friend class Unit;
 
@@ -295,7 +295,7 @@ class TC_GAME_API Aura
 
         virtual std::string GetDebugInfo() const;
 
-        Trinity::unique_weak_ptr<Aura> GetWeakPtr() const { return m_scriptRef; }
+        Eurybia::unique_weak_ptr<Aura> GetWeakPtr() const { return m_scriptRef; }
 
         Aura(Aura const&) = delete;
         Aura(Aura&&) = delete;
@@ -338,10 +338,10 @@ class TC_GAME_API Aura
         std::vector<AuraApplication*> _removedApplications;
 
         struct NoopAuraDeleter { void operator()(Aura*) const { /*noop - not managed*/ } };
-        Trinity::unique_trackable_ptr<Aura> m_scriptRef;
+        Eurybia::unique_trackable_ptr<Aura> m_scriptRef;
 };
 
-class TC_GAME_API UnitAura : public Aura
+class EC_GAME_API UnitAura : public Aura
 {
     friend Aura* Aura::Create(AuraCreateInfo& createInfo);
     protected:
@@ -365,7 +365,7 @@ class TC_GAME_API UnitAura : public Aura
         std::unordered_map<ObjectGuid, uint8> _staticApplications; // non-area auras
 };
 
-class TC_GAME_API DynObjAura : public Aura
+class EC_GAME_API DynObjAura : public Aura
 {
     friend Aura* Aura::Create(AuraCreateInfo& createInfo);
     protected:
@@ -376,7 +376,7 @@ class TC_GAME_API DynObjAura : public Aura
         void FillTargetMap(std::unordered_map<Unit*, uint8>& targets, Unit* caster) override;
 };
 
-class TC_GAME_API ChargeDropEvent : public BasicEvent
+class EC_GAME_API ChargeDropEvent : public BasicEvent
 {
     friend class Aura;
     protected:

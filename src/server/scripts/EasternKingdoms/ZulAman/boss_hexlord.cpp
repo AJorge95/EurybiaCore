@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -320,7 +320,7 @@ struct boss_hexlord_malacrass : public BossAI
     void DoSpawnCompanions()
     {
         for (std::array<uint32, 2> const& spawnGroupsForSlot : MalacrassSpawnGroups)
-            me->GetMap()->SpawnGroupSpawn(Trinity::Containers::SelectRandomContainerElement(spawnGroupsForSlot), true);
+            me->GetMap()->SpawnGroupSpawn(Eurybia::Containers::SelectRandomContainerElement(spawnGroupsForSlot), true);
     }
 
     void DoDespawnCompanions()
@@ -843,7 +843,7 @@ class spell_malacrass_siphon_soul : public SpellScript
         if (targets.empty())
             return;
 
-        WorldObject* target = Trinity::Containers::SelectRandomContainerElement(targets);
+        WorldObject* target = Eurybia::Containers::SelectRandomContainerElement(targets);
 
         _selectedTargetGuid = target->GetGUID();
     }
@@ -903,7 +903,7 @@ class spell_malacrass_mind_control : public SpellScript
     {
         // Target count - verified. Removing victim - guessed
         targets.remove(GetCaster()->GetVictim());
-        Trinity::Containers::RandomResize(targets, 1);
+        Eurybia::Containers::RandomResize(targets, 1);
     }
 
     void Register() override

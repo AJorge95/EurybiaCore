@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -82,7 +82,7 @@ struct WorldSafeLocsEntry;
 typedef std::vector<BfGraveyard*> GraveyardVect;
 typedef std::map<ObjectGuid, time_t> PlayerTimerMap;
 
-class TC_GAME_API BfCapturePoint
+class EC_GAME_API BfCapturePoint
 {
     public:
         explicit BfCapturePoint(Battlefield* bf);
@@ -154,7 +154,7 @@ class TC_GAME_API BfCapturePoint
         ObjectGuid m_capturePointGUID;
 };
 
-class TC_GAME_API BfGraveyard
+class EC_GAME_API BfGraveyard
 {
     public:
         explicit BfGraveyard(Battlefield* bf);
@@ -207,7 +207,7 @@ class TC_GAME_API BfGraveyard
         Battlefield* m_Bf;
 };
 
-class TC_GAME_API Battlefield : public ZoneScript
+class EC_GAME_API Battlefield : public ZoneScript
 {
     friend class BattlefieldMgr;
 

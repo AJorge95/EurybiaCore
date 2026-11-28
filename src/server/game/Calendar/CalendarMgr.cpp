@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -101,7 +101,7 @@ void CalendarMgr::LoadFromDB()
         }
         while (result->NextRow());
 
-    TC_LOG_INFO("server.loading", ">> Loaded {} calendar events in {} ms", count, GetMSTimeDiffToNow(oldMSTime));
+    EC_LOG_INFO("server.loading", ">> Loaded {} calendar events in {} ms", count, GetMSTimeDiffToNow(oldMSTime));
     count = 0;
     oldMSTime = getMSTime();
 
@@ -129,7 +129,7 @@ void CalendarMgr::LoadFromDB()
         }
         while (result->NextRow());
 
-    TC_LOG_INFO("server.loading", ">> Loaded {} calendar invites in {} ms", count, GetMSTimeDiffToNow(oldMSTime));
+    EC_LOG_INFO("server.loading", ">> Loaded {} calendar invites in {} ms", count, GetMSTimeDiffToNow(oldMSTime));
 
     for (uint64 i = 1; i < _maxEventId; ++i)
         if (!GetEvent(i))
@@ -316,7 +316,7 @@ CalendarEvent* CalendarMgr::GetEvent(uint64 eventId) const
         if ((*itr)->GetEventId() == eventId)
             return *itr;
 
-    TC_LOG_DEBUG("calendar", "CalendarMgr::GetEvent: [{}] not found!", eventId);
+    EC_LOG_DEBUG("calendar", "CalendarMgr::GetEvent: [{}] not found!", eventId);
     return nullptr;
 }
 
@@ -327,7 +327,7 @@ CalendarInvite* CalendarMgr::GetInvite(uint64 inviteId) const
             if ((*itr2)->GetInviteId() == inviteId)
                 return *itr2;
 
-    TC_LOG_DEBUG("calendar", "CalendarMgr::GetInvite: [{}] not found!", inviteId);
+    EC_LOG_DEBUG("calendar", "CalendarMgr::GetInvite: [{}] not found!", inviteId);
     return nullptr;
 }
 
@@ -427,7 +427,7 @@ CalendarEventStore CalendarMgr::GetPlayerEvents(ObjectGuid guid) const
 CalendarInviteStore CalendarMgr::GetEventInvites(uint64 eventId) const
 {
     CalendarInviteStore invites;
-    if (CalendarInviteStore const* invitesStore = Trinity::Containers::MapGetValuePtr(_invites, eventId))
+    if (CalendarInviteStore const* invitesStore = Eurybia::Containers::MapGetValuePtr(_invites, eventId))
         invites = *invitesStore;
 
     return invites;
@@ -469,7 +469,7 @@ uint32 CalendarMgr::GetPlayerNumPending(ObjectGuid guid)
 
 std::string CalendarEvent::BuildCalendarMailSubject(ObjectGuid remover) const
 {
-    return Trinity::StringFormat("{}:{}", remover.GetRawValue(), _title);
+    return Eurybia::StringFormat("{}:{}", remover.GetRawValue(), _title);
 }
 
 std::string CalendarEvent::BuildCalendarMailBody(Player const* invitee) const
@@ -479,7 +479,7 @@ std::string CalendarEvent::BuildCalendarMailBody(Player const* invitee) const
     if (invitee)
         time += invitee->GetSession()->GetTimezoneOffset();
 
-    return Trinity::ToString(time.GetPackedTime());
+    return Eurybia::ToString(time.GetPackedTime());
 }
 
 void CalendarMgr::SendCalendarEventInvite(CalendarInvite const& invite) const
@@ -660,7 +660,7 @@ void CalendarMgr::SendCalendarEvent(ObjectGuid guid, CalendarEvent const& calend
     packet.TextureID = calendarEvent.GetTextureId();
     packet.EventGuildID = calendarEvent.GetGuildId();
 
-    if (CalendarInviteStore const* eventInviteeList = Trinity::Containers::MapGetValuePtr(_invites, calendarEvent.GetEventId()))
+    if (CalendarInviteStore const* eventInviteeList = Eurybia::Containers::MapGetValuePtr(_invites, calendarEvent.GetEventId()))
     {
         for (CalendarInvite const* calendarInvite : *eventInviteeList)
         {

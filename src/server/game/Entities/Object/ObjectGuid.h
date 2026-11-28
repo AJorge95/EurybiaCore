@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_OBJECT_GUID_H
-#define TRINITYCORE_OBJECT_GUID_H
+#ifndef EURYBIACORE_OBJECT_GUID_H
+#define EURYBIACORE_OBJECT_GUID_H
 
 #include "Define.h"
 #include "EnumFlag.h"
@@ -134,7 +134,7 @@ struct PackedGuidWriter
     ObjectGuid const& Guid;
 };
 
-class TC_GAME_API ObjectGuid
+class EC_GAME_API ObjectGuid
 {
     public:
         static ObjectGuid const Empty;
@@ -265,9 +265,9 @@ using GuidUnorderedSet = std::unordered_set<ObjectGuid>;
 // maximum buffer size for packed guid is 9 bytes
 #define PACKED_GUID_MIN_BUFFER_SIZE 9
 
-class TC_GAME_API PackedGuid
+class EC_GAME_API PackedGuid
 {
-    friend TC_GAME_API ByteBuffer& operator<<(ByteBuffer& buf, PackedGuid const& guid);
+    friend EC_GAME_API ByteBuffer& operator<<(ByteBuffer& buf, PackedGuid const& guid);
 
     public:
         explicit PackedGuid() : _packedSize(1), _packedGuid() { }
@@ -282,7 +282,7 @@ class TC_GAME_API PackedGuid
         std::array<uint8, PACKED_GUID_MIN_BUFFER_SIZE> _packedGuid;
 };
 
-class TC_GAME_API ObjectGuidGenerator
+class EC_GAME_API ObjectGuidGenerator
 {
 public:
     explicit ObjectGuidGenerator(HighGuid high, ObjectGuid::LowType start = 1) : _high(high), _nextGuid(start) { }
@@ -299,12 +299,12 @@ protected:
     ObjectGuid::LowType _nextGuid;
 };
 
-TC_GAME_API ByteBuffer& operator<<(ByteBuffer& buf, ObjectGuid const& guid);
-TC_GAME_API ByteBuffer& operator>>(ByteBuffer& buf, ObjectGuid&       guid);
+EC_GAME_API ByteBuffer& operator<<(ByteBuffer& buf, ObjectGuid const& guid);
+EC_GAME_API ByteBuffer& operator>>(ByteBuffer& buf, ObjectGuid&       guid);
 
-TC_GAME_API ByteBuffer& operator<<(ByteBuffer& buf, PackedGuid const& guid);
-TC_GAME_API ByteBuffer& operator<<(ByteBuffer& buf, PackedGuidWriter const& guid);
-TC_GAME_API ByteBuffer& operator>>(ByteBuffer& buf, PackedGuidReader const& guid);
+EC_GAME_API ByteBuffer& operator<<(ByteBuffer& buf, PackedGuid const& guid);
+EC_GAME_API ByteBuffer& operator<<(ByteBuffer& buf, PackedGuidWriter const& guid);
+EC_GAME_API ByteBuffer& operator>>(ByteBuffer& buf, PackedGuidReader const& guid);
 
 template<>
 struct std::hash<ObjectGuid>
@@ -316,10 +316,10 @@ struct std::hash<ObjectGuid>
 };
 
 template <>
-struct fmt::formatter<ObjectGuid, char, void> : Trinity::NoArgFormatterBase
+struct fmt::formatter<ObjectGuid, char, void> : Eurybia::NoArgFormatterBase
 {
     template <typename FormatContext>
     auto format(ObjectGuid const& guid, FormatContext& ctx) const -> decltype(ctx.out());
 };
 
-#endif // TRINITYCORE_OBJECT_GUID_H
+#endif // EURYBIACORE_OBJECT_GUID_H

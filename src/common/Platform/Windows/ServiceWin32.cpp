@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -37,7 +37,7 @@ SERVICE_STATUS_HANDLE ServiceStatusHandle = nullptr;
 
 typedef BOOL (WINAPI *CSD_T)(SC_HANDLE, DWORD, LPCVOID);
 
-void Trinity::Service::Init(_TCHAR* serviceLongName, _TCHAR* serviceName, _TCHAR* serviceDescription, int(* entryPoint)(int argc, char** argv), int* status)
+void Eurybia::Service::Init(_TCHAR* serviceLongName, _TCHAR* serviceName, _TCHAR* serviceDescription, int(* entryPoint)(int argc, char** argv), int* status)
 {
     ServiceLongName = serviceLongName;
     ServiceName = serviceName;
@@ -46,7 +46,7 @@ void Trinity::Service::Init(_TCHAR* serviceLongName, _TCHAR* serviceName, _TCHAR
     ServiceStatusPtr = status;
 }
 
-int32 Trinity::Service::Install()
+int32 Eurybia::Service::Install()
 {
     SC_HANDLE serviceControlManager = OpenSCManager(0, 0, SC_MANAGER_CREATE_SERVICE);
 
@@ -103,7 +103,7 @@ int32 Trinity::Service::Install()
     return 0;
 }
 
-int32 Trinity::Service::Uninstall()
+int32 Eurybia::Service::Uninstall()
 {
     SC_HANDLE serviceControlManager = OpenSCManager(0, 0, SC_MANAGER_CONNECT);
 
@@ -239,7 +239,7 @@ void WINAPI ServiceMain(DWORD /*argc*/, TCHAR *argv[])
     }
 }
 
-int32 Trinity::Service::Run()
+int32 Eurybia::Service::Run()
 {
     SERVICE_TABLE_ENTRY serviceTable[] =
     {

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_FIELD_VALUE_CONVERTERS_H
-#define TRINITY_FIELD_VALUE_CONVERTERS_H
+#ifndef EURYBIA_FIELD_VALUE_CONVERTERS_H
+#define EURYBIA_FIELD_VALUE_CONVERTERS_H
 
 #include "FieldValueConverter.h"
 #include "StringConvert.h"
@@ -28,7 +28,7 @@ class FromStringToDatabaseTypeConverter
 public:
     static DatabaseType GetDatabaseValue(char const* data, uint32 size)
     {
-        return Trinity::StringTo<DatabaseType>({ data, size }).template value_or<DatabaseType>(0);
+        return Eurybia::StringTo<DatabaseType>({ data, size }).template value_or<DatabaseType>(0);
     }
 
     static char const* GetStringValue(char const* data)
@@ -128,4 +128,4 @@ public:
     char const* GetCString(char const* /*data*/, uint32 /*size*/, QueryResultFieldMetadata const* meta) const override { LogTruncation("Field::GetCString", meta); return nullptr; }
 };
 
-#endif // TRINITY_FIELD_VALUE_CONVERTERS_H
+#endif // EURYBIA_FIELD_VALUE_CONVERTERS_H

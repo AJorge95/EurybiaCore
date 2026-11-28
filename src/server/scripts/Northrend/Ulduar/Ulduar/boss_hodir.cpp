@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -975,7 +975,7 @@ class spell_hodir_freeze : public SpellScript
 
     void FilterTargets(std::list<WorldObject*>& targets)
     {
-        targets.remove_if(Trinity::UnitAuraCheck(true, uint32(GetEffectInfo(EFFECT_1).CalcValue())));
+        targets.remove_if(Eurybia::UnitAuraCheck(true, uint32(GetEffectInfo(EFFECT_1).CalcValue())));
     }
 
     void Register() override
@@ -1065,7 +1065,7 @@ class spell_hodir_icicle : public SpellScript
 
     void FilterTargets(std::list<WorldObject*>& targets)
     {
-        Trinity::Containers::RandomResize(targets, 1);
+        Eurybia::Containers::RandomResize(targets, 1);
     }
 
     void HandleDummy(SpellEffIndex /*effIndex*/)
@@ -1088,7 +1088,7 @@ class spell_hodir_icicle_force_cast : public SpellScript
 
     void FilterTargets(std::list<WorldObject*>& targets)
     {
-        Trinity::Containers::RandomResize(targets, GetCaster()->GetMap()->GetDifficultyID() == RAID_DIFFICULTY_10MAN_NORMAL ? 2 : 3);
+        Eurybia::Containers::RandomResize(targets, GetCaster()->GetMap()->GetDifficultyID() == RAID_DIFFICULTY_10MAN_NORMAL ? 2 : 3);
     }
 
     void Register() override
@@ -1166,8 +1166,8 @@ class spell_hodir_dispel_magic : public SpellScript
 
     void FilterTargets(std::list<WorldObject*>& targets)
     {
-        targets.remove_if(Trinity::UnitAuraCheck(false, uint32(GetEffectInfo(EFFECT_1).CalcValue())));
-        Trinity::Containers::RandomResize(targets, 1);
+        targets.remove_if(Eurybia::UnitAuraCheck(false, uint32(GetEffectInfo(EFFECT_1).CalcValue())));
+        Eurybia::Containers::RandomResize(targets, 1);
     }
 
     void Register() override
@@ -1188,7 +1188,7 @@ class spell_hodir_storm_cloud_primer : public SpellScript
 
     void FilterTargets(std::list<WorldObject*>& targets)
     {
-        Trinity::Containers::RandomResize(targets, 1);
+        Eurybia::Containers::RandomResize(targets, 1);
     }
 
     void HandleDummy(SpellEffIndex /*effIndex*/)
@@ -1216,8 +1216,8 @@ class spell_hodir_melt_ice : public SpellScript
 
     void FilterTargets(std::list<WorldObject*>& targets)
     {
-        targets.remove_if(Trinity::UnitAuraCheck(true, uint32(GetEffectInfo(EFFECT_0).CalcValue())));
-        Trinity::Containers::RandomResize(targets, 1);
+        targets.remove_if(Eurybia::UnitAuraCheck(true, uint32(GetEffectInfo(EFFECT_0).CalcValue())));
+        Eurybia::Containers::RandomResize(targets, 1);
     }
 
     void HandleDummy(SpellEffIndex /*effIndex*/)

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
 
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -24,7 +24,7 @@ std::locale _global;
 std::locale _calendar;
 }
 
-void Trinity::Locale::Init()
+void Eurybia::Locale::Init()
 {
     // Change global locale from "C" to UTF-8 for c runtime functions
     std::locale utf8("");
@@ -39,12 +39,12 @@ void Trinity::Locale::Init()
     _calendar = g.generate(utf8, "");
 }
 
-std::locale const& Trinity::Locale::GetGlobalLocale()
+std::locale const& Eurybia::Locale::GetGlobalLocale()
 {
     return _global;
 }
 
-std::locale const& Trinity::Locale::GetCalendarLocale()
+std::locale const& Eurybia::Locale::GetCalendarLocale()
 {
     return _calendar;
 }

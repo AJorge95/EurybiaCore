@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -61,19 +61,19 @@ struct AccountInfo
     AccountTypes SecurityLevel = SEC_PLAYER;
 };
 
-class AuthSession final : public Trinity::Net::Socket<>
+class AuthSession final : public Eurybia::Net::Socket<>
 {
     using AuthSocket = Socket;
 
 public:
-    AuthSession(Trinity::Net::IoContextTcpSocket&& socket);
+    AuthSession(Eurybia::Net::IoContextTcpSocket&& socket);
 
     void Start() override;
     bool Update() override;
 
     void SendPacket(ByteBuffer& packet);
 
-    Trinity::Net::SocketReadCallbackResult ReadHandler() override;
+    Eurybia::Net::SocketReadCallbackResult ReadHandler() override;
 
     void QueueQuery(QueryCallback&& queryCallback);
 
@@ -92,14 +92,14 @@ private:
     void ReconnectChallengeCallback(PreparedQueryResult result);
     void RealmListCallback(PreparedQueryResult result);
 
-    bool VerifyVersion(std::span<uint8 const> a, Trinity::Crypto::SHA1::Digest const& versionProof, bool isReconnect);
+    bool VerifyVersion(std::span<uint8 const> a, Eurybia::Crypto::SHA1::Digest const& versionProof, bool isReconnect);
     void SetTimeout();
 
-    Optional<Trinity::Crypto::SRP6> _srp6;
+    Optional<Eurybia::Crypto::SRP6> _srp6;
     SessionKey _sessionKey = {};
     std::array<uint8, 16> _reconnectProof = {};
 
-    Trinity::Asio::DeadlineTimer _timeout;
+    Eurybia::Asio::DeadlineTimer _timeout;
     AuthStatus _status;
     AccountInfo _accountInfo;
     Optional<std::vector<uint8>> _totpSecret;

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -995,8 +995,8 @@ class spell_borean_tundra_shortening_blaster : public SpellScript
         Unit* caster = GetCaster();
         Unit* target = GetHitUnit();
 
-        caster->CastSpell(caster, Trinity::Containers::SelectRandomContainerElement(BlasterCasterSpells));
-        target->CastSpell(target, Trinity::Containers::SelectRandomContainerElement(BlasterTargetSpells));
+        caster->CastSpell(caster, Eurybia::Containers::SelectRandomContainerElement(BlasterCasterSpells));
+        target->CastSpell(target, Eurybia::Containers::SelectRandomContainerElement(BlasterTargetSpells));
     }
 
     void Register() override
@@ -1116,7 +1116,7 @@ class spell_borean_tundra_nerubar_web_random_unit_not_on_quest_dummy : public Sp
         // Do nothing if has 3 soldiers
         Aura* aura = caster->GetAura(SPELL_FREED_SOLDIER_DEBUFF);
         if (!aura || aura->GetStackAmount() < 3)
-            caster->CastSpell(caster, Trinity::Containers::SelectRandomContainerElement(CocoonSummonSpells), true);
+            caster->CastSpell(caster, Eurybia::Containers::SelectRandomContainerElement(CocoonSummonSpells), true);
     }
 
     void Register() override
@@ -1142,7 +1142,7 @@ class spell_borean_tundra_nerubar_web_random_unit_on_quest_dummy : public SpellS
         // Always summon peon if has 3 soldiers
         Aura* aura = caster->GetAura(SPELL_FREED_SOLDIER_DEBUFF);
         if ((!aura || aura->GetStackAmount() < 3) && roll_chance_i(75))
-            caster->CastSpell(caster, Trinity::Containers::SelectRandomContainerElement(CocoonSummonSpells), true);
+            caster->CastSpell(caster, Eurybia::Containers::SelectRandomContainerElement(CocoonSummonSpells), true);
         else
             caster->CastSpell(nullptr, SPELL_FREED_WARSONG_PEON, true);
     }

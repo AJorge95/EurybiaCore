@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -20,51 +20,51 @@
 
 char const* GitRevision::GetHash()
 {
-    return TRINITY_GIT_COMMIT_HASH;
+    return EURYBIA_GIT_COMMIT_HASH;
 }
 
 char const* GitRevision::GetDate()
 {
-    return TRINITY_GIT_COMMIT_DATE;
+    return EURYBIA_GIT_COMMIT_DATE;
 }
 
 char const* GitRevision::GetBranch()
 {
-    return TRINITY_GIT_COMMIT_BRANCH;
+    return EURYBIA_GIT_COMMIT_BRANCH;
 }
 
 char const* GitRevision::GetCMakeCommand()
 {
-    return TRINITY_BUILD_CMAKE_COMMAND;
+    return EURYBIA_BUILD_CMAKE_COMMAND;
 }
 
 char const* GitRevision::GetCMakeVersion()
 {
-    return TRINITY_BUILD_CMAKE_VERSION;
+    return EURYBIA_BUILD_CMAKE_VERSION;
 }
 
 char const* GitRevision::GetHostOSVersion()
 {
     return ""
-#ifdef TRINITY_BUILD_HOST_DISTRO_NAME
-        TRINITY_BUILD_HOST_DISTRO_NAME
-#ifdef TRINITY_BUILD_HOST_DISTRO_VERSION_ID
-        " " TRINITY_BUILD_HOST_DISTRO_VERSION_ID
+#ifdef EURYBIA_BUILD_HOST_DISTRO_NAME
+        EURYBIA_BUILD_HOST_DISTRO_NAME
+#ifdef EURYBIA_BUILD_HOST_DISTRO_VERSION_ID
+        " " EURYBIA_BUILD_HOST_DISTRO_VERSION_ID
 #endif
         "; "
 #endif
-        TRINITY_BUILD_HOST_SYSTEM " " TRINITY_BUILD_HOST_SYSTEM_VERSION
+        EURYBIA_BUILD_HOST_SYSTEM " " EURYBIA_BUILD_HOST_SYSTEM_VERSION
     ;
 }
 
 char const* GitRevision::GetBuildDirectory()
 {
-    return TRINITY_BUILD_CMAKE_BUILD_DIRECTORY;
+    return EURYBIA_BUILD_CMAKE_BUILD_DIRECTORY;
 }
 
 char const* GitRevision::GetSourceDirectory()
 {
-    return TRINITY_BUILD_CMAKE_SOURCE_DIRECTORY;
+    return EURYBIA_BUILD_CMAKE_SOURCE_DIRECTORY;
 }
 
 char const* GitRevision::GetMySQLExecutable()
@@ -77,34 +77,34 @@ char const* GitRevision::GetFullDatabase()
     return DATABASE_FULL_DATABASE;
 }
 
-#ifndef TRINITY_API_USE_DYNAMIC_LINKING
-#  define TRINITY_LINKAGE_TYPE_STR "Static"
+#ifndef EURYBIA_API_USE_DYNAMIC_LINKING
+#  define EURYBIA_LINKAGE_TYPE_STR "Static"
 #else
-#  define TRINITY_LINKAGE_TYPE_STR "Dynamic"
+#  define EURYBIA_LINKAGE_TYPE_STR "Dynamic"
 #endif
 
 char const* GitRevision::GetFullVersion()
 {
-    return "TrinityCore rev. " TRINITY_PRODUCTVERSION_STR
-        " (" TRINITY_BUILD_HOST_SYSTEM ", " TRINITY_BUILD_PROCESSOR  ", " TRINITY_BUILD_TYPE ", " TRINITY_LINKAGE_TYPE_STR ")";
+    return "EurybiaCore rev. " EURYBIA_PRODUCTVERSION_STR
+        " (" EURYBIA_BUILD_HOST_SYSTEM ", " EURYBIA_BUILD_PROCESSOR  ", " EURYBIA_BUILD_TYPE ", " EURYBIA_LINKAGE_TYPE_STR ")";
 }
 
 char const* GitRevision::GetCompanyNameStr()
 {
-    return TRINITY_COMPANYNAME_STR;
+    return EURYBIA_COMPANYNAME_STR;
 }
 
 char const* GitRevision::GetLegalCopyrightStr()
 {
-    return TRINITY_LEGALCOPYRIGHT_STR;
+    return EURYBIA_LEGALCOPYRIGHT_STR;
 }
 
 char const* GitRevision::GetFileVersionStr()
 {
-    return TRINITY_FILEVERSION_STR;
+    return EURYBIA_FILEVERSION_STR;
 }
 
 char const* GitRevision::GetProductVersionStr()
 {
-    return TRINITY_PRODUCTVERSION_STR;
+    return EURYBIA_PRODUCTVERSION_STR;
 }

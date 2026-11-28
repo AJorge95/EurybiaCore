@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -35,17 +35,17 @@ MPQArchive::MPQArchive(char const* filename)
     switch(result)
     {
         case LIBMPQ_ERROR_OPEN:
-            throw std::runtime_error(Trinity::StringFormat("Error opening archive '{}': Does file really exist?", filename));
+            throw std::runtime_error(Eurybia::StringFormat("Error opening archive '{}': Does file really exist?", filename));
         case LIBMPQ_ERROR_FORMAT:
-            throw std::runtime_error(Trinity::StringFormat("Error opening archive '{}': Bad file format", filename));
+            throw std::runtime_error(Eurybia::StringFormat("Error opening archive '{}': Bad file format", filename));
         case LIBMPQ_ERROR_SEEK:
-            throw std::runtime_error(Trinity::StringFormat("Error opening archive '{}': Seeking in file failed", filename));
+            throw std::runtime_error(Eurybia::StringFormat("Error opening archive '{}': Seeking in file failed", filename));
         case LIBMPQ_ERROR_READ:
-            throw std::runtime_error(Trinity::StringFormat("Error opening archive '{}': Read error in archive", filename));
+            throw std::runtime_error(Eurybia::StringFormat("Error opening archive '{}': Read error in archive", filename));
         case LIBMPQ_ERROR_MALLOC:
-            throw std::runtime_error(Trinity::StringFormat("Error opening archive '{}': Maybe not enough memory", filename));
+            throw std::runtime_error(Eurybia::StringFormat("Error opening archive '{}': Maybe not enough memory", filename));
         default:
-            throw std::runtime_error(Trinity::StringFormat("Error opening archive '{}': Unknown error", filename));
+            throw std::runtime_error(Eurybia::StringFormat("Error opening archive '{}': Unknown error", filename));
         case 0:
             // success
             break;
@@ -169,7 +169,7 @@ bool FileNameMatchesArchivePattern(std::string_view const& fileName, std::string
 
 std::vector<boost::filesystem::path> ResolveArchiveFileList(std::string_view inputPath, std::string_view localeName, std::string_view namePattern)
 {
-    boost::filesystem::path path = Trinity::StringFormat(fmt::runtime(namePattern), fmt::arg("installDir", inputPath), fmt::arg("locale", localeName));
+    boost::filesystem::path path = Eurybia::StringFormat(fmt::runtime(namePattern), fmt::arg("installDir", inputPath), fmt::arg("locale", localeName));
     std::vector<boost::filesystem::path> absolutePaths;
 
     std::string fileNamePattern = path.filename().string();

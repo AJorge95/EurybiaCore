@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,26 +15,26 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include "tc_catch2.h"
+#include "ec_catch2.h"
 
 #include "Chat.h"
 #include "ChatCommand.h"
 
-using namespace Trinity::ChatCommands;
+using namespace Eurybia::ChatCommands;
 using namespace std::string_view_literals;
 
 struct DummyChatHandler : ChatHandler
 {
     DummyChatHandler() : ChatHandler(nullptr) {}
     void SendSysMessage(std::string_view, bool) override {}
-    char const* GetTrinityString(uint32) const override { return ""; }
+    char const* GetEurybiaString(uint32) const override { return ""; }
 };
 
 template <typename F>
 static void TestChatCommand(std::string_view c, F f, Optional<bool> expected = true)
 {
     DummyChatHandler handler;
-    bool r = Trinity::Impl::ChatCommands::CommandInvoker(*+f)(&handler, c);
+    bool r = Eurybia::Impl::ChatCommands::CommandInvoker(*+f)(&handler, c);
     if (expected)
         REQUIRE(r == *expected);
 }

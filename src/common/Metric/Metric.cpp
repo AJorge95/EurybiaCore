@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -25,12 +25,12 @@
 #include <boost/algorithm/string/replace.hpp>
 #include <boost/asio/ip/tcp.hpp>
 
-void Metric::Initialize(std::string const& realmName, Trinity::Asio::IoContext& ioContext, std::function<void()> overallStatusLogger)
+void Metric::Initialize(std::string const& realmName, Eurybia::Asio::IoContext& ioContext, std::function<void()> overallStatusLogger)
 {
     _dataStream = std::make_unique<boost::asio::ip::tcp::iostream>();
     _realmName = FormatInfluxDBTagValue(realmName);
-    _batchTimer = std::make_unique<Trinity::Asio::DeadlineTimer>(ioContext);
-    _overallStatusTimer = std::make_unique<Trinity::Asio::DeadlineTimer>(ioContext);
+    _batchTimer = std::make_unique<Eurybia::Asio::DeadlineTimer>(ioContext);
+    _overallStatusTimer = std::make_unique<Eurybia::Asio::DeadlineTimer>(ioContext);
     _overallStatusLogger = overallStatusLogger;
     LoadFromConfigs();
 }
@@ -42,7 +42,7 @@ bool Metric::Connect()
     auto error = stream.error();
     if (error)
     {
-        TC_LOG_ERROR("metric", "Error connecting to '{}:{}', disabling Metric. Error message : {}",
+        EC_LOG_ERROR("metric", "Error connecting to '{}:{}', disabling Metric. Error message : {}",
             _hostname, _port, error.message());
         _enabled = false;
         return false;
@@ -58,14 +58,14 @@ void Metric::LoadFromConfigs()
     _updateInterval = sConfigMgr->GetIntDefault("Metric.Interval", 1);
     if (_updateInterval < 1)
     {
-        TC_LOG_ERROR("metric", "'Metric.Interval' config set to {}, overriding to 1.", _updateInterval);
+        EC_LOG_ERROR("metric", "'Metric.Interval' config set to {}, overriding to 1.", _updateInterval);
         _updateInterval = 1;
     }
 
     _overallStatusTimerInterval = sConfigMgr->GetIntDefault("Metric.OverallStatusInterval", 1);
     if (_overallStatusTimerInterval < 1)
     {
-        TC_LOG_ERROR("metric", "'Metric.OverallStatusInterval' config set to {}, overriding to 1.", _overallStatusTimerInterval);
+        EC_LOG_ERROR("metric", "'Metric.OverallStatusInterval' config set to {}, overriding to 1.", _overallStatusTimerInterval);
         _overallStatusTimerInterval = 1;
     }
 
@@ -85,14 +85,14 @@ void Metric::LoadFromConfigs()
         std::string connectionInfo = sConfigMgr->GetStringDefault("Metric.ConnectionInfo", "");
         if (connectionInfo.empty())
         {
-            TC_LOG_ERROR("metric", "'Metric.ConnectionInfo' not specified in configuration file.");
+            EC_LOG_ERROR("metric", "'Metric.ConnectionInfo' not specified in configuration file.");
             return;
         }
 
-        std::vector<std::string_view> tokens = Trinity::Tokenize(connectionInfo, ';', true);
+        std::vector<std::string_view> tokens = Eurybia::Tokenize(connectionInfo, ';', true);
         if (tokens.size() != 3)
         {
-            TC_LOG_ERROR("metric", "'Metric.ConnectionInfo' specified with wrong format in configuration file.");
+            EC_LOG_ERROR("metric", "'Metric.ConnectionInfo' specified with wrong format in configuration file.");
             return;
         }
 
@@ -201,7 +201,7 @@ void Metric::SendBatch()
     GetDataStream() >> status_code;
     if (status_code != 204)
     {
-        TC_LOG_ERROR("metric", "Error sending data, returned HTTP code: {}", status_code);
+        EC_LOG_ERROR("metric", "Error sending data, returned HTTP code: {}", status_code);
     }
 
     // Read and ignore the status description
@@ -236,7 +236,7 @@ void Metric::ScheduleSend()
 void Metric::Unload()
 {
     // Send what's queued only if IoContext is stopped (so only on shutdown)
-    if (_enabled && Trinity::Asio::get_io_context(*_batchTimer).stopped())
+    if (_enabled && Eurybia::Asio::get_io_context(*_batchTimer).stopped())
     {
         _enabled = false;
         SendBatch();
@@ -315,11 +315,11 @@ Metric* Metric::instance()
     return &instance;
 }
 
-template TC_COMMON_API std::string Metric::FormatInfluxDBValue(int8);
-template TC_COMMON_API std::string Metric::FormatInfluxDBValue(uint8);
-template TC_COMMON_API std::string Metric::FormatInfluxDBValue(int16);
-template TC_COMMON_API std::string Metric::FormatInfluxDBValue(uint16);
-template TC_COMMON_API std::string Metric::FormatInfluxDBValue(int32);
-template TC_COMMON_API std::string Metric::FormatInfluxDBValue(uint32);
-template TC_COMMON_API std::string Metric::FormatInfluxDBValue(int64);
-template TC_COMMON_API std::string Metric::FormatInfluxDBValue(uint64);
+template EC_COMMON_API std::string Metric::FormatInfluxDBValue(int8);
+template EC_COMMON_API std::string Metric::FormatInfluxDBValue(uint8);
+template EC_COMMON_API std::string Metric::FormatInfluxDBValue(int16);
+template EC_COMMON_API std::string Metric::FormatInfluxDBValue(uint16);
+template EC_COMMON_API std::string Metric::FormatInfluxDBValue(int32);
+template EC_COMMON_API std::string Metric::FormatInfluxDBValue(uint32);
+template EC_COMMON_API std::string Metric::FormatInfluxDBValue(int64);
+template EC_COMMON_API std::string Metric::FormatInfluxDBValue(uint64);

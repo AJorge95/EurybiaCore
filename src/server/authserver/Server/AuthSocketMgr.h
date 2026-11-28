@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -21,7 +21,7 @@
 #include "SocketMgr.h"
 #include "AuthSession.h"
 
-class AuthSocketMgr : public Trinity::Net::SocketMgr<AuthSession>
+class AuthSocketMgr : public Eurybia::Net::SocketMgr<AuthSession>
 {
     typedef SocketMgr<AuthSession> BaseSocketMgr;
 
@@ -32,12 +32,12 @@ public:
         return instance;
     }
 
-    bool StartNetwork(Trinity::Asio::IoContext& ioContext, std::string const& bindIp, uint16 port, int threadCount = 1) override
+    bool StartNetwork(Eurybia::Asio::IoContext& ioContext, std::string const& bindIp, uint16 port, int threadCount = 1) override
     {
         if (!BaseSocketMgr::StartNetwork(ioContext, bindIp, port, threadCount))
             return false;
 
-        _acceptor->AsyncAccept([this](Trinity::Net::IoContextTcpSocket&& sock, uint32 threadIndex)
+        _acceptor->AsyncAccept([this](Eurybia::Net::IoContextTcpSocket&& sock, uint32 threadIndex)
         {
             OnSocketOpen(std::move(sock), threadIndex);
         });
@@ -45,9 +45,9 @@ public:
     }
 
 protected:
-    Trinity::Net::NetworkThread<AuthSession>* CreateThreads() const override
+    Eurybia::Net::NetworkThread<AuthSession>* CreateThreads() const override
     {
-        return new Trinity::Net::NetworkThread<AuthSession>[1];
+        return new Eurybia::Net::NetworkThread<AuthSession>[1];
     }
 };
 

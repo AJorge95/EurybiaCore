@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_PRODUCER_CONSUMER_QUEUE_H
-#define TRINITY_PRODUCER_CONSUMER_QUEUE_H
+#ifndef EURYBIA_PRODUCER_CONSUMER_QUEUE_H
+#define EURYBIA_PRODUCER_CONSUMER_QUEUE_H
 
 #include <condition_variable>
 #include <mutex>
@@ -118,4 +118,4 @@ public:
     }
 };
 
-#endif // TRINITY_PRODUCER_CONSUMER_QUEUE_H
+#endif // EURYBIA_PRODUCER_CONSUMER_QUEUE_H

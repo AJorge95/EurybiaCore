@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -399,7 +399,7 @@ class spell_ragnaros_lava_burst : public SpellScript
 
     void HandleDummy(SpellEffIndex /*effIndex*/)
     {
-        GetCaster()->CastSpell(GetCaster(), Trinity::Containers::SelectRandomContainerElement(SummonLavaBurstSpells), true);
+        GetCaster()->CastSpell(GetCaster(), Eurybia::Containers::SelectRandomContainerElement(SummonLavaBurstSpells), true);
     }
 
     void Register() override

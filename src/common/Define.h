@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,12 +15,12 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_DEFINE_H
-#define TRINITY_DEFINE_H
+#ifndef EURYBIA_DEFINE_H
+#define EURYBIA_DEFINE_H
 
 #include "CompilerDefs.h"
 
-#if TRINITY_COMPILER == TRINITY_COMPILER_GNU
+#if EURYBIA_COMPILER == EURYBIA_COMPILER_GNU
 #  if !defined(__STDC_FORMAT_MACROS)
 #    define __STDC_FORMAT_MACROS
 #  endif
@@ -43,75 +43,75 @@
 #include <cinttypes>
 #include <climits>
 
-#define TRINITY_LITTLEENDIAN 0
-#define TRINITY_BIGENDIAN    1
+#define EURYBIA_LITTLEENDIAN 0
+#define EURYBIA_BIGENDIAN    1
 
-#if !defined(TRINITY_ENDIAN)
+#if !defined(EURYBIA_ENDIAN)
 #  if defined (BOOST_BIG_ENDIAN)
-#    define TRINITY_ENDIAN TRINITY_BIGENDIAN
+#    define EURYBIA_ENDIAN EURYBIA_BIGENDIAN
 #  else
-#    define TRINITY_ENDIAN TRINITY_LITTLEENDIAN
+#    define EURYBIA_ENDIAN EURYBIA_LITTLEENDIAN
 #  endif
 #endif
 
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
-#  define TRINITY_PATH_MAX 260
-#else // TRINITY_PLATFORM != TRINITY_PLATFORM_WINDOWS
-#  define TRINITY_PATH_MAX PATH_MAX
-#endif // TRINITY_PLATFORM
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
+#  define EURYBIA_PATH_MAX 260
+#else // EURYBIA_PLATFORM != EURYBIA_PLATFORM_WINDOWS
+#  define EURYBIA_PATH_MAX PATH_MAX
+#endif // EURYBIA_PLATFORM
 
 #if !defined(COREDEBUG)
-#  define TRINITY_INLINE inline
+#  define EURYBIA_INLINE inline
 #else //COREDEBUG
-#  if !defined(TRINITY_DEBUG)
-#    define TRINITY_DEBUG
-#  endif //TRINITY_DEBUG
-#  define TRINITY_INLINE
+#  if !defined(EURYBIA_DEBUG)
+#    define EURYBIA_DEBUG
+#  endif //EURYBIA_DEBUG
+#  define EURYBIA_INLINE
 #endif //!COREDEBUG
 
-#if TRINITY_COMPILER == TRINITY_COMPILER_GNU
+#if EURYBIA_COMPILER == EURYBIA_COMPILER_GNU
 #  define ATTR_PRINTF(F, V) __attribute__ ((__format__ (__printf__, F, V)))
-#else //TRINITY_COMPILER != TRINITY_COMPILER_GNU
+#else //EURYBIA_COMPILER != EURYBIA_COMPILER_GNU
 #  define ATTR_PRINTF(F, V)
-#endif //TRINITY_COMPILER == TRINITY_COMPILER_GNU
+#endif //EURYBIA_COMPILER == EURYBIA_COMPILER_GNU
 
-#ifdef TRINITY_API_USE_DYNAMIC_LINKING
-#  if TRINITY_COMPILER == TRINITY_COMPILER_MICROSOFT
-#    define TC_API_EXPORT __declspec(dllexport)
-#    define TC_API_IMPORT __declspec(dllimport)
-#  elif TRINITY_COMPILER == TRINITY_COMPILER_GNU
-#    define TC_API_EXPORT __attribute__((visibility("default")))
-#    define TC_API_IMPORT
+#ifdef EURYBIA_API_USE_DYNAMIC_LINKING
+#  if EURYBIA_COMPILER == EURYBIA_COMPILER_MICROSOFT
+#    define EC_API_EXPORT __declspec(dllexport)
+#    define EC_API_IMPORT __declspec(dllimport)
+#  elif EURYBIA_COMPILER == EURYBIA_COMPILER_GNU
+#    define EC_API_EXPORT __attribute__((visibility("default")))
+#    define EC_API_IMPORT
 #  else
 #    error compiler not supported!
 #  endif
 #else
-#  define TC_API_EXPORT
-#  define TC_API_IMPORT
+#  define EC_API_EXPORT
+#  define EC_API_IMPORT
 #endif
 
-#ifdef TRINITY_API_EXPORT_COMMON
-#  define TC_COMMON_API TC_API_EXPORT
+#ifdef EURYBIA_API_EXPORT_COMMON
+#  define EC_COMMON_API EC_API_EXPORT
 #else
-#  define TC_COMMON_API TC_API_IMPORT
+#  define EC_COMMON_API EC_API_IMPORT
 #endif
 
-#ifdef TRINITY_API_EXPORT_DATABASE
-#  define TC_DATABASE_API TC_API_EXPORT
+#ifdef EURYBIA_API_EXPORT_DATABASE
+#  define EC_DATABASE_API EC_API_EXPORT
 #else
-#  define TC_DATABASE_API TC_API_IMPORT
+#  define EC_DATABASE_API EC_API_IMPORT
 #endif
 
-#ifdef TRINITY_API_EXPORT_SHARED
-#  define TC_SHARED_API TC_API_EXPORT
+#ifdef EURYBIA_API_EXPORT_SHARED
+#  define EC_SHARED_API EC_API_EXPORT
 #else
-#  define TC_SHARED_API TC_API_IMPORT
+#  define EC_SHARED_API EC_API_IMPORT
 #endif
 
-#ifdef TRINITY_API_EXPORT_GAME
-#  define TC_GAME_API TC_API_EXPORT
+#ifdef EURYBIA_API_EXPORT_GAME
+#  define EC_GAME_API EC_API_EXPORT
 #else
-#  define TC_GAME_API TC_API_IMPORT
+#  define EC_GAME_API EC_API_IMPORT
 #endif
 
 #define UI64FMTD "%" PRIu64
@@ -134,4 +134,4 @@ typedef uint32_t uint32;
 typedef uint16_t uint16;
 typedef uint8_t uint8;
 
-#endif //TRINITY_DEFINE_H
+#endif //EURYBIA_DEFINE_H

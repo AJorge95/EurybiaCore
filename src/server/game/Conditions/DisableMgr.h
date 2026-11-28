@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_DISABLEMGR_H
-#define TRINITY_DISABLEMGR_H
+#ifndef EURYBIA_DISABLEMGR_H
+#define EURYBIA_DISABLEMGR_H
 
 #include "Define.h"
 
@@ -60,11 +60,11 @@ enum MMapDisableTypes
 
 namespace DisableMgr
 {
-    TC_GAME_API void LoadDisables();
-    TC_GAME_API bool IsDisabledFor(DisableType type, uint32 entry, WorldObject const* ref, uint8 flags = 0);
-    TC_GAME_API void CheckQuestDisables();
-    TC_GAME_API bool IsVMAPDisabledFor(uint32 entry, uint8 flags);
-    TC_GAME_API bool IsPathfindingEnabled(uint32 mapId);
+    EC_GAME_API void LoadDisables();
+    EC_GAME_API bool IsDisabledFor(DisableType type, uint32 entry, WorldObject const* ref, uint8 flags = 0);
+    EC_GAME_API void CheckQuestDisables();
+    EC_GAME_API bool IsVMAPDisabledFor(uint32 entry, uint8 flags);
+    EC_GAME_API bool IsPathfindingEnabled(uint32 mapId);
 }
 
-#endif //TRINITY_DISABLEMGR_H
+#endif //EURYBIA_DISABLEMGR_H

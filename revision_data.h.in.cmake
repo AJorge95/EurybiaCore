@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,39 +15,39 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_REVISION_DATA_H
-#define TRINITYCORE_REVISION_DATA_H
+#ifndef EURYBIACORE_REVISION_DATA_H
+#define EURYBIACORE_REVISION_DATA_H
 
 // Git commit information
-#define TRINITY_GIT_COMMIT_HASH     "@rev_hash@"
-#define TRINITY_GIT_COMMIT_DATE     "@rev_date@"
-#define TRINITY_GIT_COMMIT_BRANCH   R"(@rev_branch@)"
+#define EURYBIA_GIT_COMMIT_HASH     "@rev_hash@"
+#define EURYBIA_GIT_COMMIT_DATE     "@rev_date@"
+#define EURYBIA_GIT_COMMIT_BRANCH   R"(@rev_branch@)"
 
 // Build OS information
-#define TRINITY_BUILD_HOST_SYSTEM                   R"(@TRINITY_BUILD_HOST_SYSTEM@)"
-#define TRINITY_BUILD_HOST_SYSTEM_VERSION           R"(@TRINITY_BUILD_HOST_SYSTEM_RELEASE@)"
-#cmakedefine TRINITY_BUILD_HOST_DISTRO_NAME              R"(@TRINITY_BUILD_HOST_DISTRO_NAME@)"
-#cmakedefine TRINITY_BUILD_HOST_DISTRO_VERSION_ID        R"(@TRINITY_BUILD_HOST_DISTRO_VERSION_ID@)"
+#define EURYBIA_BUILD_HOST_SYSTEM                   R"(@EURYBIA_BUILD_HOST_SYSTEM@)"
+#define EURYBIA_BUILD_HOST_SYSTEM_VERSION           R"(@EURYBIA_BUILD_HOST_SYSTEM_RELEASE@)"
+#cmakedefine EURYBIA_BUILD_HOST_DISTRO_NAME              R"(@EURYBIA_BUILD_HOST_DISTRO_NAME@)"
+#cmakedefine EURYBIA_BUILD_HOST_DISTRO_VERSION_ID        R"(@EURYBIA_BUILD_HOST_DISTRO_VERSION_ID@)"
 
 // Build target information
-#define TRINITY_BUILD_PROCESSOR     R"(@CMAKE_SYSTEM_PROCESSOR@)"
+#define EURYBIA_BUILD_PROCESSOR     R"(@CMAKE_SYSTEM_PROCESSOR@)"
 
 // CMake build information
-#define TRINITY_BUILD_CMAKE_COMMAND             R"(@CMAKE_COMMAND@)"
-#define TRINITY_BUILD_CMAKE_VERSION             R"(@CMAKE_VERSION@)"
-#define TRINITY_BUILD_CMAKE_SOURCE_DIRECTORY    R"(@CMAKE_SOURCE_DIR@)"
-#define TRINITY_BUILD_CMAKE_BUILD_DIRECTORY     R"(@BUILDDIR@)"
+#define EURYBIA_BUILD_CMAKE_COMMAND             R"(@CMAKE_COMMAND@)"
+#define EURYBIA_BUILD_CMAKE_VERSION             R"(@CMAKE_VERSION@)"
+#define EURYBIA_BUILD_CMAKE_SOURCE_DIRECTORY    R"(@CMAKE_SOURCE_DIR@)"
+#define EURYBIA_BUILD_CMAKE_BUILD_DIRECTORY     R"(@BUILDDIR@)"
 
 // Database updater base information
 #define DATABASE_MYSQL_EXECUTABLE   R"(@MYSQL_EXECUTABLE@)"
 #define DATABASE_FULL_DATABASE      "TDB_full_world_335.26091_2026_09_09.sql"
 
 // Windows resource defines
-#define TRINITY_COMPANYNAME_STR         "TrinityCore Developers"
-#define TRINITY_LEGALCOPYRIGHT_STR      "(c)2008-@rev_year@ TrinityCore"
-#define TRINITY_FILEVERSION             0,0,0
-#define TRINITY_FILEVERSION_STR         "@rev_hash@ @rev_date@ (@rev_branch@ branch)"
-#define TRINITY_PRODUCTVERSION          TRINITY_FILEVERSION
-#define TRINITY_PRODUCTVERSION_STR      TRINITY_FILEVERSION_STR
+#define EURYBIA_COMPANYNAME_STR         "EurybiaCore Developers"
+#define EURYBIA_LEGALCOPYRIGHT_STR      "(c)2008-@rev_year@ EurybiaCore"
+#define EURYBIA_FILEVERSION             0,0,0
+#define EURYBIA_FILEVERSION_STR         "@rev_hash@ @rev_date@ (@rev_branch@ branch)"
+#define EURYBIA_PRODUCTVERSION          EURYBIA_FILEVERSION
+#define EURYBIA_PRODUCTVERSION_STR      EURYBIA_FILEVERSION_STR
 
-#endif // TRINITYCORE_REVISION_DATA_H
+#endif // EURYBIACORE_REVISION_DATA_H

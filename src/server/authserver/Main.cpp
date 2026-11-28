@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -54,19 +54,19 @@ using boost::asio::ip::tcp;
 using namespace boost::program_options;
 namespace fs = boost::filesystem;
 
-#ifndef _TRINITY_REALM_CONFIG
-# define _TRINITY_REALM_CONFIG  "authserver.conf"
+#ifndef _EURYBIA_REALM_CONFIG
+# define _EURYBIA_REALM_CONFIG  "authserver.conf"
 #endif
-#ifndef _TRINITY_REALM_CONFIG_DIR
-    #define _TRINITY_REALM_CONFIG_DIR "authserver.conf.d"
+#ifndef _EURYBIA_REALM_CONFIG_DIR
+    #define _EURYBIA_REALM_CONFIG_DIR "authserver.conf.d"
 #endif
 
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
 #include "ServiceWin32.h"
 #include <tchar.h>
 TCHAR serviceName[] = _T("authserver");
-TCHAR serviceLongName[] = _T("TrinityCore auth service");
-TCHAR serviceDescription[] = _T("TrinityCore World of Warcraft emulator auth service");
+TCHAR serviceLongName[] = _T("EurybiaCore auth service");
+TCHAR serviceDescription[] = _T("EurybiaCore World of Warcraft emulator auth service");
 /*
 * -1 - not in service mode
 *  0 - stopped
@@ -75,41 +75,41 @@ TCHAR serviceDescription[] = _T("TrinityCore World of Warcraft emulator auth ser
 */
 int m_ServiceStatus = -1;
 
-void ServiceStatusWatcher(std::weak_ptr<Trinity::Asio::DeadlineTimer> serviceStatusWatchTimerRef, std::weak_ptr<Trinity::Asio::IoContext> ioContextRef, boost::system::error_code const& error);
+void ServiceStatusWatcher(std::weak_ptr<Eurybia::Asio::DeadlineTimer> serviceStatusWatchTimerRef, std::weak_ptr<Eurybia::Asio::IoContext> ioContextRef, boost::system::error_code const& error);
 #endif
 
 bool StartDB();
 void StopDB();
-void SignalHandler(std::weak_ptr<Trinity::Asio::IoContext> ioContextRef, boost::system::error_code const& error, int signalNumber);
-void KeepDatabaseAliveHandler(std::weak_ptr<Trinity::Asio::DeadlineTimer> dbPingTimerRef, int32 dbPingInterval, boost::system::error_code const& error);
-void BanExpiryHandler(std::weak_ptr<Trinity::Asio::DeadlineTimer> banExpiryCheckTimerRef, int32 banExpiryCheckInterval, boost::system::error_code const& error);
+void SignalHandler(std::weak_ptr<Eurybia::Asio::IoContext> ioContextRef, boost::system::error_code const& error, int signalNumber);
+void KeepDatabaseAliveHandler(std::weak_ptr<Eurybia::Asio::DeadlineTimer> dbPingTimerRef, int32 dbPingInterval, boost::system::error_code const& error);
+void BanExpiryHandler(std::weak_ptr<Eurybia::Asio::DeadlineTimer> banExpiryCheckTimerRef, int32 banExpiryCheckInterval, boost::system::error_code const& error);
 variables_map GetConsoleArguments(int argc, char** argv, fs::path& configFile, fs::path& configDir, std::string& winServiceAction);
 
 int main(int argc, char** argv)
 {
-    Trinity::Impl::CurrentServerProcessHolder::_type = SERVER_PROCESS_AUTHSERVER;
-    signal(SIGABRT, &Trinity::AbortHandler);
+    Eurybia::Impl::CurrentServerProcessHolder::_type = SERVER_PROCESS_AUTHSERVER;
+    signal(SIGABRT, &Eurybia::AbortHandler);
 
-    Trinity::VerifyOsVersion();
+    Eurybia::VerifyOsVersion();
 
-    Trinity::Locale::Init();
+    Eurybia::Locale::Init();
 
-    auto configFile = fs::absolute(_TRINITY_REALM_CONFIG);
-    auto configDir  = fs::absolute(_TRINITY_REALM_CONFIG_DIR);
+    auto configFile = fs::absolute(_EURYBIA_REALM_CONFIG);
+    auto configDir  = fs::absolute(_EURYBIA_REALM_CONFIG_DIR);
     std::string winServiceAction;
     auto vm = GetConsoleArguments(argc, argv, configFile, configDir, winServiceAction);
     // exit if help or version is enabled
     if (vm.count("help") || vm.count("version"))
         return 0;
 
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
-    Trinity::Service::Init(serviceLongName, serviceName, serviceDescription, &main, &m_ServiceStatus);
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
+    Eurybia::Service::Init(serviceLongName, serviceName, serviceDescription, &main, &m_ServiceStatus);
     if (winServiceAction == "install")
-        return Trinity::Service::Install();
+        return Eurybia::Service::Install();
     if (winServiceAction == "uninstall")
-        return Trinity::Service::Uninstall();
+        return Eurybia::Service::Uninstall();
     if (winServiceAction == "run")
-        return Trinity::Service::Run();
+        return Eurybia::Service::Run();
 #endif
 
     std::string configError;
@@ -140,21 +140,21 @@ int main(int argc, char** argv)
     sLog->RegisterAppender<AppenderDB>();
     sLog->Initialize(nullptr);
 
-    Trinity::Banner::Show("authserver",
+    Eurybia::Banner::Show("authserver",
         [](char const* text)
         {
-            TC_LOG_INFO("server.authserver", "{}", text);
+            EC_LOG_INFO("server.authserver", "{}", text);
         },
         []()
         {
-            TC_LOG_INFO("server.authserver", "Using configuration file {}.", sConfigMgr->GetFilename());
-            TC_LOG_INFO("server.authserver", "Using SSL version: {} (library: {})", OPENSSL_VERSION_TEXT, OpenSSL_version(OPENSSL_VERSION));
-            TC_LOG_INFO("server.authserver", "Using Boost version: {}.{}.{}", BOOST_VERSION / 100000, BOOST_VERSION / 100 % 1000, BOOST_VERSION % 100);
+            EC_LOG_INFO("server.authserver", "Using configuration file {}.", sConfigMgr->GetFilename());
+            EC_LOG_INFO("server.authserver", "Using SSL version: {} (library: {})", OPENSSL_VERSION_TEXT, OpenSSL_version(OPENSSL_VERSION));
+            EC_LOG_INFO("server.authserver", "Using Boost version: {}.{}.{}", BOOST_VERSION / 100000, BOOST_VERSION / 100 % 1000, BOOST_VERSION % 100);
         }
     );
 
     for (std::string const& key : overriddenKeys)
-        TC_LOG_INFO("server.authserver", "Configuration field '{}' was overridden with environment variable.", key);
+        EC_LOG_INFO("server.authserver", "Configuration field '{}' was overridden with environment variable.", key);
 
     OpenSSLCrypto::threadsSetup(boost::dll::program_location().remove_filename());
 
@@ -165,10 +165,10 @@ int main(int argc, char** argv)
     if (!pidFile.empty())
     {
         if (uint32 pid = CreatePIDFile(pidFile))
-            TC_LOG_INFO("server.authserver", "Daemon PID: {}\n", pid);
+            EC_LOG_INFO("server.authserver", "Daemon PID: {}\n", pid);
         else
         {
-            TC_LOG_ERROR("server.authserver", "Cannot create PID file {}.\n", pidFile);
+            EC_LOG_ERROR("server.authserver", "Cannot create PID file {}.\n", pidFile);
             return 1;
         }
     }
@@ -187,7 +187,7 @@ int main(int argc, char** argv)
     // Load IP Location Database
     sIPLocation->Load();
 
-    std::shared_ptr<Trinity::Asio::IoContext> ioContext = std::make_shared<Trinity::Asio::IoContext>();
+    std::shared_ptr<Eurybia::Asio::IoContext> ioContext = std::make_shared<Eurybia::Asio::IoContext>();
 
     // Get the list of realms for the server
     sRealmList->Initialize(*ioContext, sConfigMgr->GetIntDefault("RealmsStateUpdateDelay", 20));
@@ -198,7 +198,7 @@ int main(int argc, char** argv)
     int32 port = sConfigMgr->GetIntDefault("RealmServerPort", 3724);
     if (port < 0 || port > 0xFFFF)
     {
-        TC_LOG_ERROR("server.authserver", "Specified port out of allowed range (1-65535)");
+        EC_LOG_ERROR("server.authserver", "Specified port out of allowed range (1-65535)");
         return 1;
     }
 
@@ -206,7 +206,7 @@ int main(int argc, char** argv)
 
     if (!sAuthSocketMgr.StartNetwork(*ioContext, bindIp, port))
     {
-        TC_LOG_ERROR("server.authserver", "Failed to initialize network");
+        EC_LOG_ERROR("server.authserver", "Failed to initialize network");
         return 1;
     }
 
@@ -214,34 +214,34 @@ int main(int argc, char** argv)
 
     // Set signal handlers
     boost::asio::signal_set signals(*ioContext, SIGINT, SIGTERM);
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
     signals.add(SIGBREAK);
 #endif
-    signals.async_wait(std::bind(&SignalHandler, std::weak_ptr<Trinity::Asio::IoContext>(ioContext), std::placeholders::_1, std::placeholders::_2));
+    signals.async_wait(std::bind(&SignalHandler, std::weak_ptr<Eurybia::Asio::IoContext>(ioContext), std::placeholders::_1, std::placeholders::_2));
 
     // Set process priority according to configuration settings
     SetProcessPriority("server.authserver", sConfigMgr->GetIntDefault(CONFIG_PROCESSOR_AFFINITY, 0), sConfigMgr->GetBoolDefault(CONFIG_HIGH_PRIORITY, false));
 
     // Enabled a timed callback for handling the database keep alive ping
     int32 dbPingInterval = sConfigMgr->GetIntDefault("MaxPingTime", 30);
-    std::shared_ptr<Trinity::Asio::DeadlineTimer> dbPingTimer = std::make_shared<Trinity::Asio::DeadlineTimer>(*ioContext);
+    std::shared_ptr<Eurybia::Asio::DeadlineTimer> dbPingTimer = std::make_shared<Eurybia::Asio::DeadlineTimer>(*ioContext);
     dbPingTimer->expires_after(std::chrono::minutes(dbPingInterval));
-    dbPingTimer->async_wait(std::bind(&KeepDatabaseAliveHandler, std::weak_ptr<Trinity::Asio::DeadlineTimer>(dbPingTimer), dbPingInterval, std::placeholders::_1));
+    dbPingTimer->async_wait(std::bind(&KeepDatabaseAliveHandler, std::weak_ptr<Eurybia::Asio::DeadlineTimer>(dbPingTimer), dbPingInterval, std::placeholders::_1));
 
     int32 banExpiryCheckInterval = sConfigMgr->GetIntDefault("BanExpiryCheckInterval", 60);
-    std::shared_ptr<Trinity::Asio::DeadlineTimer> banExpiryCheckTimer = std::make_shared<Trinity::Asio::DeadlineTimer>(*ioContext);
+    std::shared_ptr<Eurybia::Asio::DeadlineTimer> banExpiryCheckTimer = std::make_shared<Eurybia::Asio::DeadlineTimer>(*ioContext);
     banExpiryCheckTimer->expires_after(std::chrono::seconds(banExpiryCheckInterval));
-    banExpiryCheckTimer->async_wait(std::bind(&BanExpiryHandler, std::weak_ptr<Trinity::Asio::DeadlineTimer>(banExpiryCheckTimer), banExpiryCheckInterval, std::placeholders::_1));
+    banExpiryCheckTimer->async_wait(std::bind(&BanExpiryHandler, std::weak_ptr<Eurybia::Asio::DeadlineTimer>(banExpiryCheckTimer), banExpiryCheckInterval, std::placeholders::_1));
 
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
-    std::shared_ptr<Trinity::Asio::DeadlineTimer> serviceStatusWatchTimer;
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
+    std::shared_ptr<Eurybia::Asio::DeadlineTimer> serviceStatusWatchTimer;
     if (m_ServiceStatus != -1)
     {
-        serviceStatusWatchTimer = std::make_shared<Trinity::Asio::DeadlineTimer>(*ioContext);
+        serviceStatusWatchTimer = std::make_shared<Eurybia::Asio::DeadlineTimer>(*ioContext);
         serviceStatusWatchTimer->expires_after(1s);
         serviceStatusWatchTimer->async_wait(std::bind(&ServiceStatusWatcher,
-            std::weak_ptr<Trinity::Asio::DeadlineTimer>(serviceStatusWatchTimer),
-            std::weak_ptr<Trinity::Asio::IoContext>(ioContext),
+            std::weak_ptr<Eurybia::Asio::DeadlineTimer>(serviceStatusWatchTimer),
+            std::weak_ptr<Eurybia::Asio::IoContext>(ioContext),
             std::placeholders::_1));
     }
 #endif
@@ -252,7 +252,7 @@ int main(int argc, char** argv)
     banExpiryCheckTimer->cancel();
     dbPingTimer->cancel();
 
-    TC_LOG_INFO("server.authserver", "Halting process...");
+    EC_LOG_INFO("server.authserver", "Halting process...");
 
     signals.cancel();
 
@@ -274,7 +274,7 @@ bool StartDB()
     if (!loader.Load())
         return false;
 
-    TC_LOG_INFO("server.authserver", "Started auth database connection pool.");
+    EC_LOG_INFO("server.authserver", "Started auth database connection pool.");
     sLog->SetRealmId(0); // Enables DB appenders when realm is set.
     return true;
 }
@@ -286,20 +286,20 @@ void StopDB()
     MySQL::Library_End();
 }
 
-void SignalHandler(std::weak_ptr<Trinity::Asio::IoContext> ioContextRef, boost::system::error_code const& error, int /*signalNumber*/)
+void SignalHandler(std::weak_ptr<Eurybia::Asio::IoContext> ioContextRef, boost::system::error_code const& error, int /*signalNumber*/)
 {
     if (!error)
-        if (std::shared_ptr<Trinity::Asio::IoContext> ioContext = ioContextRef.lock())
+        if (std::shared_ptr<Eurybia::Asio::IoContext> ioContext = ioContextRef.lock())
             ioContext->stop();
 }
 
-void KeepDatabaseAliveHandler(std::weak_ptr<Trinity::Asio::DeadlineTimer> dbPingTimerRef, int32 dbPingInterval, boost::system::error_code const& error)
+void KeepDatabaseAliveHandler(std::weak_ptr<Eurybia::Asio::DeadlineTimer> dbPingTimerRef, int32 dbPingInterval, boost::system::error_code const& error)
 {
     if (!error)
     {
-        if (std::shared_ptr<Trinity::Asio::DeadlineTimer> dbPingTimer = dbPingTimerRef.lock())
+        if (std::shared_ptr<Eurybia::Asio::DeadlineTimer> dbPingTimer = dbPingTimerRef.lock())
         {
-            TC_LOG_DEBUG("sql.driver", "Ping MySQL to keep connection alive");
+            EC_LOG_DEBUG("sql.driver", "Ping MySQL to keep connection alive");
             LoginDatabase.KeepAlive();
 
             dbPingTimer->expires_after(std::chrono::minutes(dbPingInterval));
@@ -308,11 +308,11 @@ void KeepDatabaseAliveHandler(std::weak_ptr<Trinity::Asio::DeadlineTimer> dbPing
     }
 }
 
-void BanExpiryHandler(std::weak_ptr<Trinity::Asio::DeadlineTimer> banExpiryCheckTimerRef, int32 banExpiryCheckInterval, boost::system::error_code const& error)
+void BanExpiryHandler(std::weak_ptr<Eurybia::Asio::DeadlineTimer> banExpiryCheckTimerRef, int32 banExpiryCheckInterval, boost::system::error_code const& error)
 {
     if (!error)
     {
-        if (std::shared_ptr<Trinity::Asio::DeadlineTimer> banExpiryCheckTimer = banExpiryCheckTimerRef.lock())
+        if (std::shared_ptr<Eurybia::Asio::DeadlineTimer> banExpiryCheckTimer = banExpiryCheckTimerRef.lock())
         {
             LoginDatabase.Execute(LoginDatabase.GetPreparedStatement(LOGIN_DEL_EXPIRED_IP_BANS));
             LoginDatabase.Execute(LoginDatabase.GetPreparedStatement(LOGIN_UPD_EXPIRED_ACCOUNT_BANS));
@@ -323,16 +323,16 @@ void BanExpiryHandler(std::weak_ptr<Trinity::Asio::DeadlineTimer> banExpiryCheck
     }
 }
 
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
-void ServiceStatusWatcher(std::weak_ptr<Trinity::Asio::DeadlineTimer> serviceStatusWatchTimerRef, std::weak_ptr<Trinity::Asio::IoContext> ioContextRef, boost::system::error_code const& error)
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
+void ServiceStatusWatcher(std::weak_ptr<Eurybia::Asio::DeadlineTimer> serviceStatusWatchTimerRef, std::weak_ptr<Eurybia::Asio::IoContext> ioContextRef, boost::system::error_code const& error)
 {
     if (!error)
     {
-        if (std::shared_ptr<Trinity::Asio::IoContext> ioContext = ioContextRef.lock())
+        if (std::shared_ptr<Eurybia::Asio::IoContext> ioContext = ioContextRef.lock())
         {
             if (m_ServiceStatus == 0)
                 ioContext->stop();
-            else if (std::shared_ptr<Trinity::Asio::DeadlineTimer> serviceStatusWatchTimer = serviceStatusWatchTimerRef.lock())
+            else if (std::shared_ptr<Eurybia::Asio::DeadlineTimer> serviceStatusWatchTimer = serviceStatusWatchTimerRef.lock())
             {
                 serviceStatusWatchTimer->expires_after(1s);
                 serviceStatusWatchTimer->async_wait(std::bind(&ServiceStatusWatcher, serviceStatusWatchTimerRef, ioContextRef, std::placeholders::_1));
@@ -348,13 +348,13 @@ variables_map GetConsoleArguments(int argc, char** argv, fs::path& configFile, f
     all.add_options()
         ("help,h", "print usage message")
         ("version,v", "print version build info")
-        ("config,c", value<fs::path>(&configFile)->default_value(fs::absolute(_TRINITY_REALM_CONFIG)),
+        ("config,c", value<fs::path>(&configFile)->default_value(fs::absolute(_EURYBIA_REALM_CONFIG)),
                      "use <arg> as configuration file")
-        ("config-dir,cd", value<fs::path>(&configDir)->default_value(fs::absolute(_TRINITY_REALM_CONFIG_DIR)),
+        ("config-dir,cd", value<fs::path>(&configDir)->default_value(fs::absolute(_EURYBIA_REALM_CONFIG_DIR)),
             "use <arg> as directory with additional config files")
         ("update-databases-only,u", "updates databases only")
         ;
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
     options_description win("Windows platform specific options");
     win.add_options()
         ("service,s", value<std::string>(&winServiceAction)->default_value(""), "Windows service options: [install | uninstall]")
@@ -381,7 +381,7 @@ variables_map GetConsoleArguments(int argc, char** argv, fs::path& configFile, f
     return variablesMap;
 }
 
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
 #include "WheatyExceptionReport.h"
 // must be at end of file because of init_seg pragma
 INIT_CRASH_HANDLER();

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_LOOTMGR_H
-#define TRINITY_LOOTMGR_H
+#ifndef EURYBIA_LOOTMGR_H
+#define EURYBIA_LOOTMGR_H
 
 #include "Define.h"
 #include "ConditionMgr.h"
@@ -31,7 +31,7 @@ class Player;
 struct Loot;
 struct LootItem;
 
-struct TC_GAME_API LootStoreItem
+struct EC_GAME_API LootStoreItem
 {
     uint32 itemid;                                         // id of the item
     uint32 reference;                                      // referenced TemplateleId
@@ -59,7 +59,7 @@ typedef std::unordered_map<uint32, LootTemplate*> LootTemplateMap;
 
 typedef std::set<uint32> LootIdSet;
 
-class TC_GAME_API LootStore
+class EC_GAME_API LootStore
 {
     public:
         explicit LootStore(char const* name, char const* entryName, bool ratesAllowed)
@@ -95,7 +95,7 @@ class TC_GAME_API LootStore
         bool m_ratesAllowed;
 };
 
-class TC_GAME_API LootTemplate
+class EC_GAME_API LootTemplate
 {
     class LootGroup;                                       // A set of loot definitions for items (refs are not allowed inside)
     typedef std::vector<LootGroup*> LootGroups;
@@ -133,33 +133,33 @@ class TC_GAME_API LootTemplate
 
 //=====================================================
 
-TC_GAME_API extern LootStore LootTemplates_Creature;
-TC_GAME_API extern LootStore LootTemplates_Fishing;
-TC_GAME_API extern LootStore LootTemplates_Gameobject;
-TC_GAME_API extern LootStore LootTemplates_Item;
-TC_GAME_API extern LootStore LootTemplates_Mail;
-TC_GAME_API extern LootStore LootTemplates_Milling;
-TC_GAME_API extern LootStore LootTemplates_Pickpocketing;
-TC_GAME_API extern LootStore LootTemplates_Reference;
-TC_GAME_API extern LootStore LootTemplates_Skinning;
-TC_GAME_API extern LootStore LootTemplates_Disenchant;
-TC_GAME_API extern LootStore LootTemplates_Prospecting;
-TC_GAME_API extern LootStore LootTemplates_Spell;
+EC_GAME_API extern LootStore LootTemplates_Creature;
+EC_GAME_API extern LootStore LootTemplates_Fishing;
+EC_GAME_API extern LootStore LootTemplates_Gameobject;
+EC_GAME_API extern LootStore LootTemplates_Item;
+EC_GAME_API extern LootStore LootTemplates_Mail;
+EC_GAME_API extern LootStore LootTemplates_Milling;
+EC_GAME_API extern LootStore LootTemplates_Pickpocketing;
+EC_GAME_API extern LootStore LootTemplates_Reference;
+EC_GAME_API extern LootStore LootTemplates_Skinning;
+EC_GAME_API extern LootStore LootTemplates_Disenchant;
+EC_GAME_API extern LootStore LootTemplates_Prospecting;
+EC_GAME_API extern LootStore LootTemplates_Spell;
 
-TC_GAME_API void LoadLootTemplates_Creature();
-TC_GAME_API void LoadLootTemplates_Fishing();
-TC_GAME_API void LoadLootTemplates_Gameobject();
-TC_GAME_API void LoadLootTemplates_Item();
-TC_GAME_API void LoadLootTemplates_Mail();
-TC_GAME_API void LoadLootTemplates_Milling();
-TC_GAME_API void LoadLootTemplates_Pickpocketing();
-TC_GAME_API void LoadLootTemplates_Skinning();
-TC_GAME_API void LoadLootTemplates_Disenchant();
-TC_GAME_API void LoadLootTemplates_Prospecting();
+EC_GAME_API void LoadLootTemplates_Creature();
+EC_GAME_API void LoadLootTemplates_Fishing();
+EC_GAME_API void LoadLootTemplates_Gameobject();
+EC_GAME_API void LoadLootTemplates_Item();
+EC_GAME_API void LoadLootTemplates_Mail();
+EC_GAME_API void LoadLootTemplates_Milling();
+EC_GAME_API void LoadLootTemplates_Pickpocketing();
+EC_GAME_API void LoadLootTemplates_Skinning();
+EC_GAME_API void LoadLootTemplates_Disenchant();
+EC_GAME_API void LoadLootTemplates_Prospecting();
 
-TC_GAME_API void LoadLootTemplates_Spell();
-TC_GAME_API void LoadLootTemplates_Reference();
+EC_GAME_API void LoadLootTemplates_Spell();
+EC_GAME_API void LoadLootTemplates_Reference();
 
-TC_GAME_API void LoadLootTables();
+EC_GAME_API void LoadLootTables();
 
 #endif

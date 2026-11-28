@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_SPELL_PACKETS_H
-#define TRINITYCORE_SPELL_PACKETS_H
+#ifndef EURYBIACORE_SPELL_PACKETS_H
+#define EURYBIACORE_SPELL_PACKETS_H
 
 #include "MovementInfo.h"
 #include "ObjectGuid.h"
@@ -371,7 +371,7 @@ namespace WorldPackets
             uint8 CastID    = 0;
         };
 
-        class TC_GAME_API CastFailed final : public ServerPacket
+        class EC_GAME_API CastFailed final : public ServerPacket
         {
         public:
             explicit CastFailed() : ServerPacket(SMSG_CAST_FAILED, 1 + 4 + 1 + 4 + 4) { }
@@ -385,7 +385,7 @@ namespace WorldPackets
             Optional<int32> FailedArg2;
         };
 
-        class TC_GAME_API PetCastFailed final : public ServerPacket
+        class EC_GAME_API PetCastFailed final : public ServerPacket
         {
         public:
             explicit PetCastFailed() : ServerPacket(SMSG_PET_CAST_FAILED, 1 + 4 + 1 + 4 + 4) { }
@@ -406,7 +406,7 @@ namespace WorldPackets
             int32 ModifierValue = 0;
         };
 
-        class TC_GAME_API SetSpellModifier final : public ServerPacket
+        class EC_GAME_API SetSpellModifier final : public ServerPacket
         {
         public:
             explicit SetSpellModifier(OpcodeServer opcode) : ServerPacket(opcode, 1 + 1 + 4) { }
@@ -470,7 +470,7 @@ namespace WorldPackets
             uint32 ForcedCooldown = 0;
         };
 
-        class TC_GAME_API SpellCooldown : public ServerPacket
+        class EC_GAME_API SpellCooldown : public ServerPacket
         {
         public:
             explicit SpellCooldown() : ServerPacket(SMSG_SPELL_COOLDOWN, 8 + 1 + 4 + 4) { }
@@ -554,4 +554,4 @@ namespace WorldPackets
     }
 }
 
-#endif // TRINITYCORE_SPELL_PACKETS_H
+#endif // EURYBIACORE_SPELL_PACKETS_H

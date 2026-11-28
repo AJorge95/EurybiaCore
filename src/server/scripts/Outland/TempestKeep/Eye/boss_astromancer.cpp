@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -256,9 +256,9 @@ struct boss_high_astromancer_solarian : public BossAI
                     break;
                 case EVENT_SPLIT_2:
                     _spotlightsGuidVector.clear();
-                    DoCastSelf(Trinity::Containers::SelectRandomContainerElement(SplitSmallRadiusSpells));
-                    DoCastSelf(Trinity::Containers::SelectRandomContainerElement(SplitLargeRadiusSpells1));
-                    DoCastSelf(Trinity::Containers::SelectRandomContainerElement(SplitLargeRadiusSpells2));
+                    DoCastSelf(Eurybia::Containers::SelectRandomContainerElement(SplitSmallRadiusSpells));
+                    DoCastSelf(Eurybia::Containers::SelectRandomContainerElement(SplitLargeRadiusSpells1));
+                    DoCastSelf(Eurybia::Containers::SelectRandomContainerElement(SplitLargeRadiusSpells2));
                     events.ScheduleEvent(EVENT_SPLIT_3, 1s);
                     break;
                 case EVENT_SPLIT_3:
@@ -280,7 +280,7 @@ struct boss_high_astromancer_solarian : public BossAI
                     // We become visible here because otherwise spell below will not hit Solarian
                     me->SetVisible(true);
 
-                    Trinity::Containers::RandomShuffle(_spotlightsGuidVector);
+                    Eurybia::Containers::RandomShuffle(_spotlightsGuidVector);
 
                     for (std::size_t i = 0; i < _spotlightsGuidVector.size() && i < SpotlightSummonSpells.size(); ++i)
                         if (Creature* spotlight = ObjectAccessor::GetCreature(*me, _spotlightsGuidVector[i]))

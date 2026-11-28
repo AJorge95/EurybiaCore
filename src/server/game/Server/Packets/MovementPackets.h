@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_MOVEMENT_PACKETS_H
-#define TRINITYCORE_MOVEMENT_PACKETS_H
+#ifndef EURYBIACORE_MOVEMENT_PACKETS_H
+#define EURYBIACORE_MOVEMENT_PACKETS_H
 
 #include "Packet.h"
 #include "MovementInfo.h"
@@ -48,7 +48,7 @@ namespace WorldPackets
             MovementInfo Status;
         };
 
-        class TC_GAME_API MoveUpdate final : public ServerPacket
+        class EC_GAME_API MoveUpdate final : public ServerPacket
         {
         public:
             explicit MoveUpdate(OpcodeServer opcode = MSG_MOVE_HEARTBEAT) : ServerPacket(opcode, 100) { }
@@ -292,4 +292,4 @@ namespace WorldPackets
 ByteBuffer& operator<<(ByteBuffer& data, MovementInfo const& movementInfo);
 ByteBuffer& operator>>(ByteBuffer& data, MovementInfo& movementInfo);
 
-#endif // TRINITYCORE_MOVEMENT_PACKETS_H
+#endif // EURYBIACORE_MOVEMENT_PACKETS_H

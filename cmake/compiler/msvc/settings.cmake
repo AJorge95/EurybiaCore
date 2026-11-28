@@ -4,7 +4,7 @@ set(MSVC_EXPECTED_VERSION_STRING "Microsoft Visual Studio 2022 17.2")
 # This file is also used by compilers that pretend to be MSVC but report their own version number - don't version check them
 if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
   if(CMAKE_CXX_COMPILER_VERSION VERSION_LESS MSVC_EXPECTED_VERSION)
-    message(FATAL_ERROR "MSVC: TrinityCore requires version ${MSVC_EXPECTED_VERSION} (${MSVC_EXPECTED_VERSION_STRING}) to build but found ${CMAKE_CXX_COMPILER_VERSION}")
+    message(FATAL_ERROR "MSVC: EurybiaCore requires version ${MSVC_EXPECTED_VERSION} (${MSVC_EXPECTED_VERSION_STRING}) to build but found ${CMAKE_CXX_COMPILER_VERSION}")
   else()
     message(STATUS "MSVC: Minimum version required is ${MSVC_EXPECTED_VERSION}, found ${CMAKE_CXX_COMPILER_VERSION} - ok!")
   endif()
@@ -19,12 +19,12 @@ string(REGEX REPLACE "/W[0-4]$" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
 string(REGEX REPLACE "/W[0-4] " "" CMAKE_C_FLAGS "${CMAKE_C_FLAGS}")
 string(REGEX REPLACE "/W[0-4]$" "" CMAKE_C_FLAGS "${CMAKE_C_FLAGS}")
 
-target_compile_options(trinity-warning-interface
+target_compile_options(eurybia-warning-interface
   INTERFACE
     /W3)
 
 # disable permissive mode to make msvc more eager to reject code that other compilers don't already accept
-target_compile_options(trinity-compile-option-interface
+target_compile_options(eurybia-compile-option-interface
   INTERFACE
     /permissive-
     /utf-8)
@@ -34,7 +34,7 @@ if(PLATFORM EQUAL 32)
   set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} /LARGEADDRESSAWARE")
   message(STATUS "MSVC: Enabled large address awareness")
 
-  target_compile_options(trinity-compile-option-interface
+  target_compile_options(eurybia-compile-option-interface
     INTERFACE
       /arch:SSE2)
   message(STATUS "MSVC: Enabled SSE2 support")
@@ -45,20 +45,20 @@ endif()
 
 if("${CMAKE_MAKE_PROGRAM}" MATCHES "MSBuild")
   # multithreaded compiling on VS
-  target_compile_options(trinity-compile-option-interface
+  target_compile_options(eurybia-compile-option-interface
     INTERFACE
       /MP)
 else()
   # Forces writes to the PDB file to be serialized through mspdbsrv.exe (/FS)
   # Enable faster PDB generation in parallel builds by minimizing RPC calls to mspdbsrv.exe (/Zf)
-  target_compile_options(trinity-compile-option-interface
+  target_compile_options(eurybia-compile-option-interface
     INTERFACE
       $<$<CONFIG:Debug,RelWithDebInfo>:/FS /Zf>)
 endif()
 
 if((PLATFORM EQUAL 64) OR (NOT CMAKE_CXX_COMPILER_VERSION VERSION_LESS 19.0.23026.0) OR BUILD_SHARED_LIBS)
   # Enable extended object support
-  target_compile_options(trinity-compile-option-interface
+  target_compile_options(eurybia-compile-option-interface
     INTERFACE
       /bigobj)
 
@@ -66,7 +66,7 @@ if((PLATFORM EQUAL 64) OR (NOT CMAKE_CXX_COMPILER_VERSION VERSION_LESS 19.0.2302
 endif()
 
 if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
-  target_compile_options(trinity-compile-option-interface
+  target_compile_options(eurybia-compile-option-interface
     INTERFACE
       /Zc:__cplusplus   # Enable updated __cplusplus macro value
       /Zc:preprocessor  # Enable preprocessor conformance mode
@@ -75,37 +75,37 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
 endif()
 
 # Define _CRT_SECURE_CPP_OVERLOAD_STANDARD_NAMES - eliminates the warning by changing the strcpy call to strcpy_s, which prevents buffer overruns
-target_compile_definitions(trinity-compile-option-interface
+target_compile_definitions(eurybia-compile-option-interface
   INTERFACE
     _CRT_SECURE_CPP_OVERLOAD_STANDARD_NAMES)
 message(STATUS "MSVC: Overloaded standard names")
 
 # Ignore warnings about older, less secure functions
-target_compile_definitions(trinity-compile-option-interface
+target_compile_definitions(eurybia-compile-option-interface
   INTERFACE
     _CRT_SECURE_NO_WARNINGS)
 message(STATUS "MSVC: Disabled NON-SECURE warnings")
 
 # Ignore warnings about POSIX deprecation
-target_compile_definitions(trinity-compile-option-interface
+target_compile_definitions(eurybia-compile-option-interface
   INTERFACE
     _CRT_NONSTDC_NO_WARNINGS)
 
 # Force math constants like M_PI to be available
-target_compile_definitions(trinity-compile-option-interface
+target_compile_definitions(eurybia-compile-option-interface
   INTERFACE
     _USE_MATH_DEFINES)
 
 message(STATUS "MSVC: Disabled POSIX warnings")
 
 # Ignore specific warnings
-target_compile_options(trinity-compile-option-interface
+target_compile_options(eurybia-compile-option-interface
   INTERFACE
     /wd4351  # C4351: new behavior: elements of array 'x' will be default initialized
     /wd4091) # C4091: 'typedef ': ignored on left of '' when no variable is declared
 
 if(NOT WITH_WARNINGS)
-  target_compile_options(trinity-compile-option-interface
+  target_compile_options(eurybia-compile-option-interface
     INTERFACE
       /wd4996  # C4996 deprecation
       /wd4985  # C4985 'symbol-name': attributes not present on previous declaration.
@@ -118,7 +118,7 @@ if(NOT WITH_WARNINGS)
 endif()
 
 if(BUILD_SHARED_LIBS)
-  target_compile_options(trinity-compile-option-interface
+  target_compile_options(eurybia-compile-option-interface
     INTERFACE
       /wd4251  # C4251: needs to have dll-interface to be used by clients of class '...'
       /wd4275) # C4275: non dll-interface class ...' used as base for dll-interface class '...'
@@ -127,7 +127,7 @@ if(BUILD_SHARED_LIBS)
 endif()
 
 # Move some warnings that are enabled for other compilers from level 4 to level 3 and enable some warnings which are off by default
-target_compile_options(trinity-compile-option-interface
+target_compile_options(eurybia-compile-option-interface
   INTERFACE
     /w15038  # C5038: data member 'member1' will be initialized after data member 'member2'
     /w34100  # C4100: 'identifier' : unreferenced formal parameter
@@ -139,18 +139,18 @@ target_compile_options(trinity-compile-option-interface
 # Enable and treat as errors the following warnings to easily detect virtual function signature failures:
 # 'function' : member function does not override any base class virtual member function
 # 'virtual_function' : no override available for virtual member function from base 'class'; function is hidden
-target_compile_options(trinity-compile-option-interface
+target_compile_options(eurybia-compile-option-interface
   INTERFACE
     /we4263
     /we4264)
 
 if(ASAN)
-  target_compile_definitions(trinity-compile-option-interface
+  target_compile_definitions(eurybia-compile-option-interface
     INTERFACE
       _DISABLE_STRING_ANNOTATION
       _DISABLE_VECTOR_ANNOTATION)
 
-  target_compile_options(trinity-compile-option-interface
+  target_compile_options(eurybia-compile-option-interface
     INTERFACE
       /fsanitize=address)
 

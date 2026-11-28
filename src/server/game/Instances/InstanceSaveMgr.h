@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -38,7 +38,7 @@ class Group;
     - player-instance binds for permanent heroic/raid saves
     - group-instance binds (both solo and permanent) cache the player binds for the group leader
 */
-class TC_GAME_API InstanceSave
+class EC_GAME_API InstanceSave
 {
     friend class InstanceSaveManager;
     public:
@@ -144,7 +144,7 @@ class TC_GAME_API InstanceSave
 
 typedef std::unordered_map<std::pair<uint32, Difficulty>, time_t /*resetTime*/> ResetTimeByMapDifficultyMap;
 
-class TC_GAME_API InstanceSaveManager
+class EC_GAME_API InstanceSaveManager
 {
     friend class InstanceSave;
 

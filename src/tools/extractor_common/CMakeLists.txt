@@ -1,4 +1,4 @@
-# This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+# This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
 #
 # This file is free software; as a special exception the author gives
 # unlimited permission to copy and/or distribute it, with or without
@@ -16,7 +16,7 @@ add_library(extractor_common STATIC ${PRIVATE_SOURCES})
 
 target_link_libraries(extractor_common
   PRIVATE
-    trinity-core-interface
+    eurybia-core-interface
   PUBLIC
     mpq
     common)

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -130,7 +130,7 @@ static uint32 GetRandomBossExcept(uint32 exception)
         if (data != exception)
             bossData.emplace_back(data);
 
-    return Trinity::Containers::SelectRandomContainerElement(bossData);
+    return Eurybia::Containers::SelectRandomContainerElement(bossData);
 }
 
 // 23426 - The Illidari Council
@@ -324,13 +324,13 @@ struct boss_gathios_the_shatterer : public IllidariCouncilBossAI
             case EVENT_BLESS:
             {
                 std::list<Unit*> TargetList;
-                Trinity::AnyFriendlyUnitInObjectRangeCheck checker(me, me, 100.0f);
-                Trinity::UnitListSearcher<Trinity::AnyFriendlyUnitInObjectRangeCheck> searcher(me, TargetList, checker);
+                Eurybia::AnyFriendlyUnitInObjectRangeCheck checker(me, me, 100.0f);
+                Eurybia::UnitListSearcher<Eurybia::AnyFriendlyUnitInObjectRangeCheck> searcher(me, TargetList, checker);
                 Cell::VisitAllObjects(me, searcher, 100.0f);
 
                 if (!TargetList.empty())
                 {
-                    Unit* target = Trinity::Containers::SelectRandomContainerElement(TargetList);
+                    Unit* target = Eurybia::Containers::SelectRandomContainerElement(TargetList);
                     DoCast(target, RAND(SPELL_BLESS_PROTECTION, SPELL_BLESS_SPELL_WARDING));
                 }
                 events.Repeat(30s, 45s);

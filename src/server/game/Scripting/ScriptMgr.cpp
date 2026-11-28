@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -287,7 +287,7 @@ public:
     {
         // See if the script is using the same memory as another script. If this happens, it means that
         // someone forgot to allocate new memory for a script.
-        TC_LOG_ERROR("scripts", "Script '{}' has same memory pointer as '{}'.",
+        EC_LOG_ERROR("scripts", "Script '{}' has same memory pointer as '{}'.",
             first->GetName(), second->GetName());
     }
 };
@@ -814,7 +814,7 @@ public:
         else
         {
             // The script exist in the core, but isn't assigned to anything in the database.
-            TC_LOG_ERROR("sql.sql", "Script '{}' exists in the core, but is not referenced by the database!",
+            EC_LOG_ERROR("sql.sql", "Script '{}' exists in the core, but is not referenced by the database!",
                 script->GetName());
 
             // Avoid calling "delete script;" because we are currently in the script constructor
@@ -876,17 +876,17 @@ class ScriptRegistrySwapHooks<CommandScript, Base>
 public:
     void BeforeReleaseContext(std::string const& /*context*/) final override
     {
-        Trinity::ChatCommands::InvalidateCommandMap();
+        Eurybia::ChatCommands::InvalidateCommandMap();
     }
 
     void BeforeSwapContext(bool /*initialize*/) override
     {
-        Trinity::ChatCommands::InvalidateCommandMap();
+        Eurybia::ChatCommands::InvalidateCommandMap();
     }
 
     void BeforeUnload() final override
     {
-        Trinity::ChatCommands::InvalidateCommandMap();
+        Eurybia::ChatCommands::InvalidateCommandMap();
     }
 };
 
@@ -1039,7 +1039,7 @@ void ScriptMgr::Initialize()
 
     LoadDatabase();
 
-    TC_LOG_INFO("server.loading", "Loading C++ scripts");
+    EC_LOG_INFO("server.loading", "Loading C++ scripts");
 
     FillSpellSummary();
 
@@ -1080,10 +1080,10 @@ void ScriptMgr::Initialize()
         if (scriptName.empty())
             continue;
 
-        TC_LOG_ERROR("sql.sql", "Script '{}' is referenced by the database, but does not exist in the core!", scriptName);
+        EC_LOG_ERROR("sql.sql", "Script '{}' is referenced by the database, but does not exist in the core!", scriptName);
     }
 
-    TC_LOG_INFO("server.loading", ">> Loaded {} C++ scripts in {} ms",
+    EC_LOG_INFO("server.loading", ">> Loaded {} C++ scripts in {} ms",
         GetScriptCount(), GetMSTimeDiffToNow(oldMSTime));
 }
 
@@ -1112,7 +1112,7 @@ void ScriptMgr::ReleaseScriptContext(std::string const& context)
 std::shared_ptr<ModuleReference>
     ScriptMgr::AcquireModuleReferenceOfScriptName(std::string const& scriptname) const
 {
-#ifdef TRINITY_API_USE_DYNAMIC_LINKING
+#ifdef EURYBIA_API_USE_DYNAMIC_LINKING
     // Returns the reference to the module of the given scriptname
     return ScriptReloadMgr::AcquireModuleReferenceOfContext(
         sScriptRegistryCompositum->GetScriptContextOfScriptName(scriptname));
@@ -1121,7 +1121,7 @@ std::shared_ptr<ModuleReference>
     // Something went wrong when this function is used in
     // a static linked context.
     WPAbort();
-#endif // #ifndef TRINITY_API_USE_DYNAMIC_LINKING
+#endif // #ifndef EURYBIA_API_USE_DYNAMIC_LINKING
 }
 
 void ScriptMgr::Unload()
@@ -1626,13 +1626,13 @@ OutdoorPvP* ScriptMgr::CreateOutdoorPvP(uint32 scriptId)
     return tmpscript->GetOutdoorPvP();
 }
 
-Trinity::ChatCommands::ChatCommandTable ScriptMgr::GetChatCommands()
+Eurybia::ChatCommands::ChatCommandTable ScriptMgr::GetChatCommands()
 {
-    Trinity::ChatCommands::ChatCommandTable table;
+    Eurybia::ChatCommands::ChatCommandTable table;
 
     FOR_SCRIPTS(CommandScript, itr, end)
     {
-        Trinity::ChatCommands::ChatCommandTable cmds = itr->second->GetCommands();
+        Eurybia::ChatCommands::ChatCommandTable cmds = itr->second->GetCommands();
         std::move(cmds.begin(), cmds.end(), std::back_inserter(table));
     }
 
@@ -2285,18 +2285,18 @@ void MapScript<TMap>::OnUpdate(TMap* /*map*/, uint32 /*diff*/)
 {
 }
 
-template class TC_GAME_API MapScript<Map>;
-template class TC_GAME_API MapScript<InstanceMap>;
-template class TC_GAME_API MapScript<BattlegroundMap>;
+template class EC_GAME_API MapScript<Map>;
+template class EC_GAME_API MapScript<InstanceMap>;
+template class EC_GAME_API MapScript<BattlegroundMap>;
 
 WorldMapScript::WorldMapScript(char const* name, uint32 mapId)
     : ScriptObject(name), MapScript(sMapStore.LookupEntry(mapId))
 {
     if (!GetEntry())
-        TC_LOG_ERROR("scripts", "Invalid WorldMapScript for {}; no such map ID.", mapId);
+        EC_LOG_ERROR("scripts", "Invalid WorldMapScript for {}; no such map ID.", mapId);
 
     if (GetEntry() && !GetEntry()->IsWorldMap())
-        TC_LOG_ERROR("scripts", "WorldMapScript for map {} is invalid.", mapId);
+        EC_LOG_ERROR("scripts", "WorldMapScript for map {} is invalid.", mapId);
 
     ScriptRegistry<WorldMapScript>::Instance()->AddScript(this);
 }
@@ -2305,10 +2305,10 @@ InstanceMapScript::InstanceMapScript(char const* name, uint32 mapId)
     : ScriptObject(name), MapScript(sMapStore.LookupEntry(mapId))
 {
     if (!GetEntry())
-        TC_LOG_ERROR("scripts", "Invalid InstanceMapScript for {}; no such map ID.", mapId);
+        EC_LOG_ERROR("scripts", "Invalid InstanceMapScript for {}; no such map ID.", mapId);
 
     if (GetEntry() && !GetEntry()->IsDungeon())
-        TC_LOG_ERROR("scripts", "InstanceMapScript for map {} is invalid.", mapId);
+        EC_LOG_ERROR("scripts", "InstanceMapScript for map {} is invalid.", mapId);
 
     ScriptRegistry<InstanceMapScript>::Instance()->AddScript(this);
 }
@@ -2322,10 +2322,10 @@ BattlegroundMapScript::BattlegroundMapScript(char const* name, uint32 mapId)
     : ScriptObject(name), MapScript(sMapStore.LookupEntry(mapId))
 {
     if (!GetEntry())
-        TC_LOG_ERROR("scripts", "Invalid BattlegroundMapScript for {}; no such map ID.", mapId);
+        EC_LOG_ERROR("scripts", "Invalid BattlegroundMapScript for {}; no such map ID.", mapId);
 
     if (GetEntry() && !GetEntry()->IsBattleground())
-        TC_LOG_ERROR("scripts", "BattlegroundMapScript for map {} is invalid.", mapId);
+        EC_LOG_ERROR("scripts", "BattlegroundMapScript for map {} is invalid.", mapId);
 
     ScriptRegistry<BattlegroundMapScript>::Instance()->AddScript(this);
 }
@@ -2815,30 +2815,30 @@ void GroupScript::OnDisband(Group* /*group*/)
 }
 
 // Specialize for each script type class like so:
-template class TC_GAME_API ScriptRegistry<SpellScriptLoader>;
-template class TC_GAME_API ScriptRegistry<ServerScript>;
-template class TC_GAME_API ScriptRegistry<WorldScript>;
-template class TC_GAME_API ScriptRegistry<FormulaScript>;
-template class TC_GAME_API ScriptRegistry<WorldMapScript>;
-template class TC_GAME_API ScriptRegistry<InstanceMapScript>;
-template class TC_GAME_API ScriptRegistry<BattlegroundMapScript>;
-template class TC_GAME_API ScriptRegistry<ItemScript>;
-template class TC_GAME_API ScriptRegistry<CreatureScript>;
-template class TC_GAME_API ScriptRegistry<GameObjectScript>;
-template class TC_GAME_API ScriptRegistry<AreaTriggerScript>;
-template class TC_GAME_API ScriptRegistry<BattlefieldScript>;
-template class TC_GAME_API ScriptRegistry<BattlegroundScript>;
-template class TC_GAME_API ScriptRegistry<OutdoorPvPScript>;
-template class TC_GAME_API ScriptRegistry<CommandScript>;
-template class TC_GAME_API ScriptRegistry<WeatherScript>;
-template class TC_GAME_API ScriptRegistry<AuctionHouseScript>;
-template class TC_GAME_API ScriptRegistry<ConditionScript>;
-template class TC_GAME_API ScriptRegistry<VehicleScript>;
-template class TC_GAME_API ScriptRegistry<DynamicObjectScript>;
-template class TC_GAME_API ScriptRegistry<TransportScript>;
-template class TC_GAME_API ScriptRegistry<AchievementCriteriaScript>;
-template class TC_GAME_API ScriptRegistry<PlayerScript>;
-template class TC_GAME_API ScriptRegistry<GuildScript>;
-template class TC_GAME_API ScriptRegistry<GroupScript>;
-template class TC_GAME_API ScriptRegistry<UnitScript>;
-template class TC_GAME_API ScriptRegistry<AccountScript>;
+template class EC_GAME_API ScriptRegistry<SpellScriptLoader>;
+template class EC_GAME_API ScriptRegistry<ServerScript>;
+template class EC_GAME_API ScriptRegistry<WorldScript>;
+template class EC_GAME_API ScriptRegistry<FormulaScript>;
+template class EC_GAME_API ScriptRegistry<WorldMapScript>;
+template class EC_GAME_API ScriptRegistry<InstanceMapScript>;
+template class EC_GAME_API ScriptRegistry<BattlegroundMapScript>;
+template class EC_GAME_API ScriptRegistry<ItemScript>;
+template class EC_GAME_API ScriptRegistry<CreatureScript>;
+template class EC_GAME_API ScriptRegistry<GameObjectScript>;
+template class EC_GAME_API ScriptRegistry<AreaTriggerScript>;
+template class EC_GAME_API ScriptRegistry<BattlefieldScript>;
+template class EC_GAME_API ScriptRegistry<BattlegroundScript>;
+template class EC_GAME_API ScriptRegistry<OutdoorPvPScript>;
+template class EC_GAME_API ScriptRegistry<CommandScript>;
+template class EC_GAME_API ScriptRegistry<WeatherScript>;
+template class EC_GAME_API ScriptRegistry<AuctionHouseScript>;
+template class EC_GAME_API ScriptRegistry<ConditionScript>;
+template class EC_GAME_API ScriptRegistry<VehicleScript>;
+template class EC_GAME_API ScriptRegistry<DynamicObjectScript>;
+template class EC_GAME_API ScriptRegistry<TransportScript>;
+template class EC_GAME_API ScriptRegistry<AchievementCriteriaScript>;
+template class EC_GAME_API ScriptRegistry<PlayerScript>;
+template class EC_GAME_API ScriptRegistry<GuildScript>;
+template class EC_GAME_API ScriptRegistry<GroupScript>;
+template class EC_GAME_API ScriptRegistry<UnitScript>;
+template class EC_GAME_API ScriptRegistry<AccountScript>;

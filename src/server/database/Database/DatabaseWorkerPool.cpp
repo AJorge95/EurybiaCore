@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -33,7 +33,7 @@
 #include "Transaction.h"
 #include "MySQLWorkaround.h"
 #include <mysqld_error.h>
-#ifdef TRINITY_DEBUG
+#ifdef EURYBIA_DEBUG
 #include <sstream>
 #include <boost/stacktrace.hpp>
 #endif
@@ -87,14 +87,14 @@ DatabaseWorkerPool<T>::DatabaseWorkerPool()
     // We only need check compiled version match on Windows
     // because on other platforms ABI compatibility is ensured by SOVERSION
     // and Windows MySQL releases don't even have abi-version-like component in their dll file name
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
 #if defined(LIBMARIADB) && MARIADB_PACKAGE_VERSION_ID >= 30200
-#define TRINITY_COMPILED_CLIENT_VERSION MARIADB_PACKAGE_VERSION_ID
+#define EURYBIA_COMPILED_CLIENT_VERSION MARIADB_PACKAGE_VERSION_ID
 #else
-#define TRINITY_COMPILED_CLIENT_VERSION MYSQL_VERSION_ID
+#define EURYBIA_COMPILED_CLIENT_VERSION MYSQL_VERSION_ID
 #endif
-    WPFatal(mysql_get_client_version() == TRINITY_COMPILED_CLIENT_VERSION, "Used " TRINITY_MYSQL_FLAVOR " library version (%s id %lu) does not match the version id used to compile TrinityCore (id %u). Search on forum for TCE00011.", mysql_get_client_info(), mysql_get_client_version(), TRINITY_COMPILED_CLIENT_VERSION);
-#undef TRINITY_COMPILED_CLIENT_VERSION
+    WPFatal(mysql_get_client_version() == EURYBIA_COMPILED_CLIENT_VERSION, "Used " EURYBIA_MYSQL_FLAVOR " library version (%s id %lu) does not match the version id used to compile EurybiaCore (id %u). Search on forum for TCE00011.", mysql_get_client_info(), mysql_get_client_version(), EURYBIA_COMPILED_CLIENT_VERSION);
+#undef EURYBIA_COMPILED_CLIENT_VERSION
 #endif
 }
 
@@ -119,7 +119,7 @@ uint32 DatabaseWorkerPool<T>::Open()
 {
     WPFatal(_connectionInfo.get(), "Connection info was not set!");
 
-    TC_LOG_INFO("sql.driver", "Opening DatabasePool '{}'. "
+    EC_LOG_INFO("sql.driver", "Opening DatabasePool '{}'. "
         "Asynchronous connections: {}, synchronous connections: {}.",
         GetDatabaseName(), _async_threads, _synch_threads);
 
@@ -132,7 +132,7 @@ uint32 DatabaseWorkerPool<T>::Open()
 
     if (!error)
     {
-        TC_LOG_INFO("sql.driver", "DatabasePool '{}' opened successfully. "
+        EC_LOG_INFO("sql.driver", "DatabasePool '{}' opened successfully. "
                     "{} total connections running.", GetDatabaseName(),
                     (_connections[IDX_SYNCH].size() + _connections[IDX_ASYNC].size()));
     }
@@ -143,12 +143,12 @@ uint32 DatabaseWorkerPool<T>::Open()
 template <class T>
 void DatabaseWorkerPool<T>::Close()
 {
-    TC_LOG_INFO("sql.driver", "Closing down DatabasePool '{}'.", GetDatabaseName());
+    EC_LOG_INFO("sql.driver", "Closing down DatabasePool '{}'.", GetDatabaseName());
 
     //! Closes the actualy MySQL connection.
     _connections[IDX_ASYNC].clear();
 
-    TC_LOG_INFO("sql.driver", "Asynchronous connections on DatabasePool '{}' terminated. "
+    EC_LOG_INFO("sql.driver", "Asynchronous connections on DatabasePool '{}' terminated. "
                 "Proceeding with synchronous connections.",
         GetDatabaseName());
 
@@ -158,7 +158,7 @@ void DatabaseWorkerPool<T>::Close()
     //! meaning there can be no concurrent access at this point.
     _connections[IDX_SYNCH].clear();
 
-    TC_LOG_INFO("sql.driver", "All connections on DatabasePool '{}' closed.", GetDatabaseName());
+    EC_LOG_INFO("sql.driver", "All connections on DatabasePool '{}' closed.", GetDatabaseName());
 }
 
 template <class T>
@@ -280,22 +280,22 @@ SQLTransaction<T> DatabaseWorkerPool<T>::BeginTransaction()
 template <class T>
 void DatabaseWorkerPool<T>::CommitTransaction(SQLTransaction<T> transaction)
 {
-#ifdef TRINITY_DEBUG
+#ifdef EURYBIA_DEBUG
     //! Only analyze transaction weaknesses in Debug mode.
     //! Ideally we catch the faults in Debug mode and then correct them,
     //! so there's no need to waste these CPU cycles in Release mode.
     switch (transaction->GetSize())
     {
     case 0:
-        TC_LOG_DEBUG("sql.driver", "Transaction contains 0 queries. Not executing.");
+        EC_LOG_DEBUG("sql.driver", "Transaction contains 0 queries. Not executing.");
         return;
     case 1:
-        TC_LOG_DEBUG("sql.driver", "Warning: Transaction only holds 1 query, consider removing Transaction context in code.");
+        EC_LOG_DEBUG("sql.driver", "Warning: Transaction only holds 1 query, consider removing Transaction context in code.");
         break;
     default:
         break;
     }
-#endif // TRINITY_DEBUG
+#endif // EURYBIA_DEBUG
 
     Enqueue(new TransactionTask(transaction));
 }
@@ -303,22 +303,22 @@ void DatabaseWorkerPool<T>::CommitTransaction(SQLTransaction<T> transaction)
 template <class T>
 TransactionCallback DatabaseWorkerPool<T>::AsyncCommitTransaction(SQLTransaction<T> transaction)
 {
-#ifdef TRINITY_DEBUG
+#ifdef EURYBIA_DEBUG
     //! Only analyze transaction weaknesses in Debug mode.
     //! Ideally we catch the faults in Debug mode and then correct them,
     //! so there's no need to waste these CPU cycles in Release mode.
     switch (transaction->GetSize())
     {
         case 0:
-            TC_LOG_DEBUG("sql.driver", "Transaction contains 0 queries. Not executing.");
+            EC_LOG_DEBUG("sql.driver", "Transaction contains 0 queries. Not executing.");
             break;
         case 1:
-            TC_LOG_DEBUG("sql.driver", "Warning: Transaction only holds 1 query, consider removing Transaction context in code.");
+            EC_LOG_DEBUG("sql.driver", "Warning: Transaction only holds 1 query, consider removing Transaction context in code.");
             break;
         default:
             break;
     }
-#endif // TRINITY_DEBUG
+#endif // EURYBIA_DEBUG
 
     TransactionWithResultTask* task = new TransactionWithResultTask(transaction);
     TransactionFuture result = task->GetFuture();
@@ -419,9 +419,9 @@ uint32 DatabaseWorkerPool<T>::OpenConnections(InternalIndex type, uint8 numConne
             _connections[type].clear();
             return error;
         }
-        else if (uint32 serverVersion = connection->GetServerVersion(); serverVersion < ParseVersionString(TRINITY_REQUIRED_MYSQL_VERSION))
+        else if (uint32 serverVersion = connection->GetServerVersion(); serverVersion < ParseVersionString(EURYBIA_REQUIRED_MYSQL_VERSION))
         {
-            TC_LOG_ERROR("sql.driver", "TrinityCore does not support " TRINITY_MYSQL_FLAVOR " versions below " TRINITY_REQUIRED_MYSQL_VERSION " (found id {}, need id >= {}), please update your " TRINITY_MYSQL_FLAVOR " server", serverVersion, ParseVersionString(TRINITY_REQUIRED_MYSQL_VERSION));
+            EC_LOG_ERROR("sql.driver", "EurybiaCore does not support " EURYBIA_MYSQL_FLAVOR " versions below " EURYBIA_REQUIRED_MYSQL_VERSION " (found id {}, need id >= {}), please update your " EURYBIA_MYSQL_FLAVOR " server", serverVersion, ParseVersionString(EURYBIA_REQUIRED_MYSQL_VERSION));
             return 1;
         }
         else
@@ -458,12 +458,12 @@ size_t DatabaseWorkerPool<T>::QueueSize() const
 template <class T>
 T* DatabaseWorkerPool<T>::GetFreeConnection()
 {
-#ifdef TRINITY_DEBUG
+#ifdef EURYBIA_DEBUG
     if (_warnSyncQueries)
     {
         std::ostringstream ss;
         ss << boost::stacktrace::stacktrace();
-        TC_LOG_WARN("sql.performances", "Sync query at:\n{}", ss.str());
+        EC_LOG_WARN("sql.performances", "Sync query at:\n{}", ss.str());
     }
 #endif
 
@@ -491,7 +491,7 @@ char const* DatabaseWorkerPool<T>::GetDatabaseName() const
 template <class T>
 void DatabaseWorkerPool<T>::Execute(char const* sql)
 {
-    if (Trinity::IsFormatEmptyOrNull(sql))
+    if (Eurybia::IsFormatEmptyOrNull(sql))
         return;
 
     BasicStatementTask* task = new BasicStatementTask(sql);
@@ -508,7 +508,7 @@ void DatabaseWorkerPool<T>::Execute(PreparedStatement<T>* stmt)
 template <class T>
 void DatabaseWorkerPool<T>::DirectExecute(char const* sql)
 {
-    if (Trinity::IsFormatEmptyOrNull(sql))
+    if (Eurybia::IsFormatEmptyOrNull(sql))
         return;
 
     T* connection = GetFreeConnection();
@@ -545,6 +545,6 @@ void DatabaseWorkerPool<T>::ExecuteOrAppend(SQLTransaction<T>& trans, PreparedSt
         trans->Append(stmt);
 }
 
-template class TC_DATABASE_API DatabaseWorkerPool<LoginDatabaseConnection>;
-template class TC_DATABASE_API DatabaseWorkerPool<WorldDatabaseConnection>;
-template class TC_DATABASE_API DatabaseWorkerPool<CharacterDatabaseConnection>;
+template class EC_DATABASE_API DatabaseWorkerPool<LoginDatabaseConnection>;
+template class EC_DATABASE_API DatabaseWorkerPool<WorldDatabaseConnection>;
+template class EC_DATABASE_API DatabaseWorkerPool<CharacterDatabaseConnection>;

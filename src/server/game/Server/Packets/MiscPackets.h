@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_MISC_PACKETS_H
-#define TRINITYCORE_MISC_PACKETS_H
+#ifndef EURYBIACORE_MISC_PACKETS_H
+#define EURYBIACORE_MISC_PACKETS_H
 
 #include "Packet.h"
 #include "Position.h"
@@ -304,7 +304,7 @@ namespace WorldPackets
             uint8 Response = 0;
         };
 
-        class TC_GAME_API Weather final : public ServerPacket
+        class EC_GAME_API Weather final : public ServerPacket
         {
         public:
             explicit Weather();
@@ -403,7 +403,7 @@ namespace WorldPackets
             std::array<uint32, MAX_STATS> StatDelta = { };
         };
 
-        class TC_GAME_API PlayMusic final : public ServerPacket
+        class EC_GAME_API PlayMusic final : public ServerPacket
         {
         public:
             explicit PlayMusic() : ServerPacket(SMSG_PLAY_MUSIC, 4) { }
@@ -446,7 +446,7 @@ namespace WorldPackets
             WorldPacket const* Write() override { return &_worldPacket; }
         };
 
-        class TC_GAME_API PlayObjectSound final : public ServerPacket
+        class EC_GAME_API PlayObjectSound final : public ServerPacket
         {
         public:
             explicit PlayObjectSound() : ServerPacket(SMSG_PLAY_OBJECT_SOUND, 4 + 8) { }
@@ -460,7 +460,7 @@ namespace WorldPackets
 
         };
 
-        class TC_GAME_API PlaySound final : public ServerPacket
+        class EC_GAME_API PlaySound final : public ServerPacket
         {
         public:
             explicit PlaySound() : ServerPacket(SMSG_PLAY_SOUND, 4) { }
@@ -554,4 +554,4 @@ namespace WorldPackets
     }
 }
 
-#endif // TRINITYCORE_MISC_PACKETS_H
+#endif // EURYBIACORE_MISC_PACKETS_H

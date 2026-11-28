@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,20 +15,20 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_IP_BAN_CHECK_CONNECTION_INITIALIZER_H
-#define TRINITYCORE_IP_BAN_CHECK_CONNECTION_INITIALIZER_H
+#ifndef EURYBIACORE_IP_BAN_CHECK_CONNECTION_INITIALIZER_H
+#define EURYBIACORE_IP_BAN_CHECK_CONNECTION_INITIALIZER_H
 
 #include "DatabaseEnvFwd.h"
 #include "Log.h"
 #include "QueryCallback.h"
 #include "SocketConnectionInitializer.h"
 
-namespace Trinity::Net
+namespace Eurybia::Net
 {
 namespace IpBanCheckHelpers
 {
-TC_SHARED_API QueryCallback AsyncQuery(std::string_view ipAddress);
-TC_SHARED_API bool IsBanned(PreparedQueryResult const& result);
+EC_SHARED_API QueryCallback AsyncQuery(std::string_view ipAddress);
+EC_SHARED_API bool IsBanned(PreparedQueryResult const& result);
 }
 
 template <typename SocketImpl>
@@ -46,7 +46,7 @@ struct IpBanCheckConnectionInitializer final : SocketConnectionInitializer
 
             if (IpBanCheckHelpers::IsBanned(result))
             {
-                TC_LOG_ERROR("network", "IpBanCheckConnectionInitializer: IP {} is banned.", socket->GetRemoteIpAddress().to_string());
+                EC_LOG_ERROR("network", "IpBanCheckConnectionInitializer: IP {} is banned.", socket->GetRemoteIpAddress().to_string());
                 socket->DelayedCloseSocket();
                 return;
             }
@@ -61,4 +61,4 @@ private:
 };
 }
 
-#endif // TRINITYCORE_IP_BAN_CHECK_CONNECTION_INITIALIZER_H
+#endif // EURYBIACORE_IP_BAN_CHECK_CONNECTION_INITIALIZER_H

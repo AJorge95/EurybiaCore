@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -128,7 +128,7 @@ namespace
 
     Optional<std::string> EnvVarForIniKey(std::string const& key)
     {
-        std::string envKey = "TC_" + IniKeyToEnvVarKey(key);
+        std::string envKey = "EC_" + IniKeyToEnvVarKey(key);
         char* val = std::getenv(envKey.c_str());
         if (!val)
             return std::nullopt;
@@ -254,27 +254,27 @@ T ConfigMgr::GetValueDefault(std::string const& name, T def, bool quiet) const
         Optional<std::string> envVar = EnvVarForIniKey(name);
         if (envVar)
         {
-            Optional<T> castedVar = Trinity::StringTo<T>(*envVar);
+            Optional<T> castedVar = Eurybia::StringTo<T>(*envVar);
             if (!castedVar)
             {
-                TC_LOG_ERROR("server.loading", "Bad value defined for name {} in environment variables, going to use default instead", name);
+                EC_LOG_ERROR("server.loading", "Bad value defined for name {} in environment variables, going to use default instead", name);
                 return def;
             }
 
             if (!quiet)
-                TC_LOG_WARN("server.loading", "Missing name {} in config file {}, recovered with environment '{}' value.", name, _filename, envVar->c_str());
+                EC_LOG_WARN("server.loading", "Missing name {} in config file {}, recovered with environment '{}' value.", name, _filename, envVar->c_str());
 
             return *castedVar;
         }
         else if (!quiet)
         {
-            TC_LOG_WARN("server.loading", "Missing name {} in config file {}, add \"{} = {}\" to this file",
+            EC_LOG_WARN("server.loading", "Missing name {} in config file {}, add \"{} = {}\" to this file",
                 name, _filename, name, def);
         }
     }
     catch (bpt::ptree_bad_data const&)
     {
-        TC_LOG_ERROR("server.loading", "Bad value defined for name {} in config file {}, going to use {} instead",
+        EC_LOG_ERROR("server.loading", "Bad value defined for name {} in config file {}, going to use {} instead",
             name, _filename, def);
     }
 
@@ -294,19 +294,19 @@ std::string ConfigMgr::GetValueDefault<std::string>(std::string const& name, std
         if (envVar)
         {
             if (!quiet)
-                TC_LOG_WARN("server.loading", "Missing name {} in config file {}, recovered with environment '{}' value.", name, _filename, envVar->c_str());
+                EC_LOG_WARN("server.loading", "Missing name {} in config file {}, recovered with environment '{}' value.", name, _filename, envVar->c_str());
 
             return *envVar;
         }
         else if (!quiet)
         {
-            TC_LOG_WARN("server.loading", "Missing name {} in config file {}, add \"{} = {}\" to this file",
+            EC_LOG_WARN("server.loading", "Missing name {} in config file {}, add \"{} = {}\" to this file",
                 name, _filename, name, def);
         }
     }
     catch (bpt::ptree_bad_data const&)
     {
-        TC_LOG_ERROR("server.loading", "Bad value defined for name {} in config file {}, going to use {} instead",
+        EC_LOG_ERROR("server.loading", "Bad value defined for name {} in config file {}, going to use {} instead",
             name, _filename, def);
     }
 
@@ -324,12 +324,12 @@ bool ConfigMgr::GetBoolDefault(std::string const& name, bool def, bool quiet) co
 {
     std::string val = GetValueDefault(name, std::string(def ? "1" : "0"), quiet);
     val.erase(std::remove(val.begin(), val.end(), '"'), val.end());
-    Optional<bool> boolVal = Trinity::StringTo<bool>(val);
+    Optional<bool> boolVal = Eurybia::StringTo<bool>(val);
     if (boolVal)
         return *boolVal;
     else
     {
-        TC_LOG_ERROR("server.loading", "Bad value defined for name {} in config file {}, going to use '{}' instead",
+        EC_LOG_ERROR("server.loading", "Bad value defined for name {} in config file {}, going to use '{}' instead",
             name, _filename, def ? "true" : "false");
         return def;
     }

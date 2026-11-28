@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -78,7 +78,7 @@ enum AuctionEntryFlag : uint8
     AUCTION_ENTRY_FLAG_GM_LOG_BUYER = 0x1  // write transaction to gm log file for buyer (optimization flag - avoids querying database for offline player permissions)
 };
 
-struct TC_GAME_API AuctionEntry
+struct EC_GAME_API AuctionEntry
 {
     uint32 Id;
     uint8 houseId;
@@ -112,7 +112,7 @@ struct TC_GAME_API AuctionEntry
 };
 
 //this class is used as auctionhouse instance
-class TC_GAME_API AuctionHouseObject
+class EC_GAME_API AuctionHouseObject
 {
 public:
     ~AuctionHouseObject()
@@ -157,7 +157,7 @@ private:
 
 };
 
-class TC_GAME_API AuctionHouseMgr
+class EC_GAME_API AuctionHouseMgr
 {
     private:
         AuctionHouseMgr();

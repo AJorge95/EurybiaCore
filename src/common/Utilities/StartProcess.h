@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_START_PROCESS_H
-#define TRINITYCORE_START_PROCESS_H
+#ifndef EURYBIACORE_START_PROCESS_H
+#define EURYBIACORE_START_PROCESS_H
 
 #include "Define.h"
 #include <future>
@@ -24,7 +24,7 @@
 #include <vector>
 #include <string>
 
-namespace Trinity
+namespace Eurybia
 {
 
 /// Starts a process with the given arguments and parameters and will block
@@ -32,7 +32,7 @@ namespace Trinity
 /// When an input path is given, the file will be routed to the processes stdin.
 /// When the process is marked as secure no arguments are leaked to logs.
 /// Note that most executables expect it's name as the first argument.
-TC_COMMON_API int32 StartProcess(std::string executable, std::vector<std::string> args,
+EC_COMMON_API int32 StartProcess(std::string executable, std::vector<std::string> args,
                                std::string logger, std::string input_file = "",
                                bool secure = false);
 
@@ -56,15 +56,15 @@ public:
 /// When an input path is given, the file will be routed to the processes stdin.
 /// When the process is marked as secure no arguments are leaked to logs.
 /// Note that most executables expect it's name as the first argument.
-TC_COMMON_API std::shared_ptr<AsyncProcessResult>
+EC_COMMON_API std::shared_ptr<AsyncProcessResult>
     StartAsyncProcess(std::string executable, std::vector<std::string> args,
                       std::string logger, std::string input_file = "",
                       bool secure = false);
 
 /// Searches for the given executable in the PATH variable
 /// and returns a non-empty string when it was found.
-TC_COMMON_API std::string SearchExecutableInPath(std::string const& filename);
+EC_COMMON_API std::string SearchExecutableInPath(std::string const& filename);
 
-} // namespace Trinity
+} // namespace Eurybia
 
-#endif // TRINITYCORE_START_PROCESS_H
+#endif // EURYBIACORE_START_PROCESS_H

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_SCRIPTEDCREATURE_H
-#define TRINITY_SCRIPTEDCREATURE_H
+#ifndef EURYBIA_SCRIPTEDCREATURE_H
+#define EURYBIA_SCRIPTEDCREATURE_H
 
 #include "CommonHelpers.h"
 #include "Creature.h"  // convenience include for scripts, all uses of ScriptedCreature also need Creature (except ScriptedCreature itself doesn't need Creature)
@@ -26,7 +26,7 @@
 
 class InstanceScript;
 
-class TC_GAME_API SummonList
+class EC_GAME_API SummonList
 {
 public:
     typedef GuidList StorageType;
@@ -112,7 +112,7 @@ private:
     StorageType _storage;
 };
 
-class TC_GAME_API EntryCheckPredicate
+class EC_GAME_API EntryCheckPredicate
 {
     public:
         EntryCheckPredicate(uint32 entry) : _entry(entry) { }
@@ -122,13 +122,13 @@ class TC_GAME_API EntryCheckPredicate
         uint32 _entry;
 };
 
-class TC_GAME_API DummyEntryCheckPredicate
+class EC_GAME_API DummyEntryCheckPredicate
 {
     public:
         bool operator()(ObjectGuid) { return true; }
 };
 
-struct TC_GAME_API ScriptedAI : public CreatureAI
+struct EC_GAME_API ScriptedAI : public CreatureAI
 {
     public:
         explicit ScriptedAI(Creature* creature);
@@ -309,7 +309,7 @@ struct TC_GAME_API ScriptedAI : public CreatureAI
         bool _isHeroic;
 };
 
-class TC_GAME_API BossAI : public ScriptedAI
+class EC_GAME_API BossAI : public ScriptedAI
 {
     public:
         BossAI(Creature* creature, uint32 bossId);
@@ -354,7 +354,7 @@ class TC_GAME_API BossAI : public ScriptedAI
         uint32 const _bossId;
 };
 
-class TC_GAME_API WorldBossAI : public ScriptedAI
+class EC_GAME_API WorldBossAI : public ScriptedAI
 {
     public:
         WorldBossAI(Creature* creature);
@@ -424,4 +424,4 @@ inline void GetPlayerListInGrid(Container& container, WorldObject* source, float
     source->GetPlayerListInGrid(container, maxSearchRange, alive);
 }
 
-#endif // TRINITY_SCRIPTEDCREATURE_H
+#endif // EURYBIA_SCRIPTEDCREATURE_H

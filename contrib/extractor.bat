@@ -4,7 +4,7 @@ CLS
 :MENU
 ECHO.
 ECHO ====================== Extractor ========================
-ECHO TrinityCore cameras, dbc, maps, vmaps and mmaps extractor
+ECHO EurybiaCore cameras, dbc, maps, vmaps and mmaps extractor
 ECHO =========================================================
 ECHO.
 ECHO ======================================================

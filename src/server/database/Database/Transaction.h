@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -27,7 +27,7 @@
 #include <vector>
 
 /*! Transactions, high level class. */
-class TC_DATABASE_API TransactionBase
+class EC_DATABASE_API TransactionBase
 {
     friend class TransactionTask;
     friend class MySQLConnection;
@@ -41,9 +41,9 @@ class TC_DATABASE_API TransactionBase
 
         void Append(char const* sql);
         template<typename... Args>
-        void PAppend(Trinity::FormatString<Args...> sql, Args&&... args)
+        void PAppend(Eurybia::FormatString<Args...> sql, Args&&... args)
         {
-            this->Append(Trinity::StringFormat(sql, std::forward<Args>(args)...).c_str());
+            this->Append(Eurybia::StringFormat(sql, std::forward<Args>(args)...).c_str());
         }
 
         std::size_t GetSize() const { return m_queries.size(); }
@@ -69,7 +69,7 @@ public:
 };
 
 /*! Low level class*/
-class TC_DATABASE_API TransactionTask : public SQLOperation
+class EC_DATABASE_API TransactionTask : public SQLOperation
 {
     template <class T> friend class DatabaseWorkerPool;
     friend class DatabaseWorker;
@@ -88,7 +88,7 @@ class TC_DATABASE_API TransactionTask : public SQLOperation
         static std::mutex _deadlockLock;
 };
 
-class TC_DATABASE_API TransactionWithResultTask : public TransactionTask
+class EC_DATABASE_API TransactionWithResultTask : public TransactionTask
 {
 public:
     TransactionWithResultTask(std::shared_ptr<TransactionBase> trans) : TransactionTask(trans) { }
@@ -101,7 +101,7 @@ protected:
     TransactionPromise m_result;
 };
 
-class TC_DATABASE_API TransactionCallback
+class EC_DATABASE_API TransactionCallback
 {
 public:
     TransactionCallback(TransactionFuture&& future) : m_future(std::move(future)) { }

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -20,14 +20,14 @@
 #include "SmartEnum.h"
 #include <stdexcept>
 
-namespace Trinity::Impl::EnumUtilsImpl
+namespace Eurybia::Impl::EnumUtilsImpl
 {
 
 /********************************************************************\
 |* data for enum 'ColorTypes' in 'AppenderConsole.h' auto-generated *|
 \********************************************************************/
 template <>
-TC_API_EXPORT EnumText EnumUtils<ColorTypes>::ToString(ColorTypes value)
+EC_API_EXPORT EnumText EnumUtils<ColorTypes>::ToString(ColorTypes value)
 {
     switch (value)
     {
@@ -51,10 +51,10 @@ TC_API_EXPORT EnumText EnumUtils<ColorTypes>::ToString(ColorTypes value)
 }
 
 template <>
-TC_API_EXPORT size_t EnumUtils<ColorTypes>::Count() { return 15; }
+EC_API_EXPORT size_t EnumUtils<ColorTypes>::Count() { return 15; }
 
 template <>
-TC_API_EXPORT ColorTypes EnumUtils<ColorTypes>::FromIndex(size_t index)
+EC_API_EXPORT ColorTypes EnumUtils<ColorTypes>::FromIndex(size_t index)
 {
     switch (index)
     {
@@ -78,7 +78,7 @@ TC_API_EXPORT ColorTypes EnumUtils<ColorTypes>::FromIndex(size_t index)
 }
 
 template <>
-TC_API_EXPORT size_t EnumUtils<ColorTypes>::ToIndex(ColorTypes value)
+EC_API_EXPORT size_t EnumUtils<ColorTypes>::ToIndex(ColorTypes value)
 {
     switch (value)
     {

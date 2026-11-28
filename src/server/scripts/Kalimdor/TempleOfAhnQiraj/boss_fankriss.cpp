@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -62,9 +62,9 @@ struct boss_fankriss : public BossAI
     {
         _Reset();
         _wormsSpawnPerWave = urand(1, 3);
-        Trinity::Containers::RandomShuffle(SummonWormSpells);
+        Eurybia::Containers::RandomShuffle(SummonWormSpells);
         _entanglePerWave = urand(1, 3);
-        Trinity::Containers::RandomShuffle(EntangleSpells);
+        Eurybia::Containers::RandomShuffle(EntangleSpells);
     }
 
     void JustEngagedWith(Unit* who) override
@@ -103,7 +103,7 @@ struct boss_fankriss : public BossAI
                     if (!_wormsSpawnPerWave)
                     {
                         _wormsSpawnPerWave = urand(1, 3);
-                        Trinity::Containers::RandomShuffle(SummonWormSpells);
+                        Eurybia::Containers::RandomShuffle(SummonWormSpells);
                         events.Repeat(20s, 70s);
                     }
                     else
@@ -125,7 +125,7 @@ struct boss_fankriss : public BossAI
                     if (!_entanglePerWave)
                     {
                         _entanglePerWave = urand(1, 3);
-                        Trinity::Containers::RandomShuffle(EntangleSpells);
+                        Eurybia::Containers::RandomShuffle(EntangleSpells);
                         events.Repeat(25s, 55s);
                     }
                     else

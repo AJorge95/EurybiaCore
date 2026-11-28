@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -249,7 +249,7 @@ static const uint32 PlayerSpecializationIconicSpells[MAX_CLASSES][MAX_TALENT_TRE
     }
 };
 
-uint8 Trinity::Helpers::Entity::GetPlayerSpecialization(Player const* who)
+uint8 Eurybia::Helpers::Entity::GetPlayerSpecialization(Player const* who)
 {
     if (!who)
         return 0;
@@ -265,7 +265,7 @@ uint8 Trinity::Helpers::Entity::GetPlayerSpecialization(Player const* who)
     return 0;
 }
 
-bool Trinity::Helpers::Entity::IsPlayerHealer(Player const* who)
+bool Eurybia::Helpers::Entity::IsPlayerHealer(Player const* who)
 {
     if (!who)
         return false;
@@ -281,17 +281,17 @@ bool Trinity::Helpers::Entity::IsPlayerHealer(Player const* who)
         default:
             return false;
         case CLASS_PALADIN:
-            return (Trinity::Helpers::Entity::GetPlayerSpecialization(who) == SPEC_PALADIN_HOLY);
+            return (Eurybia::Helpers::Entity::GetPlayerSpecialization(who) == SPEC_PALADIN_HOLY);
         case CLASS_PRIEST:
-            return (Trinity::Helpers::Entity::GetPlayerSpecialization(who) != SPEC_PRIEST_SHADOW);
+            return (Eurybia::Helpers::Entity::GetPlayerSpecialization(who) != SPEC_PRIEST_SHADOW);
         case CLASS_SHAMAN:
-            return (Trinity::Helpers::Entity::GetPlayerSpecialization(who) == SPEC_SHAMAN_RESTORATION);
+            return (Eurybia::Helpers::Entity::GetPlayerSpecialization(who) == SPEC_SHAMAN_RESTORATION);
         case CLASS_DRUID:
-            return (Trinity::Helpers::Entity::GetPlayerSpecialization(who) == SPEC_DRUID_RESTORATION);
+            return (Eurybia::Helpers::Entity::GetPlayerSpecialization(who) == SPEC_DRUID_RESTORATION);
     }
 }
 
-bool Trinity::Helpers::Entity::IsPlayerRangedAttacker(Player const* who)
+bool Eurybia::Helpers::Entity::IsPlayerRangedAttacker(Player const* who)
 {
     if (!who)
         return false;
@@ -319,19 +319,19 @@ bool Trinity::Helpers::Entity::IsPlayerRangedAttacker(Player const* who)
             return false;
         }
         case CLASS_PRIEST:
-            return (Trinity::Helpers::Entity::GetPlayerSpecialization(who) == SPEC_PRIEST_SHADOW);
+            return (Eurybia::Helpers::Entity::GetPlayerSpecialization(who) == SPEC_PRIEST_SHADOW);
         case CLASS_SHAMAN:
-            return (Trinity::Helpers::Entity::GetPlayerSpecialization(who) == SPEC_SHAMAN_ELEMENTAL);
+            return (Eurybia::Helpers::Entity::GetPlayerSpecialization(who) == SPEC_SHAMAN_ELEMENTAL);
         case CLASS_DRUID:
-            return (Trinity::Helpers::Entity::GetPlayerSpecialization(who) == SPEC_DRUID_BALANCE);
+            return (Eurybia::Helpers::Entity::GetPlayerSpecialization(who) == SPEC_DRUID_BALANCE);
     }
 }
 
-Trinity::Helpers::Events::SetAggresiveStateEvent::SetAggresiveStateEvent(Creature* owner, bool startCombat/* = true*/, ObjectGuid summonerGUID/* = ObjectGuid::Empty*/, StartCombatArgs const& combatArgs/* = { }*/) : _owner(owner), _startCombat(startCombat), _summonerGUID(summonerGUID), _combatArgs(combatArgs)
+Eurybia::Helpers::Events::SetAggresiveStateEvent::SetAggresiveStateEvent(Creature* owner, bool startCombat/* = true*/, ObjectGuid summonerGUID/* = ObjectGuid::Empty*/, StartCombatArgs const& combatArgs/* = { }*/) : _owner(owner), _startCombat(startCombat), _summonerGUID(summonerGUID), _combatArgs(combatArgs)
 {
 }
 
-bool Trinity::Helpers::Events::SetAggresiveStateEvent::Execute(uint64 /*time*/, uint32 /*diff*/)
+bool Eurybia::Helpers::Events::SetAggresiveStateEvent::Execute(uint64 /*time*/, uint32 /*diff*/)
 {
     _owner->SetReactState(REACT_AGGRESSIVE);
     if (_startCombat)

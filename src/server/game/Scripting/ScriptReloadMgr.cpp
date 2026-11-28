@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -19,7 +19,7 @@
 #include "Errors.h"
 #include "Optional.h"
 
-#ifndef TRINITY_API_USE_DYNAMIC_LINKING
+#ifndef EURYBIA_API_USE_DYNAMIC_LINKING
 
 // This method should never be called
 std::shared_ptr<ModuleReference>
@@ -66,7 +66,7 @@ ScriptReloadMgr* ScriptReloadMgr::instance()
 
 namespace fs = boost::filesystem;
 
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
     #include <windows.h>
 #else // Posix and Apple
     #include <dlfcn.h>
@@ -80,7 +80,7 @@ namespace fs = boost::filesystem;
 // Returns "" on Windows and "lib" on posix.
 static char const* GetSharedLibraryPrefix()
 {
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
     return "";
 #else // Posix
     return "lib";
@@ -90,16 +90,16 @@ static char const* GetSharedLibraryPrefix()
 // Returns "dll" on Windows, "dylib" on OS X, and "so" on posix.
 static char const* GetSharedLibraryExtension()
 {
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
     return "dll";
-#elif TRINITY_PLATFORM == TRINITY_PLATFORM_APPLE
+#elif EURYBIA_PLATFORM == EURYBIA_PLATFORM_APPLE
     return "dylib";
 #else // Posix
     return "so";
 #endif
 }
 
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
 typedef HMODULE HandleType;
 #else // Posix
 typedef void* HandleType;
@@ -128,7 +128,7 @@ public:
     void operator() (HandleType handle) const
     {
         // Unload the associated shared library.
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
         bool success = (FreeLibrary(handle) != 0);
 #else // Posix
         bool success = (dlclose(handle) == 0);
@@ -136,7 +136,7 @@ public:
 
         if (!success)
         {
-            TC_LOG_ERROR("scripts.hotswap", "Failed to unload (syscall) the shared library \"{}\".",
+            EC_LOG_ERROR("scripts.hotswap", "Failed to unload (syscall) the shared library \"{}\".",
                 path_.generic_string());
 
             return;
@@ -148,19 +148,19 @@ public:
             boost::system::error_code error;
             if (!fs::remove(*cache_path_, error))
             {
-                TC_LOG_ERROR("scripts.hotswap", "Failed to delete the cached shared library \"{}\" ({}).",
+                EC_LOG_ERROR("scripts.hotswap", "Failed to delete the cached shared library \"{}\" ({}).",
                     cache_path_->generic_string(), error.message());
 
                 return;
             }
 
-            TC_LOG_TRACE("scripts.hotswap", "Lazy unloaded the shared library \"{}\" "
+            EC_LOG_TRACE("scripts.hotswap", "Lazy unloaded the shared library \"{}\" "
                          "and deleted it's cached version at \"{}\"",
                          path_.generic_string(), cache_path_->generic_string());
         }
         else
         {
-            TC_LOG_TRACE("scripts.hotswap", "Lazy unloaded the shared library \"{}\".",
+            EC_LOG_TRACE("scripts.hotswap", "Lazy unloaded the shared library \"{}\".",
                 path_.generic_string());
         }
     }
@@ -238,7 +238,7 @@ private:
 template<typename Fn>
 static bool GetFunctionFromSharedLibrary(HandleType handle, std::string const& name, Fn& fn)
 {
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
     fn = reinterpret_cast<Fn>(GetProcAddress(handle, name.c_str()));
 #else // Posix
     fn = reinterpret_cast<Fn>(dlsym(handle, name.c_str()));
@@ -257,7 +257,7 @@ Optional<std::shared_ptr<ScriptModule>>
             return path;
     }();
 
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
     HandleType handle = LoadLibrary(load_path.generic_string().c_str());
 #else // Posix
     HandleType handle = dlopen(load_path.generic_string().c_str(), RTLD_LAZY);
@@ -267,13 +267,13 @@ Optional<std::shared_ptr<ScriptModule>>
     {
         if (cache_path)
         {
-            TC_LOG_ERROR("scripts.hotswap", "Could not dynamic load the shared library \"{}\" "
+            EC_LOG_ERROR("scripts.hotswap", "Could not dynamic load the shared library \"{}\" "
                          "(the library is cached at {})",
                          path.generic_string(), cache_path->generic_string());
         }
         else
         {
-            TC_LOG_ERROR("scripts.hotswap", "Could not dynamic load the shared library \"{}\".",
+            EC_LOG_ERROR("scripts.hotswap", "Could not dynamic load the shared library \"{}\".",
                          path.generic_string());
         }
 
@@ -301,7 +301,7 @@ Optional<std::shared_ptr<ScriptModule>>
     }
     else
     {
-        TC_LOG_ERROR("scripts.hotswap", "Could not extract all required functions from the shared library \"{}\"!",
+        EC_LOG_ERROR("scripts.hotswap", "Could not extract all required functions from the shared library \"{}\"!",
             path.generic_string());
 
         return {};
@@ -311,12 +311,12 @@ Optional<std::shared_ptr<ScriptModule>>
 static bool HasValidScriptModuleName(std::string const& name)
 {
     // Detects scripts_NAME.dll's / .so's
-    static Trinity::regex const regex(
-        Trinity::StringFormat("^{}[sS]cripts_[a-zA-Z0-9_]+\\.{}$",
+    static Eurybia::regex const regex(
+        Eurybia::StringFormat("^{}[sS]cripts_[a-zA-Z0-9_]+\\.{}$",
             GetSharedLibraryPrefix(),
             GetSharedLibraryExtension()));
 
-    return Trinity::regex_match(name, regex);
+    return Eurybia::regex_match(name, regex);
 }
 
 /// File watcher responsible for watching shared libraries
@@ -369,17 +369,17 @@ template<typename... T>
 static int InvokeCMakeCommand(T&&... args)
 {
     auto const executable = BuiltInConfig::GetCMakeCommand();
-    return Trinity::StartProcess(executable, {
+    return Eurybia::StartProcess(executable, {
         std::forward<T>(args)...
     }, "scripts.hotswap");
 }
 
 /// Invokes an asynchronous CMake process with the given arguments
 template<typename... T>
-static std::shared_ptr<Trinity::AsyncProcessResult> InvokeAsyncCMakeCommand(T&&... args)
+static std::shared_ptr<Eurybia::AsyncProcessResult> InvokeAsyncCMakeCommand(T&&... args)
 {
     auto const executable = BuiltInConfig::GetCMakeCommand();
-    return Trinity::StartAsyncProcess(executable, {
+    return Eurybia::StartAsyncProcess(executable, {
         std::forward<T>(args)...
     }, "scripts.hotswap");
 }
@@ -398,7 +398,7 @@ static std::string CalculateScriptModuleProjectName(std::string const& module)
 /// could block the rebuild of new shared libraries.
 static bool IsDebuggerBlockingRebuild()
 {
-#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
+#if EURYBIA_PLATFORM == EURYBIA_PLATFORM_WINDOWS
     if (IsDebuggerPresent())
         return true;
 #endif
@@ -458,7 +458,7 @@ class HotSwapScriptReloadMgr final
         // Type of the current running job
         BuildJobType type_;
         // The async process result of the current job
-        std::shared_ptr<Trinity::AsyncProcessResult> async_result_;
+        std::shared_ptr<Eurybia::AsyncProcessResult> async_result_;
 
     public:
         explicit BuildJob(std::string script_module_name, std::string script_module_project_name,
@@ -483,7 +483,7 @@ class HotSwapScriptReloadMgr final
 
         BuildJobType GetType() const { return type_; }
 
-        std::shared_ptr<Trinity::AsyncProcessResult> const& GetProcess() const
+        std::shared_ptr<Eurybia::AsyncProcessResult> const& GetProcess() const
         {
             ASSERT(async_result_, "Tried to access an empty process handle!");
             return async_result_;
@@ -491,7 +491,7 @@ class HotSwapScriptReloadMgr final
 
         /// Updates the current running job with the given type and async result
         void UpdateCurrentJob(BuildJobType type,
-                              std::shared_ptr<Trinity::AsyncProcessResult> async_result)
+                              std::shared_ptr<Eurybia::AsyncProcessResult> async_result)
         {
             ASSERT(type != BuildJobType::BUILD_JOB_NONE, "None isn't allowed here!");
             ASSERT(async_result, "The async result must not be empty!");
@@ -584,7 +584,7 @@ public:
 
         if (BuiltInConfig::GetBuildDirectory().find(" ") != std::string::npos)
         {
-            TC_LOG_ERROR("scripts.hotswap", "Your build directory path \"{}\" "
+            EC_LOG_ERROR("scripts.hotswap", "Your build directory path \"{}\" "
                 "contains spaces, which isn't allowed for compatibility reasons! "
                 "You need to create a build directory which doesn't contain any space character "
                 "in it's path!",
@@ -597,7 +597,7 @@ public:
             auto const library_directory = GetLibraryDirectory();
             if (!fs::exists(library_directory) || !fs::is_directory(library_directory))
             {
-                TC_LOG_ERROR("scripts.hotswap", "Library directory \"{}\" doesn't exist!.",
+                EC_LOG_ERROR("scripts.hotswap", "Library directory \"{}\" doesn't exist!.",
                     library_directory.generic_string());
                 return;
             }
@@ -612,7 +612,7 @@ public:
              || (fs::remove_all(temporary_cache_path_, code) > 0)) &&
              !fs::create_directories(temporary_cache_path_, code))
         {
-            TC_LOG_ERROR("scripts.hotswap", "Couldn't create the cache directory at \"{}\".",
+            EC_LOG_ERROR("scripts.hotswap", "Couldn't create the cache directory at \"{}\".",
                 temporary_cache_path_.generic_string());
 
             return;
@@ -722,7 +722,7 @@ private:
         for (fs::directory_iterator dir_itr(libraryDirectory); dir_itr != dir_end ; ++dir_itr)
             if (fs::is_regular_file(dir_itr->path()) && HasValidScriptModuleName(dir_itr->path().filename().generic_string()))
             {
-                TC_LOG_INFO("scripts.hotswap", "Loading script module \"{}\"...",
+                EC_LOG_INFO("scripts.hotswap", "Loading script module \"{}\"...",
                     dir_itr->path().filename().generic_string());
 
                 // Don't swap the script context to do bulk loading
@@ -730,7 +730,7 @@ private:
                 ++count;
             }
 
-        TC_LOG_INFO("scripts.hotswap", ">> Loaded {} script modules.", count);
+        EC_LOG_INFO("scripts.hotswap", ">> Loaded {} script modules.", count);
     }
 
     // Initialize all enabled file watchers.
@@ -740,12 +740,12 @@ private:
         _libraryWatcher = _fileWatcher.addWatch(GetLibraryDirectory().generic_string(), &libraryUpdateListener, false);
         if (_libraryWatcher >= 0)
         {
-            TC_LOG_INFO("scripts.hotswap", ">> Library reloader is listening on \"{}\".",
+            EC_LOG_INFO("scripts.hotswap", ">> Library reloader is listening on \"{}\".",
                 GetLibraryDirectory().generic_string());
         }
         else
         {
-            TC_LOG_ERROR("scripts.hotswap", "Failed to initialize the library reloader on \"{}\".",
+            EC_LOG_ERROR("scripts.hotswap", "Failed to initialize the library reloader on \"{}\".",
                 GetLibraryDirectory().generic_string());
         }
 
@@ -755,9 +755,9 @@ private:
     static fs::path CalculateTemporaryCachePath()
     {
         auto path = fs::temp_directory_path();
-        path /= Trinity::StringFormat("tc_script_cache_{}_{}",
+        path /= Eurybia::StringFormat("ec_script_cache_{}_{}",
             GitRevision::GetBranch(),
-            ByteArrayToHexStr(Trinity::Crypto::SHA1::GetDigestOf(sConfigMgr->GetFilename())));
+            ByteArrayToHexStr(Eurybia::Crypto::SHA1::GetDigestOf(sConfigMgr->GetFilename())));
 
         return path;
     }
@@ -769,7 +769,7 @@ private:
 
         // Create the cache path and increment the library counter to use an unique name for each library
         auto cache_path = temporary_cache_path_;
-        cache_path /= Trinity::StringFormat("{}.{}{}",
+        cache_path /= Eurybia::StringFormat("{}.{}{}",
             path.stem().generic_string(),
             _unique_library_name_counter++,
             path.extension().generic_string());
@@ -865,7 +865,7 @@ private:
             fs::copy_file(path, cache_path, code);
             if (code)
             {
-                TC_LOG_FATAL("scripts.hotswap", ">> Failed to create cache entry for module "
+                EC_LOG_FATAL("scripts.hotswap", ">> Failed to create cache entry for module "
                     "\"{}\" at \"{}\" with reason (\"{}\")!",
                     path.filename().generic_string(), cache_path.generic_string(),
                     code.message());
@@ -877,14 +877,14 @@ private:
                 return;
             }
 
-            TC_LOG_TRACE("scripts.hotswap", ">> Copied the shared library \"{}\" to \"{}\" for caching.",
+            EC_LOG_TRACE("scripts.hotswap", ">> Copied the shared library \"{}\" to \"{}\" for caching.",
                 path.filename().generic_string(), cache_path.generic_string());
         }
 
         auto module = ScriptModule::CreateFromPath(path, cache_path);
         if (!module)
         {
-            TC_LOG_FATAL("scripts.hotswap", ">> Failed to load script module \"{}\"!",
+            EC_LOG_FATAL("scripts.hotswap", ">> Failed to load script module \"{}\"!",
                 path.filename().generic_string());
 
             // Find a better solution for this but it's much better
@@ -900,12 +900,12 @@ private:
             module_revision = module_revision.substr(0, 7);
 
         std::string const module_name = (*module)->GetScriptModule();
-        TC_LOG_INFO("scripts.hotswap", ">> Loaded script module \"{}\" (\"{}\" - {}).",
+        EC_LOG_INFO("scripts.hotswap", ">> Loaded script module \"{}\" (\"{}\" - {}).",
             path.filename().generic_string(), module_name, module_revision);
 
         if (module_revision.empty())
         {
-            TC_LOG_WARN("scripts.hotswap", ">> Script module \"{}\" has an empty revision hash!",
+            EC_LOG_WARN("scripts.hotswap", ">> Script module \"{}\" has an empty revision hash!",
                 path.filename().generic_string());
         }
         else
@@ -918,7 +918,7 @@ private:
 
             if (my_revision_hash != module_revision)
             {
-                TC_LOG_WARN("scripts.hotswap", ">> Script module \"{}\" has a different revision hash! "
+                EC_LOG_WARN("scripts.hotswap", ">> Script module \"{}\" has a different revision hash! "
                     "Binary incompatibility could lead to unknown behaviour!", path.filename().generic_string());
             }
         }
@@ -927,7 +927,7 @@ private:
             auto const itr = _running_script_modules.find(module_name);
             if (itr != _running_script_modules.end())
             {
-                TC_LOG_ERROR("scripts.hotswap", ">> Attempt to load a module twice \"{}\" (loaded module is at {})!",
+                EC_LOG_ERROR("scripts.hotswap", ">> Attempt to load a module twice \"{}\" (loaded module is at {})!",
                     path.generic_string(), itr->second.first->GetModulePath().generic_string());
 
                 return;
@@ -948,7 +948,7 @@ private:
         // Process the script loading after the module was registered correctly (#17557).
         sScriptMgr->SetScriptContext(module_name);
         (*module)->AddScripts();
-        TC_LOG_TRACE("scripts.hotswap", ">> Registered all scripts of module {}.", module_name);
+        EC_LOG_TRACE("scripts.hotswap", ">> Registered all scripts of module {}.", module_name);
 
         if (swap_context)
             sScriptMgr->SwapScriptContext();
@@ -973,7 +973,7 @@ private:
         if (finish)
             sScriptMgr->SwapScriptContext();
 
-        TC_LOG_INFO("scripts.hotswap", "Released script module \"{}\" (\"{}\")...",
+        EC_LOG_INFO("scripts.hotswap", "Released script module \"{}\" (\"{}\")...",
             path.filename().generic_string(), itr->second);
 
         // Unload the script module
@@ -987,7 +987,7 @@ private:
         // are destroyed.
         if (ref->second.first.use_count() != 1)
         {
-            TC_LOG_INFO("scripts.hotswap",
+            EC_LOG_INFO("scripts.hotswap",
                 "Script module {} is still used by {} spell, aura or instance scripts. "
                 "Will lazy unload the module once all scripts stopped using it, "
                 "to use the latest version of an edited script unbind yourself from "
@@ -1014,7 +1014,7 @@ private:
                 {
                     /*
                     FIXME: Currently crashes the server
-                    TC_LOG_INFO("scripts.hotswap", "Terminating the running build of module \"{}\"...",
+                    EC_LOG_INFO("scripts.hotswap", "Terminating the running build of module \"{}\"...",
                                 _build_job->GetModuleName());
 
                     _build_job->GetProcess()->Terminate();
@@ -1061,7 +1061,7 @@ private:
                 _last_time_user_informed = getMSTime();
 
                 // Informs the user that the attached debugger is blocking the automatic script rebuild.
-                TC_LOG_INFO("scripts.hotswap", "Your attached debugger is blocking the TrinityCore "
+                EC_LOG_INFO("scripts.hotswap", "Your attached debugger is blocking the EurybiaCore "
                     "automatic script rebuild, please detach it!");
             }
 
@@ -1080,7 +1080,7 @@ private:
             if (sLog->ShouldLog("scripts.hotswap", LogLevel::LOG_LEVEL_TRACE))
                 for (auto const& entry : itr->second)
                 {
-                    TC_LOG_TRACE("scripts.hotswap", "Source file {} was {}.",
+                    EC_LOG_TRACE("scripts.hotswap", "Source file {} was {}.",
                         entry.first.generic_string(),
                         ((entry.second == ChangeStateRequest::CHANGE_REQUEST_ADDED) ?
                             "added" : "removed"));
@@ -1102,7 +1102,7 @@ private:
         ASSERT(!module_name.empty(),
                "The current module name is invalid!");
 
-        TC_LOG_INFO("scripts.hotswap", "Recompiling Module \"{}\"...",
+        EC_LOG_INFO("scripts.hotswap", "Recompiling Module \"{}\"...",
             module_name);
 
         // Calculate the project name of the script module
@@ -1119,7 +1119,7 @@ private:
             if (itr != _known_modules_build_directives.end())
                 return itr->second;
             else // If no build directive of the module was found use the one from the game library
-                return TRINITY_BUILD_TYPE;
+                return EURYBIA_BUILD_TYPE;
         }();
 
         // Initiate the new build job
@@ -1154,11 +1154,11 @@ private:
             {
                 if (!error)
                 {
-                    TC_LOG_INFO("scripts.hotswap", ">> Successfully updated the build files!");
+                    EC_LOG_INFO("scripts.hotswap", ">> Successfully updated the build files!");
                 }
                 else
                 {
-                    TC_LOG_INFO("scripts.hotswap", ">> Failed to update the build files at \"{}\", "
+                    EC_LOG_INFO("scripts.hotswap", ">> Failed to update the build files at \"{}\", "
                                 "it's possible that recently added sources are not included "
                                 "in your next builds, rerun CMake manually.",
                                 BuiltInConfig::GetBuildDirectory());
@@ -1174,7 +1174,7 @@ private:
                     if (sWorld->getBoolConfig(CONFIG_HOTSWAP_INSTALL_ENABLED))
                     {
                         // Continue with the installation when it's enabled
-                        TC_LOG_INFO("scripts.hotswap",
+                        EC_LOG_INFO("scripts.hotswap",
                                     ">> Successfully build module {}, continue with installing...",
                                     _build_job->GetModuleName());
 
@@ -1183,13 +1183,13 @@ private:
                     }
 
                     // Skip the installation because it's disabled in config
-                    TC_LOG_INFO("scripts.hotswap",
+                    EC_LOG_INFO("scripts.hotswap",
                         ">> Successfully build module {}, skipped the installation.",
                         _build_job->GetModuleName());
                 }
                 else // Build wasn't successful
                 {
-                    TC_LOG_ERROR("scripts.hotswap",
+                    EC_LOG_ERROR("scripts.hotswap",
                         ">> The build of module {} failed! See the log for details.",
                         _build_job->GetModuleName());
                 }
@@ -1200,14 +1200,14 @@ private:
                 if (!error)
                 {
                     // Installation was successful
-                    TC_LOG_INFO("scripts.hotswap", ">> Successfully installed module {} in {}s",
+                    EC_LOG_INFO("scripts.hotswap", ">> Successfully installed module {} in {}s",
                         _build_job->GetModuleName(),
                         _build_job->GetTimeFromStart() / IN_MILLISECONDS);
                 }
                 else
                 {
                     // Installation wasn't successful
-                    TC_LOG_INFO("scripts.hotswap",
+                    EC_LOG_INFO("scripts.hotswap",
                         ">> The installation of module {} failed! See the log for details.",
                         _build_job->GetModuleName());
                 }
@@ -1226,7 +1226,7 @@ private:
     {
         ASSERT(_build_job, "There isn't any active build job!");
 
-        TC_LOG_INFO("scripts.hotswap", "Rerunning CMake because there were sources added or removed...");
+        EC_LOG_INFO("scripts.hotswap", "Rerunning CMake because there were sources added or removed...");
 
         _build_job->UpdateCurrentJob(BuildJobType::BUILD_JOB_RERUN_CMAKE,
             InvokeAsyncCMakeCommand(BuiltInConfig::GetBuildDirectory()));
@@ -1237,7 +1237,7 @@ private:
     {
         ASSERT(_build_job, "There isn't any active build job!");
 
-        TC_LOG_INFO("scripts.hotswap", "Starting asynchronous build job for module {}...",
+        EC_LOG_INFO("scripts.hotswap", "Starting asynchronous build job for module {}...",
                     _build_job->GetModuleName());
 
         _build_job->UpdateCurrentJob(BuildJobType::BUILD_JOB_COMPILE,
@@ -1252,7 +1252,7 @@ private:
     {
         ASSERT(_build_job, "There isn't any active build job!");
 
-        TC_LOG_INFO("scripts.hotswap", "Starting asynchronous install job for module {}...",
+        EC_LOG_INFO("scripts.hotswap", "Starting asynchronous install job for module {}...",
                     _build_job->GetModuleName());
 
         _build_job->UpdateCurrentJob(BuildJobType::BUILD_JOB_INSTALL,
@@ -1268,7 +1268,7 @@ private:
     /// since most users will forget this.
     void DoCMakePrefixCorrectionIfNeeded()
     {
-        TC_LOG_INFO("scripts.hotswap", "Correcting your CMAKE_INSTALL_PREFIX in \"{}\"...",
+        EC_LOG_INFO("scripts.hotswap", "Correcting your CMAKE_INSTALL_PREFIX in \"{}\"...",
                     BuiltInConfig::GetBuildDirectory());
 
         auto const cmake_cache_path = fs::absolute("CMakeCache.txt",
@@ -1280,7 +1280,7 @@ private:
             boost::system::error_code error;
             if (!fs::exists(cmake_cache_path, error))
             {
-                TC_LOG_ERROR("scripts.hotswap", ">> CMake cache \"{}\" doesn't exist, "
+                EC_LOG_ERROR("scripts.hotswap", ">> CMake cache \"{}\" doesn't exist, "
                     "set the \"BuildDirectory\" option in your worldserver.conf to point"
                     "to your build directory!",
                     cmake_cache_path.generic_string());
@@ -1292,7 +1292,7 @@ private:
         }())
             return;
 
-        TC_LOG_TRACE("scripts.hotswap", "Checking CMake cache (\"{}\") "
+        EC_LOG_TRACE("scripts.hotswap", "Checking CMake cache (\"{}\") "
                      "for the correct CMAKE_INSTALL_PREFIX location...",
                      cmake_cache_path.generic_string());
 
@@ -1301,7 +1301,7 @@ private:
             std::ifstream in(cmake_cache_path.generic_string());
             if (!in.is_open())
             {
-                TC_LOG_ERROR("scripts.hotswap", ">> Failed to read the CMake cache at \"{}\"!",
+                EC_LOG_ERROR("scripts.hotswap", ">> Failed to read the CMake cache at \"{}\"!",
                     cmake_cache_path.generic_string());
 
                 return;
@@ -1328,7 +1328,7 @@ private:
 
                 auto current_path = fs::current_path();
 
-            #if TRINITY_PLATFORM != TRINITY_PLATFORM_WINDOWS
+            #if EURYBIA_PLATFORM != EURYBIA_PLATFORM_WINDOWS
                 // The worldserver location is ${CMAKE_INSTALL_PREFIX}/bin
                 // on all other platforms then windows
                 current_path = current_path.parent_path();
@@ -1356,19 +1356,19 @@ private:
                     if (is_in_path)
                         return;
 
-                    TC_LOG_INFO("scripts.hotswap", ">> Found outdated CMAKE_INSTALL_PREFIX (\"{}\"), "
+                    EC_LOG_INFO("scripts.hotswap", ">> Found outdated CMAKE_INSTALL_PREFIX (\"{}\"), "
                         "worldserver is currently installed at {}",
                         value.generic_string(), current_path.generic_string());
                 }
                 else
                 {
-                    TC_LOG_INFO("scripts.hotswap", ">> CMAKE_INSTALL_PREFIX is equal to the current path of execution.");
+                    EC_LOG_INFO("scripts.hotswap", ">> CMAKE_INSTALL_PREFIX is equal to the current path of execution.");
                     return;
                 }
             }
         }
 
-        TC_LOG_INFO("scripts.hotswap", "Invoking CMake cache correction...");
+        EC_LOG_INFO("scripts.hotswap", "Invoking CMake cache correction...");
 
         auto const error = InvokeCMakeCommand(
             "-DCMAKE_INSTALL_PREFIX:PATH=" + fs::current_path().generic_string(),
@@ -1376,12 +1376,12 @@ private:
 
         if (error)
         {
-            TC_LOG_ERROR("scripts.hotswap", ">> Failed to update the CMAKE_INSTALL_PREFIX! "
+            EC_LOG_ERROR("scripts.hotswap", ">> Failed to update the CMAKE_INSTALL_PREFIX! "
                 "This could lead to unexpected behaviour!");
         }
         else
         {
-            TC_LOG_ERROR("scripts.hotswap", ">> Successfully corrected your CMAKE_INSTALL_PREFIX variable"
+            EC_LOG_ERROR("scripts.hotswap", ">> Successfully corrected your CMAKE_INSTALL_PREFIX variable"
                          "to point at your current path of execution.");
         }
     }
@@ -1429,7 +1429,7 @@ private:
     // the current job has finished
     bool terminate_early;
 
-    // The path to the tc_scripts temporary cache
+    // The path to the ec_scripts temporary cache
     fs::path temporary_cache_path_;
 };
 
@@ -1472,7 +1472,7 @@ static char const* ActionToString(efsw::Action action)
 void LibraryUpdateListener::handleFileAction(efsw::WatchID watchid, std::string const& dir,
     std::string const& filename, efsw::Action action, std::string oldFilename)
 {
-    // TC_LOG_TRACE("scripts.hotswap", "Library listener detected change on possible module \"{}\ ({})".", filename, ActionToString(action));
+    // EC_LOG_TRACE("scripts.hotswap", "Library listener detected change on possible module \"{}\ ({})".", filename, ActionToString(action));
 
     // Split moved actions into a delete and an add action
     if (action == efsw::Action::Moved)
@@ -1495,17 +1495,17 @@ void LibraryUpdateListener::handleFileAction(efsw::WatchID watchid, std::string 
         switch (action)
         {
             case efsw::Actions::Add:
-                TC_LOG_TRACE("scripts.hotswap", ">> Loading \"{}\" ({})...",
+                EC_LOG_TRACE("scripts.hotswap", ">> Loading \"{}\" ({})...",
                     path.generic_string(), ActionToString(action));
                 reloader->QueueSharedLibraryChanged(path);
                 break;
             case efsw::Actions::Delete:
-                TC_LOG_TRACE("scripts.hotswap", ">> Unloading \"{}\" ({})...",
+                EC_LOG_TRACE("scripts.hotswap", ">> Unloading \"{}\" ({})...",
                     path.generic_string(), ActionToString(action));
                 reloader->QueueSharedLibraryChanged(path);
                 break;
             case efsw::Actions::Modified:
-                TC_LOG_TRACE("scripts.hotswap", ">> Reloading \"{}\" ({})...",
+                EC_LOG_TRACE("scripts.hotswap", ">> Reloading \"{}\" ({})...",
                     path.generic_string(), ActionToString(action));
                 reloader->QueueSharedLibraryChanged(path);
                 break;
@@ -1519,8 +1519,8 @@ void LibraryUpdateListener::handleFileAction(efsw::WatchID watchid, std::string 
 /// Returns true when the given path has a known C++ file extension
 static bool HasCXXSourceFileExtension(fs::path const& path)
 {
-    static Trinity::regex const regex("^\\.(h|hpp|c|cc|cpp)$");
-    return Trinity::regex_match(path.extension().generic_string(), regex);
+    static Eurybia::regex const regex("^\\.(h|hpp|c|cc|cpp)$");
+    return Eurybia::regex_match(path.extension().generic_string(), regex);
 }
 
 SourceUpdateListener::SourceUpdateListener(fs::path path, std::string script_module_name)
@@ -1529,12 +1529,12 @@ SourceUpdateListener::SourceUpdateListener(fs::path path, std::string script_mod
 {
     if (watcher_id_ >= 0)
     {
-        TC_LOG_TRACE("scripts.hotswap", ">> Attached the source recompiler to \"{}\".",
+        EC_LOG_TRACE("scripts.hotswap", ">> Attached the source recompiler to \"{}\".",
             path_.generic_string());
     }
     else
     {
-        TC_LOG_ERROR("scripts.hotswap", "Failed to initialize thesource recompiler on \"{}\".",
+        EC_LOG_ERROR("scripts.hotswap", "Failed to initialize thesource recompiler on \"{}\".",
             path_.generic_string());
     }
 }
@@ -1545,7 +1545,7 @@ SourceUpdateListener::~SourceUpdateListener()
     {
         sScriptReloadMgr->_fileWatcher.removeWatch(watcher_id_);
 
-        TC_LOG_TRACE("scripts.hotswap", ">> Detached the source recompiler from \"{}\".",
+        EC_LOG_TRACE("scripts.hotswap", ">> Detached the source recompiler from \"{}\".",
             path_.generic_string());
     }
 }
@@ -1553,7 +1553,7 @@ SourceUpdateListener::~SourceUpdateListener()
 void SourceUpdateListener::handleFileAction(efsw::WatchID watchid, std::string const& dir,
     std::string const& filename, efsw::Action action, std::string oldFilename)
 {
-    // TC_LOG_TRACE("scripts.hotswap", "Source listener detected change on possible file \"{}/{}\" ({}).", dir, filename, ActionToString(action));
+    // EC_LOG_TRACE("scripts.hotswap", "Source listener detected change on possible file \"{}/{}\" ({}).", dir, filename, ActionToString(action));
 
     // Skip the file change notification if the recompiler is disabled
     if (!sWorld->getBoolConfig(CONFIG_HOTSWAP_RECOMPILER_ENABLED))
@@ -1579,23 +1579,23 @@ void SourceUpdateListener::handleFileAction(efsw::WatchID watchid, std::string c
     /// Thread safe part
     sScriptReloadMgr->QueueMessage([=, this, path = std::move(path)](HotSwapScriptReloadMgr* reloader)
     {
-        TC_LOG_TRACE("scripts.hotswap", "Detected source change on module \"{}\", "
+        EC_LOG_TRACE("scripts.hotswap", "Detected source change on module \"{}\", "
             "queued for recompilation...", script_module_name_);
 
         switch (action)
         {
             case efsw::Actions::Add:
-                TC_LOG_TRACE("scripts.hotswap", "Source file {} of module {} was added.",
+                EC_LOG_TRACE("scripts.hotswap", "Source file {} of module {} was added.",
                     path.generic_string(), script_module_name_);
                 reloader->QueueAddSourceFile(script_module_name_, path);
                 break;
             case efsw::Actions::Delete:
-                TC_LOG_TRACE("scripts.hotswap", "Source file {} of module {} was deleted.",
+                EC_LOG_TRACE("scripts.hotswap", "Source file {} of module {} was deleted.",
                     path.generic_string(), script_module_name_);
                 reloader->QueueRemoveSourceFile(script_module_name_, path);
                 break;
             case efsw::Actions::Modified:
-                TC_LOG_TRACE("scripts.hotswap", "Source file {} of module {} was modified.",
+                EC_LOG_TRACE("scripts.hotswap", "Source file {} of module {} was modified.",
                     path.generic_string(), script_module_name_);
                 reloader->QueueModifySourceFile(script_module_name_, path);
                 break;
@@ -1628,4 +1628,4 @@ ScriptReloadMgr* ScriptReloadMgr::instance()
     return &instance;
 }
 
-#endif // #ifndef TRINITY_API_USE_DYNAMIC_LINKING
+#endif // #ifndef EURYBIA_API_USE_DYNAMIC_LINKING

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -1547,7 +1547,7 @@ class spell_kaelthas_mind_control : public SpellScript
     void FilterTargets(std::list<WorldObject*>& targets)
     {
         targets.remove(GetCaster()->GetVictim());
-        Trinity::Containers::RandomResize(targets, 3);
+        Eurybia::Containers::RandomResize(targets, 3);
     }
 
     void Register() override
@@ -1873,7 +1873,7 @@ class spell_kaelthas_pure_nether_beam : public SpellScript
 
     void FilterTargets(std::list<WorldObject*>& targets)
     {
-        Trinity::Containers::RandomResize(targets, 1);
+        Eurybia::Containers::RandomResize(targets, 1);
     }
 
     void HandleScript(SpellEffIndex /*effIndex*/)
@@ -2002,7 +2002,7 @@ class spell_kaelthas_nether_beam : public SpellScript
             for (ThreatReference const* ref : caster->GetThreatManager().GetUnsortedThreatList())
                 targets.push_back(ref->GetVictim());
 
-            Trinity::Containers::RandomResize(targets, 5);
+            Eurybia::Containers::RandomResize(targets, 5);
 
             for (Unit* target : targets)
                 caster->CastSpell(target, SPELL_NETHER_BEAM_CHAIN, true);

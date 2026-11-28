@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_GUILD_H
-#define TRINITYCORE_GUILD_H
+#ifndef EURYBIACORE_GUILD_H
+#define EURYBIACORE_GUILD_H
 
 #include "DatabaseEnvFwd.h"
 #include "ObjectGuid.h"
@@ -231,7 +231,7 @@ enum GuildMemberFlags
 };
 
 // Emblem info
-class TC_GAME_API EmblemInfo
+class EC_GAME_API EmblemInfo
 {
     public:
         EmblemInfo() : m_style(0), m_color(0), m_borderStyle(0), m_borderColor(0), m_backgroundColor(0) { }
@@ -284,7 +284,7 @@ class GuildBankRightsAndSlots
 
 using SlotIds = std::set<uint8>;
 
-class TC_GAME_API Guild
+class EC_GAME_API Guild
 {
     private:
         // Class representing guild member
@@ -740,8 +740,8 @@ class TC_GAME_API Guild
         EmblemInfo const& GetEmblemInfo() const { return m_emblemInfo; }
         void ResetTimes();
 
-        Trinity::unique_weak_ptr<Guild> GetWeakPtr() const { return m_weakRef; }
-        void SetWeakPtr(Trinity::unique_weak_ptr<Guild> weakRef) { m_weakRef = std::move(weakRef); }
+        Eurybia::unique_weak_ptr<Guild> GetWeakPtr() const { return m_weakRef; }
+        void SetWeakPtr(Eurybia::unique_weak_ptr<Guild> weakRef) { m_weakRef = std::move(weakRef); }
 
     protected:
         ObjectGuid::LowType m_id;
@@ -763,7 +763,7 @@ class TC_GAME_API Guild
         LogHolder<EventLogEntry> m_eventLog;
         std::array<LogHolder<BankEventLogEntry>, GUILD_BANK_MAX_TABS + 1> m_bankEventLog = {};
 
-        Trinity::unique_weak_ptr<Guild> m_weakRef;
+        Eurybia::unique_weak_ptr<Guild> m_weakRef;
 
     private:
         inline uint8 _GetRanksSize() const { return uint8(m_ranks.size()); }

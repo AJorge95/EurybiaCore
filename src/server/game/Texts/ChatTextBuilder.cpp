@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -20,7 +20,7 @@
 #include "ObjectMgr.h"
 #include <cstdarg>
 
-std::size_t Trinity::BroadcastTextBuilder::operator()(WorldPacket* data, LocaleConstant locale) const
+std::size_t Eurybia::BroadcastTextBuilder::operator()(WorldPacket* data, LocaleConstant locale) const
 {
     BroadcastTextEntry const* bct = sObjectMgr->GetBroadcastText(_textId);
     WorldPackets::Chat::Chat chat;
@@ -32,7 +32,7 @@ std::size_t Trinity::BroadcastTextBuilder::operator()(WorldPacket* data, LocaleC
     return chat.TargetGUIDPos;
 }
 
-void Trinity::CustomChatTextBuilder::operator()(WorldPacket& data, LocaleConstant locale) const
+void Eurybia::CustomChatTextBuilder::operator()(WorldPacket& data, LocaleConstant locale) const
 {
     WorldPackets::Chat::Chat chat;
     chat.Initialize(_msgType, _language, _source, _target, _text, 0, "", locale);
@@ -41,9 +41,9 @@ void Trinity::CustomChatTextBuilder::operator()(WorldPacket& data, LocaleConstan
     data = chat.Move();
 }
 
-void Trinity::TrinityStringChatBuilder::operator()(WorldPacket& data, LocaleConstant locale) const
+void Eurybia::EurybiaStringChatBuilder::operator()(WorldPacket& data, LocaleConstant locale) const
 {
-    char const* text = sObjectMgr->GetTrinityString(_textId, locale);
+    char const* text = sObjectMgr->GetEurybiaString(_textId, locale);
 
     WorldPackets::Chat::Chat chat;
     chat.Initialize(_msgType, LANG_UNIVERSAL, _source, _target, "", 0, "", locale);

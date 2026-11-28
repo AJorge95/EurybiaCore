@@ -4,7 +4,7 @@
 
 ## Source and runtime impact
 
-- Upstream TrinityCore revision:
+- Base source revision (if applicable):
 - Client target: WoW 3.3.5a, build 12340
 - Database/configuration/release impact:
 - Production impact: none / describe

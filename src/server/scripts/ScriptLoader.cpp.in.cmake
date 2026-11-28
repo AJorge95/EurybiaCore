@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -18,45 +18,45 @@
 // This file was created automatically from your script configuration!
 // Use CMake to reconfigure this file, never change it on your own!
 
-#cmakedefine TRINITY_IS_DYNAMIC_SCRIPTLOADER
+#cmakedefine EURYBIA_IS_DYNAMIC_SCRIPTLOADER
 
 #include "Define.h"
 
-@TRINITY_SCRIPTS_FORWARD_DECL@
-#ifdef TRINITY_IS_DYNAMIC_SCRIPTLOADER
+@EURYBIA_SCRIPTS_FORWARD_DECL@
+#ifdef EURYBIA_IS_DYNAMIC_SCRIPTLOADER
 #  include "revision_data.h"
-#  define TC_SCRIPT_API TC_API_EXPORT
+#  define EC_SCRIPT_API EC_API_EXPORT
 extern "C" {
 
 /// Exposed in script modules to return the script module revision hash.
-TC_SCRIPT_API char const* GetScriptModuleRevisionHash()
+EC_SCRIPT_API char const* GetScriptModuleRevisionHash()
 {
-    return TRINITY_GIT_COMMIT_HASH;
+    return EURYBIA_GIT_COMMIT_HASH;
 }
 
 /// Exposed in script module to return the name of the script module
 /// contained in this shared library.
-TC_SCRIPT_API char const* GetScriptModule()
+EC_SCRIPT_API char const* GetScriptModule()
 {
-    return "@TRINITY_CURRENT_SCRIPT_PROJECT@";
+    return "@EURYBIA_CURRENT_SCRIPT_PROJECT@";
 }
 
 #else
 #  include "ScriptLoader.h"
-#  define TC_SCRIPT_API
+#  define EC_SCRIPT_API
 #endif
 
 /// Exposed in script modules to register all scripts to the ScriptMgr.
-TC_SCRIPT_API void AddScripts()
+EC_SCRIPT_API void AddScripts()
 {
-@TRINITY_SCRIPTS_INVOKE@}
+@EURYBIA_SCRIPTS_INVOKE@}
 
 /// Exposed in script modules to get the build directive of the module.
-TC_SCRIPT_API char const* GetBuildDirective()
+EC_SCRIPT_API char const* GetBuildDirective()
 {
-    return TRINITY_BUILD_TYPE;
+    return EURYBIA_BUILD_TYPE;
 }
 
-#ifdef TRINITY_IS_DYNAMIC_SCRIPTLOADER
+#ifdef EURYBIA_IS_DYNAMIC_SCRIPTLOADER
 } // extern "C"
 #endif

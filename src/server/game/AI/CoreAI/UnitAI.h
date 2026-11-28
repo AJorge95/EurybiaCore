@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_UNITAI_H
-#define TRINITY_UNITAI_H
+#ifndef EURYBIA_UNITAI_H
+#define EURYBIA_UNITAI_H
 
 #include "Errors.h"
 #include "EventMap.h"
@@ -55,7 +55,7 @@ enum class SelectTargetMethod
 };
 
 // default predicate function to select target based on distance, player and/or aura criteria
-struct TC_GAME_API DefaultTargetSelector
+struct EC_GAME_API DefaultTargetSelector
 {
     public:
         // unit: the reference unit
@@ -76,7 +76,7 @@ struct TC_GAME_API DefaultTargetSelector
 
 // Target selector for spell casts checking range, auras and attributes
 /// @todo Add more checks from Spell::CheckCast
-struct TC_GAME_API SpellTargetSelector
+struct EC_GAME_API SpellTargetSelector
 {
     public:
         SpellTargetSelector(Unit* caster, uint32 spellId);
@@ -90,7 +90,7 @@ struct TC_GAME_API SpellTargetSelector
 // Very simple target selector, will just skip main target
 // NOTE: When passing to UnitAI::SelectTarget remember to use 0 as position for random selection
 //       because tank will not be in the temporary list
-struct TC_GAME_API NonTankTargetSelector
+struct EC_GAME_API NonTankTargetSelector
 {
     public:
         NonTankTargetSelector(Unit* source, bool playerOnly = true) : _source(source), _playerOnly(playerOnly) { }
@@ -102,7 +102,7 @@ struct TC_GAME_API NonTankTargetSelector
 };
 
 // Simple selector for units using mana
-struct TC_GAME_API PowerUsersSelector
+struct EC_GAME_API PowerUsersSelector
 {
     public:
         PowerUsersSelector(Unit const* unit, Powers power, float dist, bool playerOnly) : _me(unit), _power(power), _dist(dist), _playerOnly(playerOnly) { }
@@ -115,7 +115,7 @@ struct TC_GAME_API PowerUsersSelector
         bool const _playerOnly;
 };
 
-struct TC_GAME_API FarthestTargetSelector
+struct EC_GAME_API FarthestTargetSelector
 {
     public:
         FarthestTargetSelector(Unit const* unit, float dist, bool playerOnly, bool inLos) : _me(unit), _dist(dist), _playerOnly(playerOnly), _inLos(inLos) {}
@@ -128,7 +128,7 @@ struct TC_GAME_API FarthestTargetSelector
         bool _inLos;
 };
 
-class TC_GAME_API UnitAI
+class EC_GAME_API UnitAI
 {
     protected:
         Unit* const me;

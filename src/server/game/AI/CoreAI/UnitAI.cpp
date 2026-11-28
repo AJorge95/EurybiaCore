@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -240,7 +240,7 @@ Unit* UnitAI::FinalizeTargetSelection(std::list<Unit*>& targetList, SelectTarget
         case SelectTargetMethod::MinDistance:
             return targetList.front();
         case SelectTargetMethod::Random:
-            return Trinity::Containers::SelectRandomContainerElement(targetList);
+            return Eurybia::Containers::SelectRandomContainerElement(targetList);
         default:
             break;
     }
@@ -292,7 +292,7 @@ bool UnitAI::PrepareTargetListSelection(std::list<Unit*>& targetList, SelectTarg
 
     // right now, list is unsorted for DISTANCE types - re-sort by SelectTargetMethod::MaxDistance
     if (targetType == SelectTargetMethod::MaxDistance || targetType == SelectTargetMethod::MinDistance)
-        targetList.sort(Trinity::ObjectDistanceOrderPred(me, targetType == SelectTargetMethod::MinDistance));
+        targetList.sort(Eurybia::ObjectDistanceOrderPred(me, targetType == SelectTargetMethod::MinDistance));
 
     // now the list is MAX sorted, reverse for MIN types
     if (targetType == SelectTargetMethod::MinThreat)
@@ -314,7 +314,7 @@ void UnitAI::FinalizeTargetListSelection(std::list<Unit*>& targetList, uint32 nu
         return;
 
     if (targetType == SelectTargetMethod::Random)
-        Trinity::Containers::RandomResize(targetList, num);
+        Eurybia::Containers::RandomResize(targetList, num);
     else
         targetList.resize(num);
 }

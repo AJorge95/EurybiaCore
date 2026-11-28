@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_CELLIMPL_H
-#define TRINITY_CELLIMPL_H
+#ifndef EURYBIA_CELLIMPL_H
+#define EURYBIA_CELLIMPL_H
 
 #include <cmath>
 
@@ -36,12 +36,12 @@ inline CellArea Cell::CalculateCellArea(float x, float y, float radius)
 {
     if (radius <= 0.0f)
     {
-        CellCoord center = Trinity::ComputeCellCoord(x, y).normalize();
+        CellCoord center = Eurybia::ComputeCellCoord(x, y).normalize();
         return CellArea(center, center);
     }
 
-    CellCoord centerX = Trinity::ComputeCellCoord(x - radius, y - radius).normalize();
-    CellCoord centerY = Trinity::ComputeCellCoord(x + radius, y + radius).normalize();
+    CellCoord centerX = Eurybia::ComputeCellCoord(x - radius, y - radius).normalize();
+    CellCoord centerY = Eurybia::ComputeCellCoord(x + radius, y + radius).normalize();
 
     return CellArea(centerX, centerY);
 }
@@ -167,7 +167,7 @@ inline void Cell::VisitCircle(TypeContainerVisitor<T, CONTAINER>& visitor, Map& 
 template<class T>
 inline void Cell::VisitGridObjects(WorldObject const* center_obj, T& visitor, float radius, bool dont_load /*= true*/)
 {
-    CellCoord p(Trinity::ComputeCellCoord(center_obj->GetPositionX(), center_obj->GetPositionY()));
+    CellCoord p(Eurybia::ComputeCellCoord(center_obj->GetPositionX(), center_obj->GetPositionY()));
     Cell cell(p);
     if (dont_load)
         cell.SetNoCreate();
@@ -179,7 +179,7 @@ inline void Cell::VisitGridObjects(WorldObject const* center_obj, T& visitor, fl
 template<class T>
 inline void Cell::VisitWorldObjects(WorldObject const* center_obj, T& visitor, float radius, bool dont_load /*= true*/)
 {
-    CellCoord p(Trinity::ComputeCellCoord(center_obj->GetPositionX(), center_obj->GetPositionY()));
+    CellCoord p(Eurybia::ComputeCellCoord(center_obj->GetPositionX(), center_obj->GetPositionY()));
     Cell cell(p);
     if (dont_load)
         cell.SetNoCreate();
@@ -191,7 +191,7 @@ inline void Cell::VisitWorldObjects(WorldObject const* center_obj, T& visitor, f
 template<class T>
 inline void Cell::VisitAllObjects(WorldObject const* center_obj, T& visitor, float radius, bool dont_load /*= true*/)
 {
-    CellCoord p(Trinity::ComputeCellCoord(center_obj->GetPositionX(), center_obj->GetPositionY()));
+    CellCoord p(Eurybia::ComputeCellCoord(center_obj->GetPositionX(), center_obj->GetPositionY()));
     Cell cell(p);
     if (dont_load)
         cell.SetNoCreate();
@@ -205,7 +205,7 @@ inline void Cell::VisitAllObjects(WorldObject const* center_obj, T& visitor, flo
 template<class T>
 inline void Cell::VisitGridObjects(float x, float y, Map* map, T& visitor, float radius, bool dont_load /*= true*/)
 {
-    CellCoord p(Trinity::ComputeCellCoord(x, y));
+    CellCoord p(Eurybia::ComputeCellCoord(x, y));
     Cell cell(p);
     if (dont_load)
         cell.SetNoCreate();
@@ -217,7 +217,7 @@ inline void Cell::VisitGridObjects(float x, float y, Map* map, T& visitor, float
 template<class T>
 inline void Cell::VisitWorldObjects(float x, float y, Map* map, T& visitor, float radius, bool dont_load /*= true*/)
 {
-    CellCoord p(Trinity::ComputeCellCoord(x, y));
+    CellCoord p(Eurybia::ComputeCellCoord(x, y));
     Cell cell(p);
     if (dont_load)
         cell.SetNoCreate();
@@ -229,7 +229,7 @@ inline void Cell::VisitWorldObjects(float x, float y, Map* map, T& visitor, floa
 template<class T>
 inline void Cell::VisitAllObjects(float x, float y, Map* map, T& visitor, float radius, bool dont_load /*= true*/)
 {
-    CellCoord p(Trinity::ComputeCellCoord(x, y));
+    CellCoord p(Eurybia::ComputeCellCoord(x, y));
     Cell cell(p);
     if (dont_load)
         cell.SetNoCreate();

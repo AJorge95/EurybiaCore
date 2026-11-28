@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_COMMONHELPERS_H
-#define TRINITY_COMMONHELPERS_H
+#ifndef EURYBIA_COMMONHELPERS_H
+#define EURYBIA_COMMONHELPERS_H
 
 #include "EventProcessor.h"
 #include "Define.h"
@@ -25,7 +25,7 @@
 class Creature;
 class Player;
 
-struct TC_GAME_API StartCombatArgs
+struct EC_GAME_API StartCombatArgs
 {
     StartCombatArgs() {}
     StartCombatArgs& SetAvoidTargetVictim(bool value) { AvoidTargetVictim = value; return *this; }
@@ -37,20 +37,20 @@ struct TC_GAME_API StartCombatArgs
     float Distance = 0.f;
 };
 
-namespace Trinity
+namespace Eurybia
 {
     namespace Helpers
     {
         namespace Entity
         {
             // Return values range from 0 (left-most spec) to 2 (right-most spec). If two specs have the same number of talent points, the left-most of those specs is returned.
-            TC_GAME_API uint8 GetPlayerSpecialization(Player const* who);
-            TC_GAME_API bool IsPlayerHealer(Player const* who);
+            EC_GAME_API uint8 GetPlayerSpecialization(Player const* who);
+            EC_GAME_API bool IsPlayerHealer(Player const* who);
             bool IsPlayerRangedAttacker(Player const* who);
         }
         namespace Events
         {
-            class TC_GAME_API SetAggresiveStateEvent : public BasicEvent
+            class EC_GAME_API SetAggresiveStateEvent : public BasicEvent
             {
                 public:
                     SetAggresiveStateEvent(Creature* owner, bool startCombat = true, ObjectGuid summonerGUID = ObjectGuid::Empty, StartCombatArgs const& combatArgs = { });
@@ -67,4 +67,4 @@ namespace Trinity
     }
 }
 
-#endif //TRINITY_COMMONHELPERS_H
+#endif //EURYBIA_COMMONHELPERS_H

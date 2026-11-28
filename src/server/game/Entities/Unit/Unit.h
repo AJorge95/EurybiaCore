@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -105,7 +105,7 @@ namespace Movement
 
 typedef std::list<Unit*> UnitList;
 
-class TC_GAME_API DispelableAura
+class EC_GAME_API DispelableAura
 {
     public:
         DispelableAura(Aura* aura, int32 dispelChance, uint8 dispelCharges);
@@ -282,8 +282,8 @@ enum UnitState : uint32
     UNIT_STATE_ALL_STATE           = 0xffffffff
 };
 
-TC_GAME_API extern float baseMoveSpeed[MAX_MOVE_TYPE];
-TC_GAME_API extern float playerBaseMoveSpeed[MAX_MOVE_TYPE];
+EC_GAME_API extern float baseMoveSpeed[MAX_MOVE_TYPE];
+EC_GAME_API extern float playerBaseMoveSpeed[MAX_MOVE_TYPE];
 
 enum class MovementChangeType : uint8
 {
@@ -440,7 +440,7 @@ struct CleanDamage
 struct CalcDamageInfo;
 struct SpellNonMeleeDamage;
 
-class TC_GAME_API DamageInfo
+class EC_GAME_API DamageInfo
 {
     private:
         Unit* const m_attacker;
@@ -483,7 +483,7 @@ class TC_GAME_API DamageInfo
         uint32 GetHitMask() const;
 };
 
-class TC_GAME_API HealInfo
+class EC_GAME_API HealInfo
 {
     private:
         Unit* const _healer;
@@ -512,7 +512,7 @@ class TC_GAME_API HealInfo
         uint32 GetHitMask() const;
 };
 
-class TC_GAME_API ProcEventInfo
+class EC_GAME_API ProcEventInfo
 {
     public:
         ProcEventInfo(Unit* actor, Unit* actionTarget, uint32 typeMask,
@@ -575,7 +575,7 @@ struct CalcDamageInfo
 };
 
 // Spell damage info structure based on structure sending in SMSG_SPELLNONMELEEDAMAGELOG opcode
-struct TC_GAME_API SpellNonMeleeDamage
+struct EC_GAME_API SpellNonMeleeDamage
 {
     SpellNonMeleeDamage(Unit* _attacker, Unit* _target, uint32 _SpellID, uint32 _schoolMask)
         : target(_target), attacker(_attacker), SpellID(_SpellID), damage(0), overkill(0), schoolMask(_schoolMask),
@@ -683,7 +683,7 @@ enum ActionBarIndex
 
 #define MAX_UNIT_ACTION_BAR_INDEX (ACTION_BAR_INDEX_END-ACTION_BAR_INDEX_START)
 
-struct TC_GAME_API CharmInfo
+struct EC_GAME_API CharmInfo
 {
     public:
         explicit CharmInfo(Unit* unit);
@@ -779,7 +779,7 @@ struct PositionUpdateInfo
 #define ATTACK_DISPLAY_DELAY 200
 #define MAX_PLAYER_STEALTH_DETECT_RANGE 30.0f               // max distance for detection targets by player
 
-class TC_GAME_API Unit : public WorldObject
+class EC_GAME_API Unit : public WorldObject
 {
     friend class WorldSession;
     public:
@@ -1749,7 +1749,7 @@ class TC_GAME_API Unit : public WorldObject
         bool CreateVehicleKit(uint32 id, uint32 creatureEntry);
         void RemoveVehicleKit();
         Vehicle* GetVehicleKit() const { return m_vehicleKit.get(); }
-        Trinity::unique_weak_ptr<Vehicle> GetVehicleKitWeakPtr() const { return m_vehicleKit; }
+        Eurybia::unique_weak_ptr<Vehicle> GetVehicleKitWeakPtr() const { return m_vehicleKit; }
         Vehicle* GetVehicle() const { return m_vehicle; }
         void SetVehicle(Vehicle* vehicle) { m_vehicle = vehicle; }
         bool IsOnVehicle(Unit const* vehicle) const;
@@ -1914,7 +1914,7 @@ class TC_GAME_API Unit : public WorldObject
         uint32 m_regenTimer;
 
         Vehicle* m_vehicle;
-        Trinity::unique_trackable_ptr<Vehicle> m_vehicleKit;
+        Eurybia::unique_trackable_ptr<Vehicle> m_vehicleKit;
 
         uint32 m_unitTypeMask;
         LiquidTypeEntry const* _lastLiquid;
@@ -2006,7 +2006,7 @@ class TC_GAME_API Unit : public WorldObject
         /* Player Movement fields END*/
 };
 
-namespace Trinity
+namespace Eurybia
 {
     // Binary predicate for sorting Units based on percent value of a power
     class PowerPctOrderPred

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,12 +15,12 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_UNIQUE_TRACKABLE_PTR_H
-#define TRINITYCORE_UNIQUE_TRACKABLE_PTR_H
+#ifndef EURYBIACORE_UNIQUE_TRACKABLE_PTR_H
+#define EURYBIACORE_UNIQUE_TRACKABLE_PTR_H
 
 #include <memory>
 
-namespace Trinity
+namespace Eurybia
 {
 template <typename T>
 class unique_trackable_ptr;
@@ -152,7 +152,7 @@ private:
 };
 
 /**
- * \brief Trinity::unique_trackable_ptr companion class, replicating what std::weak_ptr is to std::shared_ptr
+ * \brief Eurybia::unique_trackable_ptr companion class, replicating what std::weak_ptr is to std::shared_ptr
  * \tparam T Type of held object
  */
 template <typename T>
@@ -491,4 +491,4 @@ unique_strong_ref_ptr<To> dynamic_pointer_cast(unique_strong_ref_ptr<From>&& oth
 }
 }
 
-#endif // TRINITYCORE_UNIQUE_TRACKABLE_PTR_H
+#endif // EURYBIACORE_UNIQUE_TRACKABLE_PTR_H

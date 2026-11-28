@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -575,7 +575,7 @@ class spell_dk_corpse_explosion : public SpellScript
                 FinishCast(SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW);
                 return;
             }
-            target = Trinity::Containers::SelectRandomContainerElement(targets);
+            target = Eurybia::Containers::SelectRandomContainerElement(targets);
             targets.clear();
             targets.push_back(target);
         }
@@ -791,7 +791,7 @@ class spell_dk_death_pact : public SpellScript
             return;
         }
 
-        Trinity::Containers::RandomResize(targetList, 1);
+        Eurybia::Containers::RandomResize(targetList, 1);
     }
 
     void Register() override
@@ -1694,7 +1694,7 @@ class spell_dk_raise_dead : public SpellScript
             return;
         }
 
-        WorldObject* target = Trinity::Containers::SelectRandomContainerElement(targets);
+        WorldObject* target = Eurybia::Containers::SelectRandomContainerElement(targets);
         targets.clear();
         targets.push_back(target);
         _corpse = true;

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,24 +15,24 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITYCORE_TIMEZONE_H
-#define TRINITYCORE_TIMEZONE_H
+#ifndef EURYBIACORE_TIMEZONE_H
+#define EURYBIACORE_TIMEZONE_H
 
 #include "Define.h"
 #include "Duration.h"
 #include <string>
 
-namespace Trinity::Timezone
+namespace Eurybia::Timezone
 {
-TC_COMMON_API Minutes GetOffsetByHash(uint32 hash);
+EC_COMMON_API Minutes GetOffsetByHash(uint32 hash);
 
 // Returns the time offset that must be added to UTC time to get localtime
-TC_COMMON_API Minutes GetSystemZoneOffsetAt(SystemTimePoint date);
-TC_COMMON_API Minutes GetSystemZoneOffset(bool applyDst = true);
+EC_COMMON_API Minutes GetSystemZoneOffsetAt(SystemTimePoint date);
+EC_COMMON_API Minutes GetSystemZoneOffset(bool applyDst = true);
 
-TC_COMMON_API std::string GetSystemZoneName();
+EC_COMMON_API std::string GetSystemZoneName();
 
-TC_COMMON_API std::string_view FindClosestClientSupportedTimezone(std::string_view currentTimezone, Minutes currentTimezoneOffset);
+EC_COMMON_API std::string_view FindClosestClientSupportedTimezone(std::string_view currentTimezone, Minutes currentTimezoneOffset);
 }
 
-#endif // TRINITYCORE_TIMEZONE_H
+#endif // EURYBIACORE_TIMEZONE_H

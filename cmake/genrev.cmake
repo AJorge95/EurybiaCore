@@ -1,4 +1,4 @@
-# This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+# This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
 #
 # This file is free software; as a special exception the author gives
 # unlimited permission to copy and/or distribute it, with or without
@@ -122,19 +122,19 @@ set(rev_month ${CMAKE_MATCH_2})
 set(rev_day ${CMAKE_MATCH_3})
 
 # Create the actual revision_data.h file from the above params
-cmake_host_system_information(RESULT TRINITY_BUILD_HOST_SYSTEM QUERY OS_NAME)
-cmake_host_system_information(RESULT TRINITY_BUILD_HOST_DISTRO QUERY DISTRIB_INFO)
-cmake_host_system_information(RESULT TRINITY_BUILD_HOST_SYSTEM_RELEASE QUERY OS_RELEASE)
+cmake_host_system_information(RESULT EURYBIA_BUILD_HOST_SYSTEM QUERY OS_NAME)
+cmake_host_system_information(RESULT EURYBIA_BUILD_HOST_DISTRO QUERY DISTRIB_INFO)
+cmake_host_system_information(RESULT EURYBIA_BUILD_HOST_SYSTEM_RELEASE QUERY OS_RELEASE)
 # on windows OS_RELEASE contains sub-type string tag like "Professional" instead of a version number and OS_VERSION has only build number
 # so we grab that with Get-CimInstance powershell cmdlet
 if(WIN32)
   execute_process(
     COMMAND powershell -NoProfile -Command "$v=(Get-CimInstance -ClassName Win32_OperatingSystem); '{0} ({1})' -f $v.Caption, $v.Version"
-    OUTPUT_VARIABLE TRINITY_BUILD_HOST_SYSTEM_RELEASE
+    OUTPUT_VARIABLE EURYBIA_BUILD_HOST_SYSTEM_RELEASE
 	OUTPUT_STRIP_TRAILING_WHITESPACE
   )
   # Remove "Microsoft Windows" from the result
-  string(REGEX REPLACE "^.* Windows " "" TRINITY_BUILD_HOST_SYSTEM_RELEASE ${TRINITY_BUILD_HOST_SYSTEM_RELEASE})
+  string(REGEX REPLACE "^.* Windows " "" EURYBIA_BUILD_HOST_SYSTEM_RELEASE ${EURYBIA_BUILD_HOST_SYSTEM_RELEASE})
 endif()
 
 if(CMAKE_SCRIPT_MODE_FILE)

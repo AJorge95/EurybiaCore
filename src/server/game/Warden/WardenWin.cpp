@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -49,7 +49,7 @@ WardenWin::WardenWin() : Warden(), _serverTicks(0)
     {
         auto& [checks, checksIt] = _checks[category];
         checks = sWardenCheckMgr->GetAvailableChecks(category);
-        Trinity::Containers::RandomShuffle(checks);
+        Eurybia::Containers::RandomShuffle(checks);
         checksIt = checks.begin();
     }
 }
@@ -58,7 +58,7 @@ void WardenWin::Init(WorldSession* session, SessionKey const& K)
 {
     _session = session;
     // Generate Warden Key
-    SessionKeyGenerator<Trinity::Crypto::SHA1> WK(K);
+    SessionKeyGenerator<Eurybia::Crypto::SHA1> WK(K);
     WK.Generate(_inputKey.data(), _inputKey.size());
     WK.Generate(_outputKey.data(), _outputKey.size());
 
@@ -66,16 +66,16 @@ void WardenWin::Init(WorldSession* session, SessionKey const& K)
 
     _inputCrypto.Init(_inputKey);
     _outputCrypto.Init(_outputKey);
-    TC_LOG_DEBUG("warden", "Server side warden for client {} initializing...", session->GetAccountId());
-    TC_LOG_DEBUG("warden", "C->S Key: {}", ByteArrayToHexStr(_inputKey));
-    TC_LOG_DEBUG("warden", "S->C Key: {}", ByteArrayToHexStr(_outputKey));
-    TC_LOG_DEBUG("warden", "  Seed: {}", ByteArrayToHexStr(_seed));
-    TC_LOG_DEBUG("warden", "Loading Module...");
+    EC_LOG_DEBUG("warden", "Server side warden for client {} initializing...", session->GetAccountId());
+    EC_LOG_DEBUG("warden", "C->S Key: {}", ByteArrayToHexStr(_inputKey));
+    EC_LOG_DEBUG("warden", "S->C Key: {}", ByteArrayToHexStr(_outputKey));
+    EC_LOG_DEBUG("warden", "  Seed: {}", ByteArrayToHexStr(_seed));
+    EC_LOG_DEBUG("warden", "Loading Module...");
 
     MakeModuleForClient();
 
-    TC_LOG_DEBUG("warden", "Module Key: {}", ByteArrayToHexStr(_module->Key));
-    TC_LOG_DEBUG("warden", "Module ID: {}", ByteArrayToHexStr(_module->Id));
+    EC_LOG_DEBUG("warden", "Module Key: {}", ByteArrayToHexStr(_module->Key));
+    EC_LOG_DEBUG("warden", "Module ID: {}", ByteArrayToHexStr(_module->Id));
     RequestModule();
 }
 
@@ -89,7 +89,7 @@ void WardenWin::InitializeModuleForClient(ClientWardenModule& module)
 
 void WardenWin::InitializeModule()
 {
-    TC_LOG_DEBUG("warden", "Initialize module");
+    EC_LOG_DEBUG("warden", "Initialize module");
 
     // Create packet structure
     WardenInitModuleRequest Request;
@@ -146,7 +146,7 @@ void WardenWin::InitializeModule()
 
 void WardenWin::RequestHash()
 {
-    TC_LOG_DEBUG("warden", "Request hash");
+    EC_LOG_DEBUG("warden", "Request hash");
 
     // Create packet structure
     WardenHashRequest Request;
@@ -164,16 +164,16 @@ void WardenWin::RequestHash()
 void WardenWin::HandleHashResult(ByteBuffer &buff)
 {
     // Verify key
-    Trinity::Crypto::SHA1::Digest response;
+    Eurybia::Crypto::SHA1::Digest response;
     buff.read(response);
     if (response != Module.ClientKeySeedHash)
     {
         char const* penalty = ApplyPenalty(nullptr);
-        TC_LOG_WARN("warden", "{} failed hash reply. Action: {}", _session->GetPlayerInfo(), penalty);
+        EC_LOG_WARN("warden", "{} failed hash reply. Action: {}", _session->GetPlayerInfo(), penalty);
         return;
     }
 
-    TC_LOG_DEBUG("warden", "Request hash reply: succeed");
+    EC_LOG_DEBUG("warden", "Request hash reply: succeed");
 
     // Change keys here
     _inputKey = Module.ClientKeySeed;
@@ -194,7 +194,7 @@ static constexpr uint8 GetCheckPacketBaseSize(WardenCheckType type)
         case MPQ_CHECK: return 1;
         case PAGE_CHECK_A: return (4 + 1);
         case PAGE_CHECK_B: return (4 + 1);
-        case MODULE_CHECK: return (4 + Trinity::Crypto::HMAC_SHA1::DIGEST_LENGTH);
+        case MODULE_CHECK: return (4 + Eurybia::Crypto::HMAC_SHA1::DIGEST_LENGTH);
         case MEM_CHECK: return (1 + 4 + 1);
         default: return 0;
     }
@@ -212,7 +212,7 @@ static uint16 GetCheckPacketSize(WardenCheck const& check)
 
 void WardenWin::RequestChecks()
 {
-    TC_LOG_DEBUG("warden", "Request data from {} (account {}) - loaded: {}", _session->GetPlayerName(), _session->GetAccountId(), _session->GetPlayer() && !_session->PlayerLoading());
+    EC_LOG_DEBUG("warden", "Request data from {} (account {}) - loaded: {}", _session->GetPlayerName(), _session->GetAccountId(), _session->GetPlayer() && !_session->PlayerLoading());
 
     // If all checks for a category are done, fill its todo list again
     for (WardenCheckCategory category : EnumUtils::Iterate<WardenCheckCategory>())
@@ -220,8 +220,8 @@ void WardenWin::RequestChecks()
         auto& [checks, checksIt] = _checks[category];
         if ((checksIt == checks.end()) && !checks.empty())
         {
-            TC_LOG_DEBUG("warden", "Finished all {} checks, re-shuffling", EnumUtils::ToConstant(category));
-            Trinity::Containers::RandomShuffle(checks);
+            EC_LOG_DEBUG("warden", "Finished all {} checks, re-shuffling", EnumUtils::ToConstant(category));
+            Eurybia::Containers::RandomShuffle(checks);
             checksIt = checks.begin();
         }
     }
@@ -247,10 +247,10 @@ void WardenWin::RequestChecks()
         }
     }
 
-    Trinity::Containers::RandomShuffle(_currentChecks);
+    Eurybia::Containers::RandomShuffle(_currentChecks);
 
     uint16 expectedSize = 4;
-    Trinity::Containers::EraseIf(_currentChecks,
+    Eurybia::Containers::EraseIf(_currentChecks,
         [&expectedSize](uint16 id)
         {
             uint8 const thisSize = GetCheckPacketSize(sWardenCheckMgr->GetCheckData(id));
@@ -325,9 +325,9 @@ void WardenWin::RequestChecks()
             }
             case MODULE_CHECK:
             {
-                std::array<uint8, 4> seed = Trinity::Crypto::GetRandomBytes<4>();
+                std::array<uint8, 4> seed = Eurybia::Crypto::GetRandomBytes<4>();
                 buff.append(seed);
-                buff.append(Trinity::Crypto::HMAC_SHA1::GetDigestOf(seed, check.Str));
+                buff.append(Eurybia::Crypto::HMAC_SHA1::GetDigestOf(seed, check.Str));
                 break;
             }
             /*case PROC_CHECK:
@@ -356,13 +356,13 @@ void WardenWin::RequestChecks()
 
     if (buff.size() == expectedSize)
     {
-        TC_LOG_DEBUG("warden", "Finished building warden packet, size is {} bytes", buff.size());
-        TC_LOG_DEBUG("warden", "Sent checks: {}", idstring());
+        EC_LOG_DEBUG("warden", "Finished building warden packet, size is {} bytes", buff.size());
+        EC_LOG_DEBUG("warden", "Sent checks: {}", idstring());
     }
     else
     {
-        TC_LOG_WARN("warden", "Finished building warden packet, size is {} bytes, but expected {} bytes!", buff.size(), expectedSize);
-        TC_LOG_WARN("warden", "Sent checks: {}", idstring());
+        EC_LOG_WARN("warden", "Finished building warden packet, size is {} bytes, but expected {} bytes!", buff.size(), expectedSize);
+        EC_LOG_WARN("warden", "Sent checks: {}", idstring());
     }
 
     // Encrypt with warden RC4 key
@@ -377,7 +377,7 @@ void WardenWin::RequestChecks()
 
 void WardenWin::HandleCheckResult(ByteBuffer &buff)
 {
-    TC_LOG_DEBUG("warden", "Handle data");
+    EC_LOG_DEBUG("warden", "Handle data");
 
     _dataSent = false;
     _clientResponseTimer = 0;
@@ -391,7 +391,7 @@ void WardenWin::HandleCheckResult(ByteBuffer &buff)
     {
         buff.rfinish();
         char const* penalty = ApplyPenalty(nullptr);
-        TC_LOG_WARN("warden", "{} sends manipulated warden packet. Action: {}", _session->GetPlayerInfo(), penalty);
+        EC_LOG_WARN("warden", "{} sends manipulated warden packet. Action: {}", _session->GetPlayerInfo(), penalty);
         return;
     }
 
@@ -399,7 +399,7 @@ void WardenWin::HandleCheckResult(ByteBuffer &buff)
     {
         buff.rfinish();
         char const* penalty = ApplyPenalty(nullptr);
-        TC_LOG_WARN("warden", "{} failed checksum. Action: {}", _session->GetPlayerInfo(), penalty);
+        EC_LOG_WARN("warden", "{} failed checksum. Action: {}", _session->GetPlayerInfo(), penalty);
         return;
     }
 
@@ -411,7 +411,7 @@ void WardenWin::HandleCheckResult(ByteBuffer &buff)
         if (result == 0x00)
         {
             char const* penalty = ApplyPenalty(nullptr);
-            TC_LOG_WARN("warden", "{} failed timing check. Action: {}", _session->GetPlayerInfo(), penalty);
+            EC_LOG_WARN("warden", "{} failed timing check. Action: {}", _session->GetPlayerInfo(), penalty);
             return;
         }
 
@@ -421,10 +421,10 @@ void WardenWin::HandleCheckResult(ByteBuffer &buff)
         uint32 ticksNow = GameTime::GetGameTimeMS();
         uint32 ourTicks = newClientTicks + (ticksNow - _serverTicks);
 
-        TC_LOG_DEBUG("warden", "Server tick count now:    {}", ticksNow);
-        TC_LOG_DEBUG("warden", "Server tick count at req: {}", _serverTicks);
-        TC_LOG_DEBUG("warden", "Client ticks in response: {}", newClientTicks);
-        TC_LOG_DEBUG("warden", "Round trip response time: {} ms", ourTicks - newClientTicks);
+        EC_LOG_DEBUG("warden", "Server tick count now:    {}", ticksNow);
+        EC_LOG_DEBUG("warden", "Server tick count at req: {}", _serverTicks);
+        EC_LOG_DEBUG("warden", "Client ticks in response: {}", newClientTicks);
+        EC_LOG_DEBUG("warden", "Round trip response time: {} ms", ourTicks - newClientTicks);
     }
 
     uint16 checkFailed = 0;
@@ -441,7 +441,7 @@ void WardenWin::HandleCheckResult(ByteBuffer &buff)
 
                 if (Mem_Result != 0)
                 {
-                    TC_LOG_DEBUG("warden", "RESULT MEM_CHECK not 0x00, CheckId {} account Id {}", id, _session->GetAccountId());
+                    EC_LOG_DEBUG("warden", "RESULT MEM_CHECK not 0x00, CheckId {} account Id {}", id, _session->GetAccountId());
                     checkFailed = id;
                     continue;
                 }
@@ -454,14 +454,14 @@ void WardenWin::HandleCheckResult(ByteBuffer &buff)
 
                 if (response != expected)
                 {
-                    TC_LOG_DEBUG("warden", "RESULT MEM_CHECK fail CheckId {} account Id {}", id, _session->GetAccountId());
-                    TC_LOG_DEBUG("warden", "Expected: {}", ByteArrayToHexStr(expected));
-                    TC_LOG_DEBUG("warden", "Got:      {}", ByteArrayToHexStr(response));
+                    EC_LOG_DEBUG("warden", "RESULT MEM_CHECK fail CheckId {} account Id {}", id, _session->GetAccountId());
+                    EC_LOG_DEBUG("warden", "Expected: {}", ByteArrayToHexStr(expected));
+                    EC_LOG_DEBUG("warden", "Got:      {}", ByteArrayToHexStr(response));
                     checkFailed = id;
                     continue;
                 }
 
-                TC_LOG_DEBUG("warden", "RESULT MEM_CHECK passed CheckId {} account Id {}", id, _session->GetAccountId());
+                EC_LOG_DEBUG("warden", "RESULT MEM_CHECK passed CheckId {} account Id {}", id, _session->GetAccountId());
                 break;
             }
             case PAGE_CHECK_A:
@@ -471,12 +471,12 @@ void WardenWin::HandleCheckResult(ByteBuffer &buff)
             {
                 if (buff.read<uint8>() != 0xE9)
                 {
-                    TC_LOG_DEBUG("warden", "RESULT {} fail, CheckId {} account Id {}", EnumUtils::ToConstant(check.Type), id, _session->GetAccountId());
+                    EC_LOG_DEBUG("warden", "RESULT {} fail, CheckId {} account Id {}", EnumUtils::ToConstant(check.Type), id, _session->GetAccountId());
                     checkFailed = id;
                     continue;
                 }
 
-                TC_LOG_DEBUG("warden", "RESULT {} passed CheckId {} account Id {}", EnumUtils::ToConstant(check.Type), id, _session->GetAccountId());
+                EC_LOG_DEBUG("warden", "RESULT {} passed CheckId {} account Id {}", EnumUtils::ToConstant(check.Type), id, _session->GetAccountId());
                 break;
             }
             case LUA_EVAL_CHECK:
@@ -485,7 +485,7 @@ void WardenWin::HandleCheckResult(ByteBuffer &buff)
                 if (result == 0)
                     buff.read_skip(buff.read<uint8>()); // discard attached string
 
-                TC_LOG_DEBUG("warden", "LUA_EVAL_CHECK CheckId {} account Id {} got in-warden dummy response ({})", id, _session->GetAccountId(), result);
+                EC_LOG_DEBUG("warden", "LUA_EVAL_CHECK CheckId {} account Id {} got in-warden dummy response ({})", id, _session->GetAccountId(), result);
                 break;
             }
             case MPQ_CHECK:
@@ -495,22 +495,22 @@ void WardenWin::HandleCheckResult(ByteBuffer &buff)
 
                 if (Mpq_Result != 0)
                 {
-                    TC_LOG_DEBUG("warden", "RESULT MPQ_CHECK not 0x00 account id {}", _session->GetAccountId());
+                    EC_LOG_DEBUG("warden", "RESULT MPQ_CHECK not 0x00 account id {}", _session->GetAccountId());
                     checkFailed = id;
                     continue;
                 }
 
                 std::vector<uint8> result;
-                result.resize(Trinity::Crypto::SHA1::DIGEST_LENGTH);
+                result.resize(Eurybia::Crypto::SHA1::DIGEST_LENGTH);
                 buff.read(result.data(), result.size());
                 if (result != sWardenCheckMgr->GetCheckResult(id)) // SHA1
                 {
-                    TC_LOG_DEBUG("warden", "RESULT MPQ_CHECK fail, CheckId {} account Id {}", id, _session->GetAccountId());
+                    EC_LOG_DEBUG("warden", "RESULT MPQ_CHECK fail, CheckId {} account Id {}", id, _session->GetAccountId());
                     checkFailed = id;
                     continue;
                 }
 
-                TC_LOG_DEBUG("warden", "RESULT MPQ_CHECK passed, CheckId {} account Id {}", id, _session->GetAccountId());
+                EC_LOG_DEBUG("warden", "RESULT MPQ_CHECK passed, CheckId {} account Id {}", id, _session->GetAccountId());
                 break;
             }
             default:                                        // Should never happen
@@ -522,7 +522,7 @@ void WardenWin::HandleCheckResult(ByteBuffer &buff)
     {
         WardenCheck const& check = sWardenCheckMgr->GetCheckData(checkFailed);
         char const* penalty = ApplyPenalty(&check);
-        TC_LOG_WARN("warden", "{} failed Warden check {} ({}). Action: {}", _session->GetPlayerInfo(), checkFailed, EnumUtils::ToConstant(check.Type), penalty);
+        EC_LOG_WARN("warden", "{} failed Warden check {} ({}). Action: {}", _session->GetPlayerInfo(), checkFailed, EnumUtils::ToConstant(check.Type), penalty);
     }
 
     // Set hold off timer, minimum timer should at least be 1 second

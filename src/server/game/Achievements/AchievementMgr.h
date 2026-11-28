@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __TRINITY_ACHIEVEMENTMGR_H
-#define __TRINITY_ACHIEVEMENTMGR_H
+#ifndef __EURYBIA_ACHIEVEMENTMGR_H
+#define __EURYBIA_ACHIEVEMENTMGR_H
 
 #include "DatabaseEnvFwd.h"
 #include "DBCEnums.h"
@@ -230,7 +230,7 @@ struct AchievementCriteriaData
     bool Meets(uint32 criteria_id, Player const* source, WorldObject const* target, uint32 miscValue1 = 0, uint32 miscValue2 = 0) const;
 };
 
-struct TC_GAME_API AchievementCriteriaDataSet
+struct EC_GAME_API AchievementCriteriaDataSet
 {
         AchievementCriteriaDataSet() : criteria_id(0) { }
         typedef std::vector<AchievementCriteriaData> Storage;
@@ -280,7 +280,7 @@ enum ProgressType
     PROGRESS_HIGHEST
 };
 
-class TC_GAME_API AchievementMgr
+class EC_GAME_API AchievementMgr
 {
     public:
         AchievementMgr(Player* player);
@@ -327,7 +327,7 @@ class TC_GAME_API AchievementMgr
         uint32 m_achievementPoints;
 };
 
-class TC_GAME_API AchievementGlobalMgr
+class EC_GAME_API AchievementGlobalMgr
 {
         AchievementGlobalMgr() { }
         ~AchievementGlobalMgr();

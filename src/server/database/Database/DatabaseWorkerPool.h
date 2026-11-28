@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -73,12 +73,12 @@ class DatabaseWorkerPool
         //! Enqueues a one-way SQL operation in string format -with variable args- that will be executed asynchronously.
         //! This method should only be used for queries that are only executed once, e.g during startup.
         template<typename... Args>
-        void PExecute(Trinity::FormatString<Args...> sql, Args&&... args)
+        void PExecute(Eurybia::FormatString<Args...> sql, Args&&... args)
         {
-            if (Trinity::IsFormatEmptyOrNull(sql))
+            if (Eurybia::IsFormatEmptyOrNull(sql))
                 return;
 
-            this->Execute(Trinity::StringFormat(sql, std::forward<Args>(args)...).c_str());
+            this->Execute(Eurybia::StringFormat(sql, std::forward<Args>(args)...).c_str());
         }
 
         //! Enqueues a one-way SQL operation in prepared statement format that will be executed asynchronously.
@@ -96,12 +96,12 @@ class DatabaseWorkerPool
         //! Directly executes a one-way SQL operation in string format -with variable args-, that will block the calling thread until finished.
         //! This method should only be used for queries that are only executed once, e.g during startup.
         template<typename... Args>
-        void DirectPExecute(Trinity::FormatString<Args...> sql, Args&&... args)
+        void DirectPExecute(Eurybia::FormatString<Args...> sql, Args&&... args)
         {
-            if (Trinity::IsFormatEmptyOrNull(sql))
+            if (Eurybia::IsFormatEmptyOrNull(sql))
                 return;
 
-            this->DirectExecute(Trinity::StringFormat(sql, std::forward<Args>(args)...).c_str());
+            this->DirectExecute(Eurybia::StringFormat(sql, std::forward<Args>(args)...).c_str());
         }
 
         //! Directly executes a one-way SQL operation in prepared statement format, that will block the calling thread until finished.
@@ -119,23 +119,23 @@ class DatabaseWorkerPool
         //! Directly executes an SQL query in string format -with variable args- that will block the calling thread until finished.
         //! Returns reference counted auto pointer, no need for manual memory management in upper level code.
         template<typename... Args>
-        QueryResult PQuery(Trinity::FormatString<Args...> sql, T* conn, Args&&... args)
+        QueryResult PQuery(Eurybia::FormatString<Args...> sql, T* conn, Args&&... args)
         {
-            if (Trinity::IsFormatEmptyOrNull(sql))
+            if (Eurybia::IsFormatEmptyOrNull(sql))
                 return QueryResult(nullptr);
 
-            return this->Query(Trinity::StringFormat(sql, std::forward<Args>(args)...).c_str(), conn);
+            return this->Query(Eurybia::StringFormat(sql, std::forward<Args>(args)...).c_str(), conn);
         }
 
         //! Directly executes an SQL query in string format -with variable args- that will block the calling thread until finished.
         //! Returns reference counted auto pointer, no need for manual memory management in upper level code.
         template<typename... Args>
-        QueryResult PQuery(Trinity::FormatString<Args...> sql, Args&&... args)
+        QueryResult PQuery(Eurybia::FormatString<Args...> sql, Args&&... args)
         {
-            if (Trinity::IsFormatEmptyOrNull(sql))
+            if (Eurybia::IsFormatEmptyOrNull(sql))
                 return QueryResult(nullptr);
 
-            return this->Query(Trinity::StringFormat(sql, std::forward<Args>(args)...).c_str());
+            return this->Query(Eurybia::StringFormat(sql, std::forward<Args>(args)...).c_str());
         }
 
         //! Directly executes an SQL query in prepared format that will block the calling thread until finished.
@@ -208,7 +208,7 @@ class DatabaseWorkerPool
 
         void WarnAboutSyncQueries([[maybe_unused]] bool warn)
         {
-#ifdef TRINITY_DEBUG
+#ifdef EURYBIA_DEBUG
             _warnSyncQueries = warn;
 #endif
         }
@@ -234,7 +234,7 @@ class DatabaseWorkerPool
         std::unique_ptr<MySQLConnectionInfo> _connectionInfo;
         std::vector<uint8> _preparedStatementSize;
         uint8 _async_threads, _synch_threads;
-#ifdef TRINITY_DEBUG
+#ifdef EURYBIA_DEBUG
         static inline thread_local bool _warnSyncQueries = false;
 #endif
 };

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __TRINITY_VEHICLE_H
-#define __TRINITY_VEHICLE_H
+#ifndef __EURYBIA_VEHICLE_H
+#define __EURYBIA_VEHICLE_H
 
 #include "ObjectDefines.h"
 #include "Object.h"
@@ -29,7 +29,7 @@ struct VehicleEntry;
 class Unit;
 class VehicleJoinEvent;
 
-class TC_GAME_API Vehicle : public TransportBase
+class EC_GAME_API Vehicle : public TransportBase
 {
     public:
         Vehicle(Unit* unit, VehicleEntry const* vehInfo, uint32 creatureEntry);
@@ -70,7 +70,7 @@ class TC_GAME_API Vehicle : public TransportBase
 
         std::string GetDebugInfo() const;
 
-        Trinity::unique_weak_ptr<Vehicle> GetWeakPtr() const;
+        Eurybia::unique_weak_ptr<Vehicle> GetWeakPtr() const;
 
     protected:
         friend class VehicleJoinEvent;
@@ -120,7 +120,7 @@ class TC_GAME_API Vehicle : public TransportBase
         PendingJoinEventContainer _pendingJoinEvents;       ///< Collection of delayed join events for prospective passengers
 };
 
-class TC_GAME_API VehicleJoinEvent : public BasicEvent
+class EC_GAME_API VehicleJoinEvent : public BasicEvent
 {
     friend class Vehicle;
     protected:

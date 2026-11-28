@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -189,7 +189,7 @@ struct boss_moroes : public BossAI
         {
             std::array<uint32, 6> AddList = Adds;
 
-            Trinity::Containers::RandomShuffle(AddList);
+            Eurybia::Containers::RandomShuffle(AddList);
 
             for (std::size_t i = 0; i < AddId.size(); ++i)
                 AddId[i] = AddList[i];

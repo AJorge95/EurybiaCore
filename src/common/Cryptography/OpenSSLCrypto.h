@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TRINITY_OPENSSL_CRYPTO_H
-#define TRINITY_OPENSSL_CRYPTO_H
+#ifndef EURYBIA_OPENSSL_CRYPTO_H
+#define EURYBIA_OPENSSL_CRYPTO_H
 
 #include "Define.h"
 #include <boost/filesystem/path.hpp>
@@ -28,9 +28,9 @@
 namespace OpenSSLCrypto
 {
     /// Needs to be called before threads using openssl are spawned
-    TC_COMMON_API void threadsSetup(boost::filesystem::path const& providerModulePath);
+    EC_COMMON_API void threadsSetup(boost::filesystem::path const& providerModulePath);
     /// Needs to be called after threads using openssl are despawned
-    TC_COMMON_API void threadsCleanup();
+    EC_COMMON_API void threadsCleanup();
 }
 
 #endif

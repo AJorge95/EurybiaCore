@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * This file is part of the EurybiaCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __TRINITY_REPUTATION_MGR_H
-#define __TRINITY_REPUTATION_MGR_H
+#ifndef __EURYBIA_REPUTATION_MGR_H
+#define __EURYBIA_REPUTATION_MGR_H
 
 #include "Common.h"
 #include "EnumFlag.h"
@@ -27,7 +27,7 @@
 #include <set>
 #include <map>
 
-TC_GAME_API extern uint32 const ReputationRankStrIndex[MAX_REPUTATION_RANK];
+EC_GAME_API extern uint32 const ReputationRankStrIndex[MAX_REPUTATION_RANK];
 
 enum class ReputationFlags : uint8
 {
@@ -60,7 +60,7 @@ typedef std::map<uint32, ReputationRank> ForcedReactions;
 
 class Player;
 
-class TC_GAME_API ReputationMgr
+class EC_GAME_API ReputationMgr
 {
     public:                                                 // constructors and global modifiers
         explicit ReputationMgr(Player* owner) : _player(owner),

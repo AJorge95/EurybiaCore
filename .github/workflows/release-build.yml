@@ -41,9 +41,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          apt-get update --snapshot "$APT_SNAPSHOT"
+          # The minimal image needs the trust bundle before accessing the HTTPS snapshot.
+          apt-get -o APT::Update::Error-Mode=any update
+          apt-get install -yq --no-install-recommends ca-certificates
+          apt-get -o APT::Update::Error-Mode=any update --snapshot "$APT_SNAPSHOT"
           apt-get install -yq --snapshot "$APT_SNAPSHOT" \
-            ca-certificates git build-essential python3 binutils \
+            git build-essential python3 binutils \
             clang-18=1:18.1.8-20ubuntu8 \
             cmake=4.2.3-2ubuntu2 ninja-build=1.13.2-1 pkg-config=2.5.1-4 \
             libboost1.83-dev=1.83.0-5ubuntu5 \

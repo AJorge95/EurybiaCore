@@ -15,11 +15,14 @@ concurrency:
 
 jobs:
   release-build:
-    name: Ubuntu 26.04 / Clang 18 / MySQL 8.4
+    name: Ubuntu 26.04 portable amd64 / Clang 18 / MySQL 8.4
     outputs:
       archive: ${{ steps.package.outputs.archive }}
       digest: ${{ steps.package.outputs.digest }}
     runs-on: ubuntu-26.04
+    # Use the standard amd64 image because Ubuntu cloud runners may ship amd64v3 startup objects.
+    container:
+      image: ubuntu:26.04@sha256:0d5255be560e2d2ddcfbfda88549e9e815ef29e7cd7fc62183d5709e6e2963c6
     timeout-minutes: 180
     env:
       APT_SNAPSHOT: 20261126T103300Z
@@ -30,27 +33,20 @@ jobs:
       MYSQL_CONFIG_BIN: /usr/bin/mysql_config
       PKG_CONFIG_BIN: /usr/bin/pkg-config
       BUILD_DIR: build-release
+      CPU_TARGET: x86-64-v2
+      DEBIAN_FRONTEND: noninteractive
 
     steps:
-      - name: Checkout pinned release source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-
-      - name: Verify a versioned source tag
-        shell: bash
-        run: |
-          set -euo pipefail
-          [[ "$GITHUB_REF" == refs/tags/eurybiacore-3.3.5-* ]]
-          test "$(git rev-parse "$GITHUB_REF^{commit}")" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-
       - name: Install snapshot-pinned Ubuntu 26.04 build dependencies
         shell: bash
         run: |
           set -euo pipefail
-          sudo apt-get update --snapshot "$APT_SNAPSHOT"
-          sudo apt-get install -yq --snapshot "$APT_SNAPSHOT" \
+          # The minimal image needs the trust bundle before accessing the HTTPS snapshot.
+          apt-get -o APT::Update::Error-Mode=any update
+          apt-get install -yq --no-install-recommends ca-certificates
+          apt-get -o APT::Update::Error-Mode=any update --snapshot "$APT_SNAPSHOT"
+          apt-get install -yq --snapshot "$APT_SNAPSHOT" \
+            git build-essential python3 binutils \
             clang-18=1:18.1.8-20ubuntu8 \
             cmake=4.2.3-2ubuntu2 ninja-build=1.13.2-1 pkg-config=2.5.1-4 \
             libboost1.83-dev=1.83.0-5ubuntu5 \
@@ -66,6 +62,20 @@ jobs:
             zlib1g-dev=1:1.3.dfsg+really1.3.1-1ubuntu3.2 \
             libbz2-dev=1.0.8-6ubuntu0.1 \
             libmysqlclient-dev=8.4.13-0ubuntu0.26.04.2
+
+      - name: Checkout pinned release source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Verify a versioned source tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == refs/tags/eurybiacore-3.3.5-* ]]
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse "$GITHUB_REF^{commit}")" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
 
       - name: Check production compiler and database client ABI
         shell: bash
@@ -115,7 +125,8 @@ jobs:
             -DWITH_WARNINGS=1 -DWITH_WARNINGS_AS_ERRORS=1 \
             -DWITH_COREDEBUG=0 -DUSE_COREPCH=1 -DUSE_SCRIPTPCH=1 \
             -DNOJEM=0 -DBUILD_TESTING=0 -DCMAKE_SKIP_RPATH=ON \
-            -DCMAKE_CXX_FLAGS="-Wno-error=#warnings" \
+            -DCMAKE_C_FLAGS="-march=$CPU_TARGET" \
+            -DCMAKE_CXX_FLAGS="-march=$CPU_TARGET -Wno-error=#warnings" \
             2>&1 | tee "$RUNNER_TEMP/configure-release.log"
 
       - name: Build production server targets
@@ -151,6 +162,11 @@ jobs:
               echo "Unexpected RPATH/RUNPATH in $elf" >&2
               exit 1
             fi
+            notes="$(readelf -n "$elf")"
+            if grep -Eq 'x86 ISA needed:.*x86-64-v[34]' <<< "$notes"; then
+              echo "Package ELF exceeds $CPU_TARGET: $elf" >&2
+              exit 1
+            fi
             LD_LIBRARY_PATH="$PACKAGE_DIR/lib:$PACKAGE_DIR/bin/scripts${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
               ldd "$elf" | tee -a "$RUNNER_TEMP/ldd-release.txt"
           done < <(find "$PACKAGE_DIR/bin" "$PACKAGE_DIR/lib" -type f \( -perm -0100 -o -name '*.so' \) -print0)
@@ -183,7 +199,7 @@ jobs:
           EurybiaCore 3.3.5 Ubuntu 26.04 Release package
           Source tag: $source_tag
           Source commit: $source_commit
-          Build profile: Release; Clang $clang_version; dynamic scripts
+          Build profile: Release; Clang $clang_version; dynamic scripts; CPU target $CPU_TARGET
           Build host: $host_os
           Ubuntu APT snapshot: $APT_SNAPSHOT
           Build tools: CMake $cmake_version ($cmake_binary); Ninja $ninja_version ($NINJA_BIN); pkg-config $pkg_config_version ($PKG_CONFIG_BIN)
@@ -218,6 +234,7 @@ jobs:
               },
               "toolchain": {
                   "clang": clang,
+                  "cpu_target": os.environ["CPU_TARGET"],
                   "clang_package": clang_pkg,
                   "mysql_client": mysql,
                   "mysql_client_package": mysql_pkg,

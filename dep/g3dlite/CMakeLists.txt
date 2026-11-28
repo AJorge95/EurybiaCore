@@ -68,7 +68,7 @@ endif()
 
 target_link_libraries(g3dlib
   PRIVATE
-    trinity-dependency-interface
+    eurybia-dependency-interface
   PUBLIC
     zlib
     threads)

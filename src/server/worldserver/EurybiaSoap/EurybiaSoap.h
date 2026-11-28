@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef _TCSOAP_H
-#define _TCSOAP_H
+#ifndef EURYBIASOAP_H
+#define EURYBIASOAP_H
 
 #include "Define.h"
 #include <mutex>

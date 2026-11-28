@@ -31,7 +31,7 @@ string(JSON LG_PAGE GET "${JEMALLOC_SYSTEM_INFO_RUN_OUTPUT}" "LG_PAGE")
 set(LG_HUGEPAGE 21)
 
 set(HAVE_CPU_SPINWAIT 1)
-if(TRINITY_SYSTEM_PROCESSOR MATCHES "arm")
+if(EURYBIA_SYSTEM_PROCESSOR MATCHES "arm")
   if(MSVC)
     set(CPU_SPINWAIT "__isb(_ARM64_BARRIER_SY)")
   else()
@@ -274,7 +274,7 @@ if(NOT WIN32)
   check_symbol_exists(madvise "sys/mman.h" JEMALLOC_HAVE_MADVISE)
   if(JEMALLOC_HAVE_MADVISE)
     check_symbol_exists(MADV_FREE "sys/mman.h" JEMALLOC_PURGE_MADVISE_FREE)
-    if(NOT JEMALLOC_PURGE_MADVISE_FREE AND CMAKE_SYSTEM_NAME STREQUAL "Linux" AND TRINITY_SYSTEM_PROCESSOR MATCHES "x86|amd64")
+    if(NOT JEMALLOC_PURGE_MADVISE_FREE AND CMAKE_SYSTEM_NAME STREQUAL "Linux" AND EURYBIA_SYSTEM_PROCESSOR MATCHES "x86|amd64")
       set(JEMALLOC_PURGE_MADVISE_FREE 1)
       set(JEMALLOC_DEFINE_MADVISE_FREE 1)
     endif()
@@ -282,7 +282,7 @@ if(NOT WIN32)
     check_symbol_exists(MADV_DONTDUMP "sys/mman.h" JEMALLOC_MADVISE_DONTDUMP)
     check_symbol_exists(MADV_NOCORE "sys/mman.h" JEMALLOC_MADVISE_NOCORE)
     check_symbol_exists(MADV_COLLAPSE "sys/mman.h" JEMALLOC_HAVE_MADVISE_COLLAPSE)
-    if(TRINITY_SYSTEM_PROCESSOR MATCHES "x86|amd64")
+    if(EURYBIA_SYSTEM_PROCESSOR MATCHES "x86|amd64")
       check_symbol_exists(MADV_HUGEPAGE "sys/mman.h" JEMALLOC_HAVE_MADVISE_HUGE)
     endif()
     check_symbol_exists(SYS_process_madvise "sys/syscall.h" JEMALLOC_HAVE_PROCESS_MADVISE)
@@ -439,7 +439,7 @@ target_compile_definitions(jemalloc
 
 target_link_libraries(jemalloc
   PRIVATE
-    trinity-dependency-interface
+    eurybia-dependency-interface
   PUBLIC
     threads
     valgrind

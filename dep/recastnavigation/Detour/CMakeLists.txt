@@ -26,7 +26,7 @@ target_include_directories(Detour
 
 target_link_libraries(Detour
   PRIVATE
-    trinity-dependency-interface
+    eurybia-dependency-interface
   PUBLIC
     zlib)
 

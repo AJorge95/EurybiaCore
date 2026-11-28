@@ -10,7 +10,7 @@
 
 file(GLOB_RECURSE sources *.c)
 
-if(TRINITY_SYSTEM_PROCESSOR MATCHES "x86|amd64")
+if(EURYBIA_SYSTEM_PROCESSOR MATCHES "x86|amd64")
   list(REMOVE_ITEM sources
     ${CMAKE_CURRENT_SOURCE_DIR}/argon2/ref.c)
 else()
@@ -33,7 +33,7 @@ target_include_directories(argon2
 
 target_link_libraries(argon2
   PRIVATE
-    trinity-dependency-interface)
+    eurybia-dependency-interface)
 
 set_target_properties(argon2
   PROPERTIES

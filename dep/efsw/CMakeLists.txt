@@ -106,7 +106,7 @@ target_compile_definitions(efsw
 
 target_link_libraries(efsw
   PRIVATE
-    trinity-dependency-interface
+    eurybia-dependency-interface
   PUBLIC
     threads
     ${OPTIONAL_LINK_LIBRARIES})

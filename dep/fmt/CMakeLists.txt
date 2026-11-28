@@ -36,7 +36,7 @@ target_include_directories(fmt
 
 target_link_libraries(fmt
   PRIVATE
-    trinity-dependency-interface)
+    eurybia-dependency-interface)
 
 set_target_properties(fmt
   PROPERTIES

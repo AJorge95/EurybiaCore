@@ -885,7 +885,7 @@ public:
                 return false;
         }
 
-        // ToDo: use a new trinity_string for this commands
+        // TODO: add a localized world string for this command
         handler->PSendSysMessage(LANG_COMMAND_IMPORT_SUCCESS);
 
         return true;

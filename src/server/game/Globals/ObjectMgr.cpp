@@ -8795,7 +8795,7 @@ bool ObjectMgr::LoadEurybiaStrings()
     QueryResult result = WorldDatabase.Query("SELECT entry, content_default, content_loc1, content_loc2, content_loc3, content_loc4, content_loc5, content_loc6, content_loc7, content_loc8 FROM trinity_string");
     if (!result)
     {
-        EC_LOG_INFO("server.loading", ">> Loaded 0 eurybia strings. DB table `trinity_string` is empty. Import the EurybiaCore world database and apply its updates.");
+        EC_LOG_INFO("server.loading", ">> EurybiaCore world strings are empty in legacy table `trinity_string`. Import the EurybiaCore world database and apply its updates.");
         return false;
     }
 

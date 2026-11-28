@@ -43,23 +43,23 @@ include(CheckCXXCompilerFlag)
 
 # MSVC does not have any flags to check
 if (CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
-  if (TRINITY_SYSTEM_PROCESSOR MATCHES "^arm")
+  if (EURYBIA_SYSTEM_PROCESSOR MATCHES "^arm")
     set(HAVE_NEON 1)
   else ()
     set(HAVE_SSE2 1)
   endif ()
 else ()
-  if (TRINITY_SYSTEM_PROCESSOR STREQUAL "arm")
+  if (EURYBIA_SYSTEM_PROCESSOR STREQUAL "arm")
     check_cxx_compiler_flag(-mfpu=neon HAVE_NEON)
     if (HAVE_NEON)
       target_compile_options(sfmt PRIVATE -mfpu=neon -ftree-vectorize)
     endif()
-  elseif (TRINITY_SYSTEM_PROCESSOR STREQUAL "arm64")
+  elseif (EURYBIA_SYSTEM_PROCESSOR STREQUAL "arm64")
     check_cxx_compiler_flag(-march=armv8-a+simd HAVE_NEON)
     if (HAVE_NEON)
       target_compile_options(sfmt PRIVATE -ftree-vectorize)
     endif ()
-  elseif (TRINITY_SYSTEM_PROCESSOR MATCHES "x86|amd64")
+  elseif (EURYBIA_SYSTEM_PROCESSOR MATCHES "x86|amd64")
     #SSE2 is always available
     set(HAVE_SSE2 1)
     target_compile_options(sfmt PRIVATE -msse2)
@@ -76,8 +76,8 @@ endif ()
 
 set_target_properties(sfmt PROPERTIES LINKER_LANGUAGE CXX)
 
-# inherit trinitycore generic build options (e.g. fPIC)
-target_link_libraries(sfmt PRIVATE trinity-dependency-interface)
+# inherit EurybiaCore generic build options (e.g. fPIC)
+target_link_libraries(sfmt PRIVATE eurybia-dependency-interface)
 
 set_target_properties(sfmt
   PROPERTIES

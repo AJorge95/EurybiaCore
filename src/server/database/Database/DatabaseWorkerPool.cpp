@@ -93,7 +93,7 @@ DatabaseWorkerPool<T>::DatabaseWorkerPool()
 #else
 #define EURYBIA_COMPILED_CLIENT_VERSION MYSQL_VERSION_ID
 #endif
-    WPFatal(mysql_get_client_version() == EURYBIA_COMPILED_CLIENT_VERSION, "Used " EURYBIA_MYSQL_FLAVOR " library version (%s id %lu) does not match the version id used to compile EurybiaCore (id %u). Search on forum for TCE00011.", mysql_get_client_info(), mysql_get_client_version(), EURYBIA_COMPILED_CLIENT_VERSION);
+    WPFatal(mysql_get_client_version() == EURYBIA_COMPILED_CLIENT_VERSION, "Used " EURYBIA_MYSQL_FLAVOR " library version (%s id %lu) does not match the version id used to compile EurybiaCore (id %u). Search the EurybiaCore issue tracker for help.", mysql_get_client_info(), mysql_get_client_version(), EURYBIA_COMPILED_CLIENT_VERSION);
 #undef EURYBIA_COMPILED_CLIENT_VERSION
 #endif
 }

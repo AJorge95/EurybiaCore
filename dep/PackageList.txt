@@ -1,4 +1,4 @@
-TrinityCore uses (parts of or in whole) the following opensource software:
+EurybiaCore uses (parts of or in whole) the following open-source software:
 
 Boost (external)
   http://www.boost.org

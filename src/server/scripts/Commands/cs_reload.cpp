@@ -681,9 +681,9 @@ public:
 
     static bool HandleReloadEurybiaStringCommand(ChatHandler* handler, char const* /*args*/)
     {
-        EC_LOG_INFO("misc", "Re-Loading trinity_string Table!");
+        EC_LOG_INFO("misc", "Reloading EurybiaCore world strings from legacy table `trinity_string`.");
         sObjectMgr->LoadEurybiaStrings();
-        handler->SendGlobalGMSysMessage("DB table `trinity_string` reloaded.");
+        handler->SendGlobalGMSysMessage("EurybiaCore world strings reloaded.");
         return true;
     }
 

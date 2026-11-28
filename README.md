@@ -1,6 +1,6 @@
 # EurybiaCore
 
-EurybiaCore is a World of Warcraft 3.3.5a server core based on the TrinityCore 3.3.5 source snapshot bc47ca8fe5b4a8f20272bbc0847217653cc95dc9. This repository carries its own project identity, development workflow, and release configuration.
+EurybiaCore is an independently maintained World of Warcraft 3.3.5a server core for client build 12340. It provides the authserver and worldserver processes and carries its own project configuration and release workflow.
 
 ## Project scope
 
@@ -21,6 +21,6 @@ cmake --install build
 
 The generated server configuration templates are src/server/authserver/authserver.conf.dist and src/server/worldserver/worldserver.conf.dist. Database setup and client-data requirements are described in the installation documentation.
 
-## License and source history
+## License and attribution
 
-EurybiaCore is derived from TrinityCore. The upstream source history and contributor credits are preserved in [AUTHORS](AUTHORS), and the project license is in [COPYING](COPYING). Third-party components retain their own licenses. The legacy `trinity_string` database table is preserved for compatibility. Client files, extracted maps, and production data are not included.
+Project attribution and licensing are documented in [AUTHORS](AUTHORS) and [COPYING](COPYING). Third-party components retain their own license notices. Client files, extracted maps, and production data are not included.

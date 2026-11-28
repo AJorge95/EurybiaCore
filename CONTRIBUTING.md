@@ -1,6 +1,6 @@
 # Contributing to EurybiaCore
 
-EurybiaCore is a 3.3.5a server-core project based on the TrinityCore source snapshot. Please keep changes focused and describe the user-visible or operational effect.
+EurybiaCore is a World of Warcraft 3.3.5a server-core project. Please keep changes focused and describe the user-visible or operational effect.
 
 ## Bug reports
 

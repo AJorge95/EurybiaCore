@@ -1,6 +1,6 @@
 # EurybiaCore project
 
-EurybiaCore is an independently maintained World of Warcraft 3.3.5a server project based on the TrinityCore 3.3.5 source snapshot at bc47ca8fe5b4a8f20272bbc0847217653cc95dc9.
+EurybiaCore is an independently maintained World of Warcraft 3.3.5a server project for client build 12340, with its own project configuration and release workflow.
 
 ## Project baseline
 
